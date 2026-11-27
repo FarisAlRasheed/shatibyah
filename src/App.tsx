@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, ChevronDown, Eye, EyeOff, GraduationCap, ListTree, LocateFixed, Menu, Search, Settings as SettingsIcon, Undo2, X } from 'lucide-react'
-import { NATIVE } from './native'
+import { BookOpen, ChevronDown, ChevronUp, Eye, EyeOff, GraduationCap, ListTree, LocateFixed, Maximize2, Menu, Search, Settings as SettingsIcon, Undo2, X } from 'lucide-react'
+import { IOS_APP, NATIVE } from './native'
 import { audioUrl, loadColors, loadEdition, loadManifest, loadPages, loadReciter, sectionOf, verseRange } from './data'
 import { ColorCard, fadeShare, type OpenMark } from './colors'
 import { DEFAULT_EDITION } from './config'
@@ -94,7 +94,8 @@ const defaultSettings: Settings = {
   kashida: true,
   numberStyle: 'circle',
   bothNumbers: true,
-  immersive: true,
+  immersive: false,
+  calendar: 'hijri',
   rail: true,
   backPill: true,
   curtain: false,
@@ -359,30 +360,11 @@ export default function App() {
     }
   }, [back])
 
-  // Immersive reading: the bars slide away when the reader scrolls down by hand, and return on scrolling up.
+  // The bars are hidden and shown by hand only (☰ menu → «إخفاء الأشرطة», and the small button that
+  // brings them back). Leaving the reader shows them again.
   useEffect(() => {
-    setImmersed(false)
-    if (!settings.immersive || tab !== 'read') return
-    let last = scrollY
-    let byHand = 0
-    const hand = () => (byHand = Date.now())
-    const onScroll = () => {
-      const dy = scrollY - last
-      if (Math.abs(dy) < 6) return
-      last = scrollY
-      if (document.documentElement.dataset.railDrag) return // the fast-scroll rail is held (Rail.tsx)
-      if (dy < 0 || scrollY < 80) setImmersed(false)
-      else if (Date.now() - byHand < 900) setImmersed(true)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('touchmove', hand, { passive: true })
-    window.addEventListener('wheel', hand, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('touchmove', hand)
-      window.removeEventListener('wheel', hand)
-    }
-  }, [settings.immersive, tab])
+    if (tab !== 'read') setImmersed(false)
+  }, [tab])
 
   const results = useFind(edition, find?.q ?? '')
 
@@ -754,7 +736,7 @@ export default function App() {
 
   return (
     <div
-      className={`app${active ? ' has-player' : ''}${settings.numberStyle === 'plain' ? ' plain-numbers' : ''}${hideBars ? ' immersed' : ''}${panel === 'look' ? ' look-open' : ''}${showStrip ? ' has-strip' : ''}${showSide ? ' side-open' : ''}${explainSheet ? ' explain-sheet' : ''}${explaining && showSide ? ' explain-side' : ''}`}
+      className={`app${active ? ' has-player' : ''}${settings.numberStyle === 'plain' ? ' plain-numbers' : ''}${hideBars ? ' immersed' : ''}${find && tab === 'read' ? ' searching' : ''}${panel === 'look' ? ' look-open' : ''}${showStrip ? ' has-strip' : ''}${showSide ? ' side-open' : ''}${explainSheet ? ' explain-sheet' : ''}${explaining && showSide ? ' explain-side' : ''}`}
       style={{
         ['--verse-size' as string]: `${settings.fontSize}px`,
         ['--verse-font' as string]: FONT_FAMILY[settings.font],
@@ -788,6 +770,9 @@ export default function App() {
                     {toArabicDigits(titleSection.start)}–{toArabicDigits(titleSection.end)} · {plural(titleSection.end - titleSection.start + 1, VERSES)}
                   </small>
                 )}
+              </button>
+              <button className="icon-btn" onClick={() => setImmersed(true)} aria-label="إخفاء الأشرطة" title="إخفاء الأشرطة">
+                <Maximize2 size={20} />
               </button>
               <button className={`icon-btn${menuOpen ? ' on' : ''}`} onClick={() => setMenuOpen((x) => !x)} aria-expanded={menuOpen} aria-label="القائمة">
                 <Menu size={22} />
@@ -848,7 +833,7 @@ export default function App() {
           onDismiss={() => setFind((f) => (f?.q.trim() ? { ...f, list: false } : null))}
         />
       )}
-      {tab === 'read' && settings.rail && !panel && !memorize && <Rail edition={edition} />}
+      {tab === 'read' && settings.rail && !IOS_APP && !panel && !memorize && <Rail edition={edition} />}
       {tab === 'read' && pick && pick.end == null && <PickBanner pick={pick} onCancel={() => setPick(null)} />}
       {tab === 'read' && pick && pick.end != null && span && (
         <PickBar
@@ -917,7 +902,6 @@ export default function App() {
           pageStarts={settings.pageMarks ? pageStarts : null}
           explain={explain && explainGroup ? { ...explainGroup, n: explain.opened } : null}
           active={tab === 'read' && !panel && !memorize && !find?.list}
-          onBackgroundTap={() => setImmersed(false)}
           onFontSize={(fontSize) => setSettings((x) => ({ ...x, fontSize }))}
           onTap={onTap}
           onMark={setOpenMark}
@@ -935,6 +919,7 @@ export default function App() {
           onStartSession={startSession}
           onFreeSession={() => setMemorize(true)}
           onJump={jumpTo}
+          calendar={settings.calendar ?? 'hijri'}
           extra={
             <PracticeGroup>
               <QuizRow due={dueCount} onOpen={() => { if (active) player.stop(); setQuizzing(true) }} />
@@ -1015,6 +1000,11 @@ export default function App() {
         </button>
       )}
 
+      {hideBars && (
+        <button className="bars-show" onClick={() => setImmersed(false)} aria-label="إظهار الأشرطة">
+          <ChevronUp size={22} />
+        </button>
+      )}
       <div className="bottom-dock">
         {active && (
           <MiniPlayer
@@ -1031,7 +1021,8 @@ export default function App() {
             onStop={() => player.stop()}
           />
         )}
-        <nav className="tabbar">
+        <nav className="tabbar" style={{ ['--tab-i' as string]: Math.max(0, TABS.findIndex(([id]) => id === tab)) }}>
+          <span className="tab-oval" aria-hidden="true" />
           {TABS.map(([id, label, Icon]) => (
             <button key={id} className={tab === id ? 'on' : ''} onClick={() => goTab(id)} aria-current={tab === id ? 'page' : undefined}>
               <Icon size={23} strokeWidth={tab === id ? 2.2 : 1.7} />

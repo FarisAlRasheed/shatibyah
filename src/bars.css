@@ -68,7 +68,30 @@
   pointer-events: none; /* only the cards take taps; the poem shows between them */
 }
 .bottom-dock > * { pointer-events: auto; }
-.app.immersed .bottom-dock { transform: translateY(calc(100% + 8px)); }
+/* Hidden bars (☰ → «إخفاء الأشرطة»): the tab pill goes; a playing player stays and drops into its place. */
+.app.immersed:not(.has-player) .bottom-dock,
+.app.searching .bottom-dock { transform: translateY(calc(100% + 8px)); }
+.app.immersed.has-player .bottom-dock { transform: translateY(68px); } /* tab pill 60px + the 8px gap above it */
+.tabbar { transition: opacity 0.2s; }
+.app.immersed .tabbar { opacity: 0; pointer-events: none; }
+/* iPhone's WebKit can drop a frosted layer while it starts sliding (the bar blinks away instead of
+   moving); keeping the bars on their own layer all the time stops that. */
+.topbar, .bottom-dock, .bars-show { will-change: transform; transform: translateZ(0); }
+
+/* The small round button that brings hidden bars back. */
+.bars-show {
+  position: fixed; z-index: 15; left: 16px;
+  bottom: calc(env(safe-area-inset-bottom) + var(--pill-gap) + 4px);
+  width: 46px; height: 46px; border-radius: 50%; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0.5px solid var(--line); color: var(--accent);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.1);
+  animation: fade 0.25s;
+}
+.has-player .bars-show { bottom: calc(env(safe-area-inset-bottom) + var(--pill-gap) + var(--player-h) + 8px); }
 .tabbar, .mini-player {
   max-width: 640px; margin-inline: auto;
   border: 0.5px solid var(--line);
@@ -78,7 +101,18 @@
   box-shadow: 0 4px 18px rgb(0 0 0 / 0.07);
 }
 .tabbar { height: 60px; padding: 0 8px; border-radius: 30px; align-items: center; }
-.tabbar button { padding: 6px 0; font-size: 11px; }
+.tabbar { position: relative; }
+.tabbar button { position: relative; z-index: 1; padding: 6px 0; font-size: 11px; transition: color 0.25s; }
+.tabbar button.on { color: var(--accent); font-weight: 600; }
+/* A soft oval behind the current tab, sliding to the tab pressed. */
+.tab-oval {
+  position: absolute; top: 6px; bottom: 6px; right: 8px;
+  width: calc((100% - 16px) / 3); border-radius: 24px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--accent) 25%, transparent);
+  transform: translateX(calc(var(--tab-i, 0) * -100%));
+  transition: transform 0.35s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
 
 .mini-player {
   display: block; width: auto; margin-bottom: 8px; margin-top: 0;
@@ -115,7 +149,7 @@
   background: var(--accent); color: var(--on-accent);
 }
 
-@media (prefers-reduced-motion: reduce) { .mini-player, .top-menu, .menu-layer { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mini-player, .top-menu, .menu-layer, .bars-show { animation: none; } .tab-oval { transition: none; } }
 
 /* ── Verse numbers: «٢ | ١٠١» (number in the bab | number in the poem) ── */
 .vnum.dual {

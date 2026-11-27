@@ -63,6 +63,22 @@ export function SketchEditor(p: { sketch: Sketch | undefined; onSave: (strokes: 
   /** A pointer is down on the canvas. */
   const held = useRef(false)
   const [, redraw] = useState(0)
+  /** Earlier states of the drawing, newest last: undo steps back through drawing, erasing and clearing alike. */
+  const [history, setHistory] = useState<Stroke[][]>([])
+  /** The drawing as it was when the eraser went down, saved once the drag actually removes something. */
+  const eraseFrom = useRef<Stroke[] | null>(null)
+  /** The drawing right now, for several eraser moves between two renders. */
+  const now = useRef(strokes)
+  now.current = strokes
+  const change = (next: Stroke[]) => {
+    setHistory((h) => [...h, strokes])
+    setStrokes(next)
+  }
+  const undo = () => {
+    if (!history.length) return
+    setStrokes(history[history.length - 1])
+    setHistory((h) => h.slice(0, -1))
+  }
 
   // The canvas takes the height of the verse's text, the element just before this one.
   useLayoutEffect(() => {
@@ -96,7 +112,15 @@ export function SketchEditor(p: { sketch: Sketch | undefined; onSave: (strokes: 
       }
       return false
     }
-    setStrokes((all) => (all.some(near) ? all.filter((s) => !near(s)) : all))
+    const all = now.current
+    if (!all.some(near)) return
+    const before = eraseFrom.current
+    if (before) {
+      eraseFrom.current = null
+      setHistory((h) => [...h, before])
+    }
+    now.current = all.filter((s) => !near(s))
+    setStrokes(now.current)
   }
   const down = (e: RPointerEvent) => {
     try {
@@ -105,7 +129,10 @@ export function SketchEditor(p: { sketch: Sketch | undefined; onSave: (strokes: 
       /* the pointer is already gone */
     }
     held.current = true
-    if (erasing) return eraseAt(e)
+    if (erasing) {
+      eraseFrom.current = strokes
+      return eraseAt(e)
+    }
     live.current = point(e)
     redraw((x) => x + 1)
   }
@@ -121,9 +148,10 @@ export function SketchEditor(p: { sketch: Sketch | undefined; onSave: (strokes: 
   }
   const up = () => {
     held.current = false
+    eraseFrom.current = null
     const cur = live.current
     live.current = null
-    if (cur) setStrokes((all) => [...all, { c: color, s: size, p: cur }])
+    if (cur) change([...strokes, { c: color, s: size, p: cur }])
   }
 
   return (
@@ -169,10 +197,10 @@ export function SketchEditor(p: { sketch: Sketch | undefined; onSave: (strokes: 
         <button className={erasing ? 'on' : ''} aria-label="ممحاة" aria-pressed={erasing} onClick={() => setErasing((x) => !x)}>
           <Eraser size={19} />
         </button>
-        <button aria-label="تراجع" disabled={!strokes.length} onClick={() => setStrokes((all) => all.slice(0, -1))}>
+        <button aria-label="تراجع" disabled={!history.length} onClick={undo}>
           <Undo2 size={19} />
         </button>
-        <button aria-label="مسح الكل" disabled={!strokes.length} onClick={() => setStrokes([])}>
+        <button aria-label="مسح الكل" disabled={!strokes.length} onClick={() => change([])}>
           <Trash2 size={19} />
         </button>
         <button className="sk-done" onClick={() => p.onSave(strokes)}>

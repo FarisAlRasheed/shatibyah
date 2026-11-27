@@ -116,3 +116,11 @@
 .map-toggle .chev { transition: transform 0.2s; }
 .map-toggle .chev.open { transform: rotate(180deg); }
 .map-card.group > .memmap { border-top: 0.5px solid var(--line); }
+/* Date wheels: day · month · year (DateField.tsx). */
+.date-field { display: inline-flex; gap: 4px; flex: none; }
+.date-field select {
+  appearance: none; -webkit-appearance: none;
+  padding: 6px 9px; min-height: 34px; border: 0.5px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 14px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}

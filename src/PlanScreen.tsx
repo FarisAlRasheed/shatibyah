@@ -1,6 +1,7 @@
 // الحفظ tab: memorization plan builder, today's wird and progress. Track D owns this file (see SWEEP-PLAN.md).
 // Schedule logic lives in plan.ts; this file is the UI only.
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { DateField, type Calendar } from './DateField'
 import {
   AlarmClock,
   CalendarCheck,
@@ -37,19 +38,33 @@ export interface PlanScreenProps {
   onJump: (n: number) => void
   /** Drawn under the title (the listener-mode entry). */
   extra?: ReactNode
+  /** Hijri or Gregorian dates (الإعدادات ← التقويم). */
+  calendar: Calendar
 }
 
 // ---- Arabic wording ----
 
 const ar = toArabicDigits
 const fmt = (opts: Intl.DateTimeFormatOptions, cal = 'gregory') => new Intl.DateTimeFormat(`ar-SA-u-ca-${cal}-nu-arab`, opts)
-const fmtDay = fmt({ weekday: 'long', day: 'numeric', month: 'long' })
-const fmtShort = fmt({ day: 'numeric', month: 'long' })
 const fmtWeekday = fmt({ weekday: 'long' })
-const fmtHijri = fmt({ day: 'numeric', month: 'long', year: 'numeric' }, 'islamic-umalqura')
-const dayLong = (s: string) => fmtDay.format(P.fromISO(s))
-const dayShort = (s: string) => fmtShort.format(P.fromISO(s))
-const hijri = (s: string) => fmtHijri.format(P.fromISO(s))
+// Dates show in the calendar chosen in الإعدادات ← التقويم (Hijri unless changed). PlanScreen sets it
+// before its parts render.
+let CAL: Calendar = 'hijri'
+const intlCal = (c: Calendar) => (c === 'hijri' ? 'islamic-umalqura' : 'gregory')
+const FMTS = new Map<string, Intl.DateTimeFormat>()
+const fmtIn = (key: 'long' | 'short' | 'full', c: Calendar = CAL) => {
+  const k = key + c
+  if (!FMTS.has(k)) {
+    const opts: Intl.DateTimeFormatOptions =
+      key === 'long' ? { weekday: 'long', day: 'numeric', month: 'long' } : key === 'short' ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' }
+    FMTS.set(k, fmt(opts, intlCal(c)))
+  }
+  return FMTS.get(k)!
+}
+const dayLong = (s: string) => fmtIn('long').format(P.fromISO(s))
+const dayShort = (s: string) => fmtIn('short').format(P.fromISO(s))
+/** The full date in the other calendar, shown beside the chosen one. */
+const otherFull = (s: string) => fmtIn('full', CAL === 'hijri' ? 'gregory' : 'hijri').format(P.fromISO(s))
 // 2026-10-18 is a Sunday, so day i of that week is weekday i.
 const WEEKDAYS = Array.from({ length: 7 }, (_, i) => fmtWeekday.format(P.fromISO(P.addDays('2026-10-18', i))))
 const WEEKDAY_SHORT = WEEKDAYS.map((w) => w.replace(/^ال/, ''))
@@ -103,6 +118,7 @@ export function usePlan() {
 
 export default function PlanScreen(p: PlanScreenProps & { plan: P.Plan | null; setPlan: (plan: P.Plan | null) => void }) {
   const { plan, setPlan } = p
+  CAL = p.calendar
   const [editing, setEditing] = useState(false)
   const today = useToday()
 
@@ -111,7 +127,7 @@ export default function PlanScreen(p: PlanScreenProps & { plan: P.Plan | null; s
       <header className="plan-head">
         <h1 className="large-title">الحفظ</h1>
         <small>
-          {dayLong(today)} · {hijri(today)}
+          {dayLong(today)} · {otherFull(today)}
         </small>
       </header>
 
@@ -571,12 +587,12 @@ function Builder(p: { edition: Edition; today: string; plan: P.Plan | null; onSa
         ) : (
           <div className="field-row">
             <span>أختم يوم</span>
-            <input className="plan-date" type="date" value={endDate} min={today} onChange={(e) => e.target.value && setEndDate(e.target.value)} />
+            <DateField label="تاريخ الختم" calendar={CAL} value={endDate} min={today} onChange={setEndDate} />
           </div>
         )}
         <div className="field-row">
           <span>تاريخ البدء</span>
-          <input className="plan-date" type="date" value={start} onChange={(e) => e.target.value && setStart(e.target.value)} />
+          <DateField label="تاريخ البدء" calendar={CAL} value={start} onChange={setStart} />
         </div>
       </div>
 

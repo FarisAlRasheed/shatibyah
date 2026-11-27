@@ -3,7 +3,7 @@ import { BookOpen, Bookmark, Check, ChevronLeft, Download, FileText, GraduationC
 import { toArabicDigits, toLatinDigits } from './arabic'
 import { APP_VERSION } from './config'
 import { audioUrl, sectionOf, verseRange } from './data'
-import { NATIVE } from './native'
+import { IOS_APP, NATIVE } from './native'
 import { download, formatMB, isDownloaded, offlineSupported, remove } from './offline'
 import type { Bookmarks, Mastered, Notes, Settings, Theme, VerseFont } from './store'
 import { matchRanges } from './search'
@@ -495,7 +495,6 @@ export function ColorsField({ settings, setSettings }: FieldProps) {
  */
 export const EXTRAS: [keyof Settings & ('immersive' | 'rail' | 'backPill' | 'twins' | 'wirdStrip' | 'pageMarks' | 'sidePanel' | 'sketches'), string, string][] = [
   ['sketches', 'إظهار الرسوم على الأبيات', 'ما رسمته بيدك على الأبيات يظهر فوقها في صفحة القراءة'],
-  ['immersive', 'إخفاء الأشرطة أثناء القراءة', 'تختفي عند النزول في الصفحة وتعود عند الصعود أو اللمس'],
   ['rail', 'شريط التنقل السريع', 'اسحبه على حافة الصفحة للانتقال في المتن كله'],
   ['backPill', 'زر الرجوع بعد الانتقال', 'يعيدك إلى موضعك بعد الانتقال من البحث أو الفهرس'],
   ['twins', 'الأبيات المتشابهة الخواتيم', 'زر «متشابهات» للأبيات التي تنتهي بالكلمة نفسها'],
@@ -586,13 +585,29 @@ export function SettingsScreen(p: FieldProps & {
           <span>متابعة البيت المقروء</span>
           <input type="checkbox" className="switch" checked={s.autoScroll} onChange={(e) => setSettings((x) => ({ ...x, autoScroll: e.target.checked }))} />
         </label>
+        <div className="field-col">
+          <span>التقويم</span>
+          <div className="seg">
+            {(
+              [
+                ['hijri', 'هجري'],
+                ['gregory', 'ميلادي'],
+              ] as const
+            ).map(([k, label]) => (
+              <button key={k} className={(s.calendar ?? 'hijri') === k ? 'on' : ''} onClick={() => setSettings((x) => ({ ...x, calendar: k }))}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <small className="muted">لتواريخ خطة الحفظ</small>
+        </div>
       </div>
 
       <AppIconGroup />
 
       <h2 className="group-title">مزايا إضافية</h2>
       <div className="group">
-        {EXTRAS.map(([key, label, hint]) => (
+        {EXTRAS.filter(([key]) => !(IOS_APP && key === 'rail')).map(([key, label, hint]) => (
           <label key={key} className="field-row">
             <span className="list-main">
               {label}
