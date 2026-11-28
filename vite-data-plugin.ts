@@ -29,7 +29,10 @@ function manifest() {
       : []
   return {
     editions: read('editions', 'edition.json').map((e) => ({ id: e.id, name: e.name })),
-    reciters: read('reciters', 'reciter.json').map((r) => ({ id: r.id, name: r.name, editionId: r.editionId })),
+    // `order` keeps the list (and the default, the first one) stable as reciters are added; folder order is alphabetical.
+    reciters: read('reciters', 'reciter.json')
+      .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+      .map((r) => ({ id: r.id, name: r.name, editionId: r.editionId })),
     commentaries: read('commentaries', 'book.json').map((c) => ({ id: c.id, name: c.name, editionId: c.editionId })),
   }
 }

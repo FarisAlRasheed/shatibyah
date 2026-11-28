@@ -52,6 +52,8 @@ export interface Reciter {
   id: string
   name: string
   editionId: string
+  /** Place in the reciter list; the first is the default. */
+  order?: number
   source: string
   partial?: Range
   files: AudioFile[]

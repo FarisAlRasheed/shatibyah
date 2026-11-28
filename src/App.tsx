@@ -5,7 +5,7 @@ import { audioUrl, loadColors, loadEdition, loadManifest, loadPages, loadReciter
 import { ColorCard, fadeShare, type OpenMark } from './colors'
 import { DEFAULT_EDITION } from './config'
 import { toArabicDigits } from './arabic'
-import { cumulativeStages, idleState, RepeatPlayer, type PlayState } from './player'
+import { cumulativeStages, idleState, RepeatPlayer, type PlayerSession, type PlayState } from './player'
 import { useFits } from './kashida'
 import { DEFAULT_SIZE } from './zoom'
 import { useStored, type Bookmarks, type Mastered, type Notes, type RepeatSettings, type Settings, type Weak } from './store'
@@ -424,6 +424,17 @@ export default function App() {
     [settings.slipMarks, slipLog, slipTypes, edition],
   )
 
+  /** Change reciter from the player: the same session carries on from the same verse with the new voice. */
+  const [switching, setSwitching] = useState<{ at: number; session: PlayerSession } | null>(null)
+  useEffect(() => {
+    if (!switching || !reciter || reciter.id !== reciterId) return
+    setSwitching(null)
+    const { verses, opts, index, stages } = switching.session
+    const queue = verses.map((n) => timings.get(n)).filter((t): t is VerseTiming => !!t)
+    if (queue.length !== verses.length) return void playFrom(switching.at) // the new reciter lacks some verses
+    player.start(queue, opts, index, stages)
+  }, [reciter]) // eslint-disable-line react-hooks/exhaustive-deps
+
   if (error) return <div className="center-msg">تعذّر تحميل البيانات: {error}</div>
   if (!manifest || !edition) return <div className="center-msg">جارٍ التحميل…</div>
 
@@ -433,6 +444,13 @@ export default function App() {
   const hasAudio = !!reciter
 
   const togglePlay = () => (active ? player.toggle() : startRepeat())
+  const chooseReciter = (id: string) => {
+    if (id === reciterId) return
+    const session = player.session()
+    if (session && play.verse != null) setSwitching({ at: play.verse, session })
+    setSettings((x) => ({ ...x, reciterId: id }))
+  }
+
 
   /** «أتقنته» / «لم أتقنه» for a verse, from memorization mode or a test. */
   const grade = (n: number, yes: boolean) => {
@@ -1006,11 +1024,14 @@ export default function App() {
         </button>
       )}
       <div className="bottom-dock">
-        {active && (
+        {(active || switching) && (
           <MiniPlayer
-            state={play}
-            verse={play.verse}
+            state={switching ? { ...play, status: 'loading' } : play}
+            verse={play.verse ?? switching?.at ?? null}
             reciterName={reciters.find((r) => r.id === reciterId)?.name ?? ''}
+            reciters={reciters}
+            reciterId={reciterId ?? ''}
+            onReciter={chooseReciter}
             summary={summary}
             repeatTimes={play.verseTimes}
             onOpen={() => setMemorize(true)}

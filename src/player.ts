@@ -73,6 +73,13 @@ export const idleState: PlayState = {
 // Consecutive verses play straight through the file. Wherever playback must jump (a repeat,
 // a pause, a skipped verse), it starts a little before the verse and stops a little after it,
 // inside the silence between verses, so the jump never clips the reciter.
+export interface PlayerSession {
+  verses: number[]
+  opts: PlayOptions
+  index: number
+  stages?: Stage[]
+}
+
 export class RepeatPlayer {
   readonly audio = new Audio()
   private keepAlive = new Audio(silentWav())
@@ -150,6 +157,12 @@ export class RepeatPlayer {
       stages: this.stages.length,
     })
     void this.playCurrent(true)
+  }
+
+  /** What is playing, by verse number, so it can carry on with another reciter's timings. */
+  session(): PlayerSession | null {
+    if (this.state.status === 'idle' || !this.queue.length) return null
+    return { verses: this.queue.map((t) => t.n), opts: this.opts, index: this.state.index, stages: this.stages.length > 1 ? this.stages : undefined }
   }
 
   /** Change speed or pause length while playing. */
