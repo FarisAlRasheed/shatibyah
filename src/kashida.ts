@@ -23,7 +23,7 @@ export interface Fits {
 }
 
 export const DEFAULT_HALF_EM = 11.5
-const ALGO = 4 // bump to drop cached results when the rules below change
+const ALGO = 5 // bump to drop cached results when the rules below change
 const REF = 100 // px; widths scale with the font size, so everything is measured once in em
 const TATWEEL = 'ـ'
 const MARK = /[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿ]/

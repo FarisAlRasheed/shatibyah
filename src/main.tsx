@@ -1,7 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/amiri/arabic-400.css'
-import '@fontsource/amiri/arabic-700.css'
+// Full Amiri sets, not the arabic subset only: that subset has '(' but no ')', so round brackets drew reversed in RTL.
+import '@fontsource/amiri/400.css'
+import '@fontsource/amiri/700.css'
 import '@fontsource/scheherazade-new/arabic-400.css'
 import '@fontsource/noto-naskh-arabic/arabic-400.css'
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css'
