@@ -11,3 +11,8 @@ tools/text-review/pages/
 
 # Audio slices and page images rebuilt by content-review/_scripts
 content-review/_ref/
+
+# Recitation lab (RECITE-PLAN.md): samples, models, run output
+lab/recite/_samples/
+lab/recite/_models/
+lab/recite/_out/

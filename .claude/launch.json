@@ -39,6 +39,14 @@
         "--strictPort"
       ],
       "port": 5181
+    },
+    {
+      "name": "recite-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "lab/recite/mac-test/server.ts"
+      ],
+      "port": 5190
     }
   ]
 }

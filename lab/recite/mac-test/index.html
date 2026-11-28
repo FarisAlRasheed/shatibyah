@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار التسميع</title>
+<style>
+  :root {
+    --bg: #faf8f3; --card: #ffffff; --ink: #1d1b16; --muted: #6f6a5f; --line: #e6e1d6;
+    --accent: #1f6b4f; --accent-ink: #ffffff;
+    --ok: #1f7a4a; --ok-bg: #e3f3e9; --bad: #b3261e; --bad-bg: #fbe4e2; --skip: #7a7569; --skip-bg: #ecebe7;
+    --rec: #c62828;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412; --card: #1e1d1a; --ink: #ece8df; --muted: #a29d91; --line: #34322c;
+      --accent: #4fae86; --accent-ink: #0d1f17;
+      --ok: #7fd3a4; --ok-bg: #173225; --bad: #f2a29b; --bad-bg: #3d1c1a; --skip: #b5b0a5; --skip-bg: #2b2a26;
+      --rec: #ef5350;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, "SF Arabic", "Geeza Pro", system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pick input { width: 90px; font-size: 18px; text-align: center; padding: 6px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); padding: 6px 14px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .section { color: var(--muted); font-size: 14px; }
+
+  .words { font-family: "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif; font-size: 27px; line-height: 2.2;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin: 16px 0 4px; min-height: 2.4em; }
+  .words .br { flex-basis: 100%; height: 0; }
+  .w { padding: 0 8px; border-radius: 8px; display: inline-flex; flex-direction: column; align-items: center;
+    transition: background .2s, color .2s; }
+  .w small { font-family: -apple-system, "SF Arabic", sans-serif; font-size: 12px; line-height: 1.4;
+    min-height: 1.4em; margin-bottom: 2px; }
+  .w.ok { background: var(--ok-bg); color: var(--ok); }
+  .w.wrong { background: var(--bad-bg); color: var(--bad); }
+  .w.skipped { background: var(--skip-bg); color: var(--skip); text-decoration: line-through; }
+  .w.pending { color: var(--ink); }
+  .w.now { box-shadow: inset 0 -3px 0 var(--accent); border-radius: 8px 8px 2px 2px; }
+  .hide .w.pending { color: transparent; text-shadow: 0 0 14px color-mix(in srgb, var(--muted) 70%, transparent);
+    user-select: none; }
+
+  .opts { gap: 18px; font-size: 15px; }
+  .opts label { display: inline-flex; gap: 6px; align-items: center; }
+  select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .recbar { justify-content: center; gap: 16px; margin-top: 14px; }
+  #rec { width: 96px; height: 96px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink);
+    font-size: 16px; font-weight: 600; }
+  #rec.on { background: var(--rec); color: #fff; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--rec) 20%, transparent); } }
+  .meter { width: 120px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .08s; }
+  .hint { color: var(--muted); font-size: 13px; text-align: center; margin-top: 10px; }
+  .status { text-align: center; min-height: 1.6em; margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .status.err { color: var(--bad); }
+  .summary { text-align: center; margin: 6px 0 0; font-size: 15px; min-height: 1.5em; }
+  .heard { color: var(--muted); font-size: 14px; margin-top: 8px; text-align: center; min-height: 1.5em; }
+  .prev { font-size: 15px; }
+  .prev .words { font-size: 20px; margin: 8px 0 0; }
+  audio { width: 100%; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+  th { color: var(--muted); font-weight: 500; }
+  .dots { letter-spacing: 1px; font-size: 12px; }
+  @media (max-width: 520px) { .words { font-size: 22px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>اختبار التسميع</h1>
+  <p class="sub">صفحة تجربة على الماك فقط. سمِّع البيت فتتلوّن كلماته وأنت تقرأ: الأخضر صحيح، والأحمر خطأ، والمشطوب ساقط.</p>
+
+  <div class="card">
+    <div class="row pick">
+      <button id="prev" title="البيت السابق">→</button>
+      <input id="num" type="text" inputmode="numeric" value="1" aria-label="رقم البيت">
+      <button id="next" title="البيت التالي">←</button>
+      <button id="rand">بيت عشوائي</button>
+      <span class="section" id="section"></span>
+    </div>
+    <div class="words" id="words"></div>
+    <div class="summary" id="summary"></div>
+    <div class="heard" id="heard"></div>
+
+    <div class="row recbar">
+      <div class="meter" aria-hidden="true"><i id="level"></i></div>
+      <button id="rec">ابدأ</button>
+      <label><button id="uploadBtn" type="button">رفع ملف صوتي</button>
+        <input id="file" type="file" accept="audio/*" hidden></label>
+    </div>
+    <div class="hint">اضغط الزر أو مفتاح المسافة للبدء ثم للإيقاف.</div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card">
+    <div class="row opts">
+      <label><input type="checkbox" id="hide"> إخفاء البيت حتى أقرأه</label>
+      <label><input type="checkbox" id="auto" checked> الانتقال للبيت التالي تلقائيًا</label>
+    </div>
+    <div class="row opts" style="margin-top:10px">
+      <label>النموذج <select id="model"></select></label>
+      <label><input type="checkbox" id="prompt" checked> إعطاء البيت للنموذج</label>
+    </div>
+  </div>
+
+  <div class="card prev" id="prevCard" hidden>
+    <div class="row" style="justify-content:space-between"><b id="prevTitle"></b><span class="section" id="prevSummary"></span></div>
+    <div class="words" id="prevWords"></div>
+    <audio id="playback" controls></audio>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b>المحاولات السابقة</b>
+      <span class="section">تُحفظ في lab/recite/_samples/owner</span></div>
+    <table>
+      <thead><tr><th>البيت</th><th>النموذج</th><th>النتيجة</th><th>زمن التحليل</th></tr></thead>
+      <tbody id="history"></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id)
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
+const MODEL_NAMES = { base: 'base (148 م.ب) — المقترح للجوال', small: 'small (488 م.ب)', tiny: 'tiny (78 م.ب)', turbo: 'large-v3-turbo (للمقارنة فقط)' }
+const RATE = 16000
+const STEP = 0.5 * RATE          // send a live pass after each half second of new audio
+let count = 1173, current = 1, verse = null
+
+// ---------- bayt ----------
+function toNumber(s) { return Number(String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) }
+
+async function load(n) {
+  n = Math.min(Math.max(1, n | 0), count)
+  const r = await fetch('/api/verse?n=' + n)
+  if (!r.ok) return
+  verse = await r.json()
+  count = verse.count; current = n
+  $('num').value = AR(n)
+  $('section').textContent = verse.section
+  const ws = (verse.a + ' ' + verse.b).split(/\s+/).filter(Boolean)
+  render($('words'), ws.map(word => ({ word, mark: 'pending' })), -1)
+  $('summary').textContent = ''; $('heard').textContent = ''
+  try { localStorage.setItem('recite-n', n) } catch {}
+}
+const halfLength = () => verse ? verse.a.split(/\s+/).filter(Boolean).length : 0
+
+function render(el, words, now) {
+  const half = el === $('words') ? halfLength() : -1
+  el.innerHTML = words.map((w, k) => {
+    const note = w.mark === 'wrong' ? `سُمع: ${w.heard ?? ''}` : w.mark === 'skipped' ? 'لم تُسمع' : ''
+    return (k === half ? '<span class="br"></span>' : '') +
+      `<span class="w ${w.mark}${k === now ? ' now' : ''}"><small>${note}</small>${w.word}</span>`
+  }).join('')
+}
+
+function summarize(words) {
+  const c = m => words.filter(w => w.mark === m).length
+  return `✅ ${AR(c('ok'))}   ❌ ${AR(c('wrong'))}   ⚪ ${AR(c('skipped'))}`
+}
+
+$('prev').onclick = () => { if (!recording) load(current - 1) }
+$('next').onclick = () => { if (!recording) load(current + 1) }
+$('rand').onclick = () => { if (!recording) load(1 + Math.floor(Math.random() * count)) }
+$('num').onchange = () => load(toNumber($('num').value))
+$('hide').onchange = () => { $('words').classList.toggle('hide', $('hide').checked); save() }
+$('auto').onchange = save
+function save() { try { localStorage.setItem('recite-opts', JSON.stringify({ hide: $('hide').checked, auto: $('auto').checked })) } catch {} }
+
+function setStatus(t, err) { $('status').textContent = t; $('status').className = 'status' + (err ? ' err' : '') }
+
+// ---------- microphone ----------
+// The mic is opened once and kept open. Auto gain, noise suppression and echo cancellation are off:
+// auto gain is what made the first seconds quiet (it starts low and climbs).
+let ctx = null, node = null, recording = false
+let chunks = [], total = 0          // 16 kHz samples of the current bayt
+let acc = 0, cnt = 0, phase = 0, ratio = 3
+
+async function openMic() {
+  if (ctx) { await ctx.resume(); return }
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+  })
+  ctx = new AudioContext()
+  ratio = ctx.sampleRate / RATE
+  const code = `class Tap extends AudioWorkletProcessor {
+    process(inputs) { const ch = inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true }
+  }
+  registerProcessor('tap', Tap)`
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })))
+  node = new AudioWorkletNode(ctx, 'tap')
+  ctx.createMediaStreamSource(stream).connect(node)
+  node.port.onmessage = e => onAudio(e.data)
+}
+
+function onAudio(input) {
+  let peak = 0
+  const out = []
+  for (const x of input) {
+    peak = Math.max(peak, Math.abs(x))
+    acc += x; cnt++; phase += 1
+    if (phase >= ratio) { out.push(acc / cnt); acc = 0; cnt = 0; phase -= ratio }   // box filter down to 16 kHz
+  }
+  $('level').style.width = recording ? Math.min(100, peak * 300) + '%' : '0'
+  if (recording && out.length) { chunks.push(Float32Array.from(out)); total += out.length }
+}
+
+function audioUpTo(end, from = 0) {
+  const pcm = new Float32Array(end - from)
+  let pos = 0, at = 0
+  for (const c of chunks) {
+    const s = Math.max(from - at, 0), e = Math.min(end - at, c.length)
+    if (e > s) { pcm.set(c.subarray(s, e), pos); pos += e - s }
+    at += c.length
+    if (at >= end) break
+  }
+  return pcm
+}
+
+// Where speech starts: the first two 100 ms windows in a row clearly louder than the quietest window
+// heard so far. Returns a sample index (with 0.25 s of lead-in kept), or -1 if no speech yet.
+// Whisper rambles on silence (slow and wrong), so nothing is sent before speech and the silence
+// before it is cut off.
+function speechStart(pcm) {
+  const W = RATE / 10, rms = []
+  for (let at = 0; at + W <= pcm.length; at += W) {
+    let s = 0
+    for (let k = at; k < at + W; k++) s += pcm[k] * pcm[k]
+    rms.push(Math.sqrt(s / W))
+  }
+  if (!rms.length) return -1
+  const floor = Math.min(...rms)
+  const loud = r => r > Math.max(floor * 4, 0.004)
+  for (let k = 0; k + 1 < rms.length; k++) {
+    if (loud(rms[k]) && loud(rms[k + 1])) return Math.max(0, k * W - RATE / 4)
+  }
+  return -1
+}
+
+// 16-bit WAV, scaled so the loudest point is near full volume (at most 8×), so a quiet mic is still heard.
+function wav(pcm) {
+  let peak = 0
+  for (const x of pcm) peak = Math.max(peak, Math.abs(x))
+  const gain = peak > 0.003 ? Math.min(8, 0.9 / peak) : 1
+  const buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf)
+  const str = (o, s) => [...s].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)))
+  str(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVE'); str(12, 'fmt ')
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
+  v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true)
+  str(36, 'data'); v.setUint32(40, pcm.length * 2, true)
+  pcm.forEach((x, k) => v.setInt16(44 + k * 2, Math.max(-1, Math.min(1, x * gain)) * 32767, true))
+  return new Blob([buf], { type: 'audio/wav' })
+}
+
+// ---------- live checking ----------
+async function ask(path, blob, n, final) {
+  const q = new URLSearchParams({ n, model: $('model').value, prompt: $('prompt').checked ? '1' : '0', final: final ? '1' : '0' })
+  const r = await fetch(path + '?' + q, { method: 'POST', headers: { 'content-type': blob.type || 'application/octet-stream' }, body: blob })
+  const d = await r.json()
+  if (!r.ok) throw new Error(d.error)
+  return d
+}
+
+async function start() {
+  try { await openMic() } catch (e) { return setStatus('لم يُسمح بالميكروفون: ' + e.message, true) }
+  chunks = []; total = 0; acc = cnt = phase = 0
+  recording = true
+  $('rec').classList.add('on'); $('rec').textContent = 'إيقاف'
+  setStatus('يستمع… سمِّع البيت')
+  $('prevCard').hidden = true
+  liveLoop()
+}
+
+async function stop() {
+  recording = false
+  $('rec').classList.remove('on'); $('rec').textContent = 'ابدأ'
+  $('level').style.width = '0'
+  const all = audioUpTo(total)
+  const from = speechStart(all)
+  if (from < 0 || total - from < RATE * 0.6) { setStatus(''); return }   // nothing said for this bayt
+  setStatus('يحلّل التسجيل كاملًا…')
+  const blob = wav(all.subarray(from))
+  try {
+    const d = applyFinal(await ask('/api/live', blob, current, true))
+    showLive(d, true)
+    if (d.saved) showPrev(d, blob)
+    setStatus(d.saved ? '' : 'لم تُسمع كلمة صحيحة من هذا البيت، فلم تُحفظ المحاولة')
+    history()
+  } catch (e) { setStatus('خطأ: ' + e.message, true) }
+}
+
+$('rec').onclick = () => (recording ? stop() : start())
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !['INPUT', 'SELECT'].includes(e.target.tagName)) { e.preventDefault(); $('rec').click() }
+})
+
+// Live passes can disagree a little; a word that came out right stays right on screen (sticky), and a
+// word right in two passes in a row counts as said even if the final pass misses it.
+let sticky = new Set(), stable = new Set(), lastOk = new Set()
+function resetLive() { sticky = new Set(); stable = new Set(); lastOk = new Set() }
+function applyLive(d) {
+  const ok = new Set(d.words.flatMap((w, k) => (w.mark === 'ok' ? [k] : [])))
+  ok.forEach(k => { sticky.add(k); if (lastOk.has(k)) stable.add(k) })
+  lastOk = ok
+  sticky.forEach(k => { if (d.words[k]) d.words[k].mark = 'ok' })
+  return d
+}
+function applyFinal(d) {
+  stable.forEach(k => { if (d.words[k]) d.words[k].mark = 'ok' })
+  return d
+}
+
+// After the last word: wait for the breath before the next bayt (two quiet 100 ms windows), so the
+// end of the last word is not carried into the next bayt. Returns the sample to cut at, or -1.
+function pauseAfter(from) {
+  const all = audioUpTo(total)
+  const start = speechStart(all)
+  const W = RATE / 10
+  let floor = Infinity
+  for (let at = 0; at + W <= all.length; at += W) {
+    let s = 0
+    for (let k = at; k < at + W; k++) s += all[k] * all[k]
+    floor = Math.min(floor, Math.sqrt(s / W))
+  }
+  const quiet = at => { let s = 0; for (let k = at; k < at + W; k++) s += all[k] * all[k]; return Math.sqrt(s / W) < Math.max(floor * 4, 0.004) }
+  for (let at = Math.max(from, start); at + 2 * W <= all.length; at += W / 2) {
+    if (quiet(at) && quiet(at + W)) return at + W
+  }
+  return all.length - from > 1.5 * RATE ? all.length : -1   // no pause within 1.5 s: cut anyway
+}
+
+async function liveLoop() {
+  let sent = 0, finishing = -1
+  resetLive()
+  while (recording) {
+    if (finishing >= 0) {
+      // The bayt is done; cut at the pause, judge it, and carry on with the next bayt.
+      const cut = pauseAfter(finishing)
+      if (cut < 0) { await new Promise(r => setTimeout(r, 60)); continue }
+      const n = current, all = audioUpTo(total)
+      const from = Math.max(0, speechStart(all))
+      const blob = wav(all.subarray(from, cut)), rest = all.subarray(cut)
+      const keep = stable
+      chunks = [rest]; total = rest.length; sent = 0; finishing = -1
+      resetLive()
+      ask('/api/live', blob, n, true).then(f => {
+        keep.forEach(k => { if (f.words[k]) f.words[k].mark = 'ok' })
+        if (f.saved) { showPrev(f, blob); history() }
+      }).catch(() => {})
+      await load(n + 1)
+      continue
+    }
+    if (total - sent < STEP || total < RATE) { await new Promise(r => setTimeout(r, 60)); continue }
+    sent = total
+    const n = current
+    const heardSoFar = audioUpTo(sent)
+    const from = speechStart(heardSoFar)
+    if (from < 0 || sent - from < RATE * 0.8) continue
+    let d
+    try { d = await ask('/api/live', wav(heardSoFar.subarray(from)), n, false) } catch (e) { setStatus('خطأ: ' + e.message, true); continue }
+    if (!recording || n !== current) continue
+    showLive(applyLive(d), false)
+    const N = d.words.length
+    if ($('auto').checked && d.reached === N && d.words[N - 1].mark === 'ok' && current < count) finishing = sent
+  }
+}
+
+function showLive(d, final) {
+  const now = final ? -1 : Math.max(0, d.reached - 1)
+  render($('words'), d.words, d.words[now]?.mark === 'pending' || d.reached === 0 ? now : -1)
+  $('summary').textContent = summarize(d.words) + `   ·   ${AR(d.seconds.toFixed(2))} ث للتحليل`
+  $('heard').textContent = d.heard ? 'سمع النموذج: ' + d.heard : ''
+}
+
+function showPrev(d, blob) {
+  $('prevCard').hidden = false
+  $('prevTitle').textContent = 'البيت ' + AR(d.n)
+  $('prevSummary').textContent = summarize(d.words)
+  render($('prevWords'), d.words, -1)
+  $('playback').src = URL.createObjectURL(blob)
+}
+
+// ---------- upload ----------
+$('uploadBtn').onclick = () => $('file').click()
+$('file').onchange = async () => {
+  const f = $('file').files[0]; $('file').value = ''
+  if (!f || recording) return
+  setStatus('يحلّل الملف…')
+  try {
+    const d = await ask('/api/upload', f, current, true)
+    showLive(d, true); showPrev(d, f); setStatus(''); history()
+  } catch (e) { setStatus('خطأ: ' + e.message, true) }
+}
+
+// ---------- history ----------
+async function history() {
+  const rows = await (await fetch('/api/history')).json()
+  const dot = { ok: '🟢', wrong: '🔴', skipped: '⚪', pending: '⚪' }
+  $('history').innerHTML = rows.map(r => `<tr>
+    <td>${AR(r.n)}</td><td>${r.model}${r.prompt ? ' + البيت' : ''}</td>
+    <td class="dots">${r.marks.map(m => dot[m]).join('')}</td>
+    <td>${AR(r.seconds.toFixed(2))} ث</td></tr>`).join('') || '<tr><td colspan="4">لا محاولات بعد</td></tr>'
+}
+
+// ---------- start ----------
+async function init() {
+  try {
+    const o = JSON.parse(localStorage.getItem('recite-opts') || '{}')
+    if (o.hide) $('hide').checked = true
+    if (o.auto === false) $('auto').checked = false
+  } catch {}
+  $('words').classList.toggle('hide', $('hide').checked)
+  const m = await (await fetch('/api/models?warm=base')).json()
+  $('model').innerHTML = m.models.map(k => `<option value="${k}">${MODEL_NAMES[k] || k}</option>`).join('')
+  let saved = 1
+  try { saved = Number(localStorage.getItem('recite-n')) || 1 } catch {}
+  await load(saved)
+  history()
+}
+init()
+</script>
+</body>
+</html>
