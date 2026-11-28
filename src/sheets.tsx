@@ -292,7 +292,10 @@ export function plural(n: number, f: Forms) {
 }
 
 function duration(sec: number) {
-  if (sec < 50) return `${toArabicDigits(Math.max(5, Math.round(sec / 5) * 5))} ثانية`
+  if (sec < 50) {
+    const s = Math.max(5, Math.round(sec / 5) * 5)
+    return `${toArabicDigits(s)} ${s <= 10 ? 'ثوانٍ' : 'ثانية'}`
+  }
   const min = Math.max(1, Math.round(sec / 60))
   if (min < 60) return min <= 2 ? MINUTES[min === 1 ? 'one' : 'two'] : plural(min, MINUTES)
   const h = Math.floor(min / 60)

@@ -258,7 +258,7 @@ export class RepeatPlayer {
           const ok = () => (cleanup(), resolve())
           const bad = () => (
             cleanup(),
-            reject(new Error(navigator.onLine ? 'تعذّر تحميل الملف الصوتي' : 'لا يوجد اتصال وهذه السورة غير منزّلة. نزّلها من زر ⤓'))
+            reject(new Error(navigator.onLine ? 'تعذّر تحميل الملف الصوتي' : 'لا يوجد اتصال وهذا الباب غير منزّل. نزّله من الإعدادات ← الاستماع دون اتصال'))
           )
           const cleanup = () => {
             this.audio.removeEventListener('loadedmetadata', ok)
@@ -484,13 +484,17 @@ const FIRST_LEAD = 0.15 // before a file's first verse the spoken title sits clo
 const key = (t: VerseTiming) => `${t.file}:${t.n}`
 
 // One second of 8 kHz 8-bit mono silence as a WAV data URL (built here, nothing to download).
+// A quarter second of silence at CD rate. On Android the WebView opens its one output stream at
+// the rate of the first sound played, and this plays first; an 8 kHz file made the reciter sound
+// like a telephone (everything above 4 kHz cut).
 function silentWav() {
-  const rate = 8000
-  const bytes = new Uint8Array(44 + rate)
+  const rate = 44100
+  const len = rate / 4 // samples, one byte each
+  const bytes = new Uint8Array(44 + len)
   const view = new DataView(bytes.buffer)
   const text = (at: number, s: string) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)))
   text(0, 'RIFF')
-  view.setUint32(4, 36 + rate, true)
+  view.setUint32(4, 36 + len, true)
   text(8, 'WAVEfmt ')
   view.setUint32(16, 16, true) // fmt chunk size
   view.setUint16(20, 1, true) // PCM
@@ -500,7 +504,7 @@ function silentWav() {
   view.setUint16(32, 1, true) // block align
   view.setUint16(34, 8, true) // bits per sample
   text(36, 'data')
-  view.setUint32(40, rate, true)
+  view.setUint32(40, len, true)
   bytes.fill(128, 44) // 8-bit PCM is unsigned: 128 is silence
   let bin = ''
   for (const b of bytes) bin += String.fromCharCode(b)

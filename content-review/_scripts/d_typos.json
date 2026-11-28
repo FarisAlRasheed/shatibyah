@@ -1,0 +1,686 @@
+{
+ "D-i1b---P68~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b1---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-i1b---notes~fidelity-source": {
+  "action": "ask",
+  "note": "«الجديد» → «الحديد»: unclear. Please check."
+ },
+ "D-i1b---P72-P81~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b9---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b23---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b27---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b29---P10~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b32---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b42---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b46---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b46---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b47---P10~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b49---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b49---P27-fid~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b49---P16-contra~contradiction-opinion": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b56---P5~contradiction-opinion": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b56---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b64---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b64---P8-P18~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b64---P18~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b65---P4-P6~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b66---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b68---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b72---P9~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b73---P2-P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b73---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b86---P10~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b86---P10-P14~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b91---P8-fid~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b98---P15~fidelity-source": {
+  "action": "ask",
+  "note": "«والمقال» → «والمظلل» changes the wording; we can't confirm it without the printed book."
+ },
+ "D-b100---P10~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b100---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b102---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b103---P15~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b106---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b107---P11~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b108---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b108---P7~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b110---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b142---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b154---P6~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b156---P9~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b158---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b160---P10~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b168---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b168---P47~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b168---P43~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b171---P40~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b171---P53~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b176---P1~fidelity-source": {
+  "action": "ask",
+  "note": "«بعد السكون» → «قبل السكون» changes the meaning. Please check against the printed book."
+ },
+ "D-b176---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b176---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b183---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b183---P13~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b185---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b189---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b192---P9~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b192---P11~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b192---P7~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b192---P19~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b195---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b196---P6~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b206---P17~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b206---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b209---P18~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b209---P23~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b216---P19~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b218---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b222---P7~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b226---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b226---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b237---P12~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b240---P7~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b241---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b241---P17~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b243---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b244---P45~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b250---P17~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b252---P14~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b254---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b259---P27~fidelity-source": {
+  "action": "ask",
+  "note": "«(الموالي) الولى» → «(المولى) الولي»: unsure which form the book uses."
+ },
+ "D-b262---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b277---P6~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b281---P11~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b281---P29~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b295---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b304---P6~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b309---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b314---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b316---P9~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b321---P32~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b337---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b343---P46~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b345---P9~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b355---P12~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b355---P49~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b359---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b365---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b369---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b372---P13~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b373---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b380---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b381---P6~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b381---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b393---P12~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b420---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b430---P2~fidelity-source": {
+  "action": "ask",
+  "note": "Changes both the word and the surah (الأعراف → الإسراء). Please check."
+ },
+ "D-b435---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b442---P14~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b446---P12~fidelity-source": {
+  "action": "ask",
+  "note": "Half of this is wrong: the poem has «زَكَا جَنىً», which Gemini would change to «جنا». The other half («دالا» → «دلا») is right. Please check."
+ },
+ "D-b468---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b475---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b489---P0~fidelity-source": {
+  "action": "ask",
+  "note": "«مولاها» → «موليها»: these are two readings, so it isn't a clear typo. Please check."
+ },
+ "D-b498---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b538---P13~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b576---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b578---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b593---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b593---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b603---P5~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b604---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b604---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b606---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b609---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b631---P2~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b651---P4~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b654---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b670---P15~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b682---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b682---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b708---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b724---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b724---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b733---P0~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b854---P5-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b858---P3-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b858---P1-fidelity~fidelity-source": {
+  "action": "ask",
+  "note": "«قبل» → «بعد» changes the meaning. Please check."
+ },
+ "D-b863---P2-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b867---P2-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b874---P2-fidelity~fidelity-source": {
+  "action": "ask",
+  "note": "«قبل» → «بعد» changes the meaning. Please check."
+ },
+ "D-b879---P0-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b892---P0-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b895---P2-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b905---P6-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b909---P0-fidelity~fidelity-source": {
+  "action": "ask",
+  "note": "«الصاد» → «السين»: depends on the passage. Please check."
+ },
+ "D-b909---P1-fidelity~fidelity-source": {
+  "action": "ask",
+  "note": "«الصاد» → «السين»: depends on the passage. Please check."
+ },
+ "D-b910---P1-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b919---P0-contradiction~contradiction-opinion": {
+  "action": "ask",
+  "note": "«بنصب» → «برفع» changes the ruling. Please check against the printed book."
+ },
+ "D-b924---P0-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P0-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P1-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P20-fidelity-ikhtiyar~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P20-fidelity-lam~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P7-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P4-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P9-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P11-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P22-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b934---P16-fidelity~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b952---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b965---P14-a~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b967---P8~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b979---P0-a~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b985---P0-a~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b986---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b993---P3~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b1010---P4-a~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b1040---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b1043---P1-a~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ },
+ "D-b1046---P1~fidelity-source": {
+  "action": "fix",
+  "note": "A clear typo in the Turath text (letters or a dropped character). Fixed. The meaning is unchanged."
+ }
+}

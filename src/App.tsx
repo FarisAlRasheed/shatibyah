@@ -574,7 +574,7 @@ export default function App() {
         : `تكرار البيت ×${times(play.verseTimes)}`
       : play.verseTimes === 1 && play.rangeTimes === 1
         ? 'قراءة متصلة'
-        : `${toArabicDigits(play.total)} أبيات · كل بيت ×${times(play.verseTimes)}${play.rangeTimes !== 1 ? ` · الدورة ×${times(play.rangeTimes)}` : ''}`
+        : `${plural(play.total, VERSES)} · كل بيت ×${times(play.verseTimes)}${play.rangeTimes !== 1 ? ` · الدورة ×${times(play.rangeTimes)}` : ''}`
 
   const panelEl = (() => {
     const close = () => setPanel(null)

@@ -4,12 +4,16 @@ import { toArabicDigits, toLatinDigits } from './arabic'
 import { sectionOf, verseRange } from './data'
 import { reviewDue, shuffled, weakNow } from './review'
 import type { Mastered, Weak } from './store'
+import { plural, VERSES } from './sheets'
 import type { Edition, Range, Verse } from './types'
 import './listener.css'
 import './quiz.css'
 
 const ar = toArabicDigits
-const versesWord = (n: number) => (n === 1 ? 'بيت واحد' : n === 2 ? 'بيتان' : n <= 10 ? `${ar(n)} أبيات` : `${ar(n)} بيتًا`)
+const versesWord = (n: number) => plural(n, VERSES)
+/** «وبيت واحد آخر»، «وبيتان آخران»، «و٣ أبيات أخرى»، «و١٥ بيتًا آخر». */
+const moreVerses = (n: number) =>
+  n === 1 ? 'وبيت واحد آخر' : n === 2 ? 'وبيتان آخران' : n % 100 >= 3 && n % 100 <= 10 ? `و${versesWord(n)} أخرى` : `و${versesWord(n)} آخر`
 
 type Source = 'range' | 'weak' | 'review'
 type Kind = 'b' | 'all' | 'next' | 'twins'
@@ -151,7 +155,7 @@ export default function Quiz(p: {
                   <span className="verse-text">{t.b}</span> <small className="muted">({ar(t.n)})</small>
                 </p>
               ))}
-              {twins.length > 6 && <small className="muted">و{versesWord(twins.length - 6)} أخرى</small>}
+              {twins.length > 6 && <small className="muted">{moreVerses(twins.length - 6)}</small>}
             </div>
           )}
         </div>

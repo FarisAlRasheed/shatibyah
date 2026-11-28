@@ -16,6 +16,7 @@ import {
   type SlipSession,
   type SlipType,
 } from './slips'
+import { plural, VERSES } from './sheets'
 import type { SetState } from './sheets'
 import type { Edition, Range, Verse } from './types'
 import './listener.css'
@@ -25,7 +26,9 @@ const dateFmt = new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'long', h
 const when = (at: number) => ar(dateFmt.format(new Date(at)))
 const rangeLabel = (r: Range) => (r.from === r.to ? `البيت ${ar(r.from)}` : `الأبيات ${ar(r.from)}–${ar(r.to)}`)
 const slipsLabel = (n: number) => (n === 0 ? 'بلا أخطاء' : n === 1 ? 'خطأ واحد' : n === 2 ? 'خطآن' : n <= 10 ? `${ar(n)} أخطاء` : `${ar(n)} خطأً`)
-const versesWord = (n: number) => (n === 1 ? 'بيت واحد' : n === 2 ? 'بيتان' : n <= 10 ? `${ar(n)} أبيات` : `${ar(n)} بيتًا`)
+const versesWord = (n: number) => plural(n, VERSES)
+const sessionsLabel = (n: number) =>
+  n === 1 ? 'جلسة واحدة محفوظة' : n === 2 ? 'جلستان محفوظتان' : n % 100 >= 3 && n % 100 <= 10 ? `${ar(n)} جلسات محفوظة` : `${ar(n)} جلسةً محفوظةً`
 const dot = (color: string) => ({ '--slip': color }) as CSSProperties
 
 /** The row in الحفظ (inside the «الاختبار والتسميع» group). */
@@ -36,7 +39,7 @@ export function ListenerCard({ sessions, onOpen }: { sessions: number; onOpen: (
           <span className="list-main">
             التسميع على مستمع
             <small className="muted">
-              يمسك المستمع الجهاز ويلمس كل كلمة أخطأت فيها{sessions > 0 ? ` · ${sessions === 1 ? 'جلسة واحدة محفوظة' : `${ar(sessions)} جلسات محفوظة`}` : ''}
+              يمسك المستمع الجهاز ويلمس كل كلمة أخطأت فيها{sessions > 0 ? ` · ${sessionsLabel(sessions)}` : ''}
             </small>
           </span>
           <ChevronLeft size={18} className="chev" />

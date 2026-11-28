@@ -624,7 +624,7 @@ export function SettingsScreen(p: FieldProps & {
         <>
           <h2 className="group-title">الاستماع دون اتصال</h2>
           {NATIVE ? (
-            <p className="muted">التلاوة كاملةً مضمّنة في التطبيق، وتعمل دون اتصال.</p>
+            <p className="muted">القراءة الصوتية كاملةً مضمّنة في التطبيق، وتعمل دون اتصال.</p>
           ) : (
             <Downloads edition={p.edition} reciter={p.reciter} />
           )}

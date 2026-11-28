@@ -69,14 +69,20 @@ const otherFull = (s: string) => fmtIn('full', CAL === 'hijri' ? 'gregory' : 'hi
 const WEEKDAYS = Array.from({ length: 7 }, (_, i) => fmtWeekday.format(P.fromISO(P.addDays('2026-10-18', i))))
 const WEEKDAY_SHORT = WEEKDAYS.map((w) => w.replace(/^ال/, ''))
 
-/** Arabic counted noun: 1 → singular, 2 → dual, 3–10 → plural, 11+ → accusative singular. */
-function counted(n: number, one: string, two: string, few: string, many: string) {
+/** Arabic counted noun: 1 → singular, 2 → dual, 3–10 → plural, 11–99 → accusative singular, 100, 200… → `base`. */
+function counted(n: number, one: string, two: string, few: string, many: string, base = many) {
   if (n === 1) return one
   if (n === 2) return two
-  return `${ar(n)} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`
+  const tail = n % 100
+  return `${ar(n)} ${tail >= 3 && tail <= 10 ? few : tail >= 11 ? many : base}`
 }
-const daysWord = (n: number) => counted(n, 'يوم واحد', 'يومان', 'أيام', 'يومًا')
-const versesWord = (n: number) => counted(n, 'بيت واحد', 'بيتان', 'أبيات', 'بيتًا')
+/** The word that follows a number shown on its own (the digits sit above it). */
+const unit = (n: number, one: string, two: string, few: string, many: string) =>
+  n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? few : many
+const daysWord = (n: number) => counted(n, 'يوم واحد', 'يومان', 'أيام', 'يومًا', 'يوم')
+const versesWord = (n: number) => counted(n, 'بيت واحد', 'بيتان', 'أبيات', 'بيتًا', 'بيت')
+/** After «آخر» the noun is in the genitive: آخر يوم، آخر يومين، آخر ٣ أيام، آخر ١٥ يومًا. */
+const lastDays = (n: number) => (n === 1 ? 'آخر يوم' : n === 2 ? 'آخر يومين' : `آخر ${daysWord(n)}`)
 const lateWord = (n: number) => (n === 1 ? 'متأخر بيوم' : n === 2 ? 'متأخر بيومين' : `متأخر ${daysWord(n)}`)
 
 const rangeLabel = (r: Range) => (r.from === r.to ? `البيت ${ar(r.from)}` : `الأبيات ${ar(r.from)}–${ar(r.to)}`)
@@ -208,7 +214,7 @@ function PlanView(
           <div>
             <Flame size={18} />
             <strong>{ar(streak)}</strong>
-            <small>{streak === 1 ? 'يوم متتالٍ' : 'أيام متتالية'}</small>
+            <small>{unit(streak, 'يوم متتالٍ', 'يومان متتاليان', 'أيام متتالية', 'يومًا متتاليًا')}</small>
           </div>
           <div>
             <CalendarCheck size={18} />
@@ -218,7 +224,7 @@ function PlanView(
           <div>
             <GraduationCap size={18} />
             <strong>{ar(plan.perDay)}</strong>
-            <small>{plan.perDay === 1 ? 'بيت في اليوم' : 'أبيات في اليوم'}</small>
+            <small>{unit(plan.perDay, 'بيت في اليوم', 'بيتان في اليوم', 'أبيات في اليوم', 'بيتًا في اليوم')}</small>
           </div>
         </div>
       </div>
@@ -259,7 +265,7 @@ function PlanView(
         </div>
         <div className="field-row">
           <span>المراجعة</span>
-          <small className="muted">{plan.review ? `آخر ${daysWord(plan.review)}` : 'بلا مراجعة'}</small>
+          <small className="muted">{plan.review ? lastDays(plan.review) : 'بلا مراجعة'}</small>
         </div>
         <button className="field-row plan-action" onClick={p.onEdit}>
           <span>
@@ -296,7 +302,7 @@ function scopeLabel(edition: Edition, plan: P.Plan) {
   if (s.kind === 'all') return edition.partial ? 'كل المتاح' : 'المتن كاملًا'
   if (s.kind === 'range') return `${ar(s.from)}–${ar(s.to)}`
   const titles = edition.sections.filter((x) => s.ids.includes(x.id)).map((x) => x.title)
-  return titles.length > 2 ? `${ar(titles.length)} أبواب` : titles.join('، ')
+  return titles.length > 2 ? counted(titles.length, 'باب واحد', 'بابان', 'أبواب', 'بابًا', 'باب') : titles.join('، ')
 }
 
 function TodayCard(p: {
@@ -617,7 +623,7 @@ function Builder(p: { edition: Edition; today: string; plan: P.Plan | null; onSa
       <h2 className="group-title">المراجعة اليومية</h2>
       <div className="group">
         <div className="field-row">
-          <span>{review ? `راجع أوراد آخر ${daysWord(review)}` : 'بلا مراجعة'}</span>
+          <span>{review ? `راجع أوراد ${lastDays(review)}` : 'بلا مراجعة'}</span>
           <Stepper value={review} min={0} max={30} onChange={setReview} />
         </div>
       </div>
@@ -627,11 +633,11 @@ function Builder(p: { edition: Edition; today: string; plan: P.Plan | null; onSa
           <>
             <div>
               <strong>{ar(pv.perDay)}</strong>
-              <small>{pv.perDay === 1 ? 'بيت يوميًا' : 'أبيات يوميًا'}</small>
+              <small>{unit(pv.perDay, 'بيت يوميًا', 'بيتان يوميًا', 'أبيات يوميًا', 'بيتًا يوميًا')}</small>
             </div>
             <div>
               <strong>{ar(pv.days)}</strong>
-              <small>{pv.days === 1 ? 'يوم حفظ' : 'أيام حفظ'}</small>
+              <small>{unit(pv.days, 'يوم حفظ', 'يوما حفظ', 'أيام حفظ', 'يومًا للحفظ')}</small>
             </div>
             <div>
               <strong>{dayShort(pv.finish)}</strong>
