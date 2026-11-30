@@ -1,6 +1,6 @@
 # Store publishing plan (2026-11-17)
 
-How to get «الشاطبية» onto the App Store and Google Play. Nothing here is built yet; the open decisions in the last section come first. The rules of `UX-PLAN.md` still apply.
+How to get «الشاطبية» onto the App Store and Google Play. **The App Store part is now detailed in `store/APP-STORE-PLAN.md` (2026-11-29), with all texts, pages and screenshots.** The open decisions in the last section come first. The rules of `UX-PLAN.md` still apply.
 
 ## Where the app stands
 
@@ -12,7 +12,7 @@ How to get «الشاطبية» onto the App Store and Google Play. Nothing here
 | Android | Capacitor project in `android/` (2026-11-17), same app ID, adaptive icon; a debug APK builds. Not run on a device yet; background audio, back button and release signing still to do (phase 3) |
 | App size | 73 MB, of which 72 MB is the bundled audio and data |
 | User data | Kept in the web view's local storage only; no account, no server, no analytics |
-| Network use | None, except the WhatsApp contact link |
+| Network use | None, except the email contact link |
 | Git | The iOS work and the last features are not committed |
 
 ## Phase 0: decisions and paperwork (before any code)
@@ -83,4 +83,4 @@ How to get «الشاطبية» onto the App Store and Google Play. Nothing here
 5. **Price.** Free with no ads and no purchases, or something else.
 6. **Audio.** Keep it inside the app (73 MB download, works offline at once) or download it on first launch (small app, needs hosting and a download screen).
 7. **Name and ID.** App Store names must be unique, and «الشاطبية» alone is probably taken. The bundle ID `com.farisalrasheed.shatibyah` can never change after the first upload.
-8. **Contact.** The app links to the owner's WhatsApp number; in a public app every user sees it.
+8. **Contact.** Done 2026-11-30: WhatsApp number removed; the app and support page show only farisalrasheed.dev@gmail.com.

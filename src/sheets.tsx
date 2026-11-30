@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { Bookmark, BookmarkCheck, Flag, GraduationCap, Pencil, Play, Repeat, TextSelect, X } from 'lucide-react'
 import { toArabicDigits, toLatinDigits } from './arabic'
 import { useSwipe } from './gestures'
-import { APP_VERSION, OWNER_EMAIL, OWNER_WHATSAPP } from './config'
+import { APP_VERSION, OWNER_EMAIL } from './config'
 import { sectionOf, verseRange } from './data'
 import { cumulativeStages, type PlayState, type Stage } from './player'
 import type { Notes, RepeatSettings } from './store'
@@ -246,11 +246,6 @@ export function FlagSheet(p: { n: number; edition: Edition; reciter: Reciter | n
       </div>
       <textarea rows={3} placeholder="وصف المشكلة (اختياري)" value={comment} onChange={(e) => setComment(e.target.value)} />
       <div className="row">
-        {OWNER_WHATSAPP && (
-          <a className="btn" href={`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">
-            إرسال عبر واتساب
-          </a>
-        )}
         {OWNER_EMAIL && (
           <a className="btn" href={`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}>
             إرسال بالبريد
@@ -268,7 +263,7 @@ export function FlagSheet(p: { n: number; edition: Edition; reciter: Reciter | n
           {copied ? 'نُسخ ✓' : 'نسخ نص البلاغ'}
         </button>
       </div>
-      {!OWNER_WHATSAPP && !OWNER_EMAIL && <p className="muted">لم يُضبط رقم واتساب أو بريد المسؤول بعد؛ يمكنك نسخ البلاغ وإرساله يدويًا.</p>}
+      {!OWNER_EMAIL && <p className="muted">لم يُضبط بريد المسؤول بعد؛ يمكنك نسخ البلاغ وإرساله يدويًا.</p>}
     </Sheet>
   )
 }

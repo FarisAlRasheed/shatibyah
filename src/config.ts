@@ -1,7 +1,8 @@
 // Owner contact for "report a problem".
-// WhatsApp number in international format without + or spaces, e.g. "9665XXXXXXXX".
-export const OWNER_WHATSAPP = '966560209077'
-export const OWNER_EMAIL = 'farsalrasheed27@gmail.com'
+export const OWNER_EMAIL = 'farisalrasheed.dev@gmail.com'
+
+// The public web app; the privacy policy and support pages live here (public/privacy.html, public/support.html).
+export const SITE_URL = 'https://shatibyah.vercel.app'
 
 export const APP_VERSION = '0.2.0-farsh'
 export const DEFAULT_EDITION = 'qasim'

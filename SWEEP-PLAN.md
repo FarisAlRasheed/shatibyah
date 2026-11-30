@@ -1,6 +1,6 @@
 # App sweep plan (2026-10-21)
 
-Done already: owner WhatsApp `966560209077` and email `farsalrasheed27@gmail.com` are set in `src/config.ts` (goes live with the next deploy).
+Done already: owner contact email is set in `src/config.ts` (WhatsApp number removed before store upload) (goes live with the next deploy).
 
 How the list was made: I read all the app code and ran the main flows in the browser at phone size: reader, verse sheet, repeat, memorization, test-yourself, index, search, saved, settings, both editions, and themes.
 
