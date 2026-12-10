@@ -1,0 +1,1086 @@
+[
+ {
+  "verse": 170,
+  "half": "a",
+  "before": "جِاْيٓءَ",
+  "after": "جِاْىٓءَ",
+  "why": "image: final ya printed dotless (t/text_A.jsonl)"
+ },
+ {
+  "verse": 228,
+  "half": "a",
+  "before": "شَيۡءࣲ",
+  "after": "شَىۡءࣲ",
+  "why": "image: final ya printed dotless (t/text_A.jsonl)"
+ },
+ {
+  "verse": 229,
+  "half": "a",
+  "before": "وَشَيۡءࣲ",
+  "after": "وَشَىۡءࣲ",
+  "why": "image: final ya printed dotless (t/text_A.jsonl)"
+ },
+ {
+  "verse": 447,
+  "half": "a",
+  "before": "جِاْيٓءَ",
+  "after": "جِاْىٓءَ",
+  "why": "image: final ya printed dotless (t/text_B.jsonl)"
+ },
+ {
+  "verse": 448,
+  "half": "b",
+  "before": "وَسِيٓءَ",
+  "after": "وَسِىٓءَ",
+  "why": "image: final ya printed dotless (t/text_B.jsonl)"
+ },
+ {
+  "verse": 545,
+  "half": "a",
+  "before": "وَبَيۡتِي",
+  "after": "وَبَيۡتِى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 545,
+  "half": "a",
+  "before": "وَعَهۡدِي",
+  "after": "وَعَهۡدِى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 545,
+  "half": "b",
+  "before": "وَرَبِّي",
+  "after": "وَرَبِّى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 545,
+  "half": "b",
+  "before": "مِنِّي",
+  "after": "مِنِّى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 557,
+  "half": "b",
+  "before": "أَنِّي",
+  "after": "أَنِّى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 586,
+  "half": "a",
+  "before": "وَجۡهِي",
+  "after": "وَجۡهِى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 586,
+  "half": "a",
+  "before": "وَإِنِّي",
+  "after": "وَإِنِّى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 586,
+  "half": "b",
+  "before": "وَمِنِّيَ",
+  "after": "وَمِنِّىَ",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 586,
+  "half": "b",
+  "before": "وَأَنصَارِيَ",
+  "after": "وَأَنصَارِىَ",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 631,
+  "half": "b",
+  "before": "وَلِي",
+  "after": "وَلِى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 631,
+  "half": "b",
+  "before": "وَيَدِي",
+  "after": "وَيَدِى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 631,
+  "half": "b",
+  "before": "أُمِّي",
+  "after": "أُمِّى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 679,
+  "half": "b",
+  "before": "وَجۡهِي،",
+  "after": "وَجۡهِى،",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 680,
+  "half": "a",
+  "before": "وَرَبِّي،",
+  "after": "وَرَبِّى،",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 680,
+  "half": "a",
+  "before": "صِرَٰطِي",
+  "after": "صِرَٰطِى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 680,
+  "half": "b",
+  "before": "وَمَحۡيَايَ",
+  "after": "وَمَحۡيَاىَ",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 687,
+  "half": "a",
+  "before": "وَيُغۡشِي",
+  "after": "وَيُغۡشِى",
+  "why": "image: final ya printed dotless (t/text_C.jsonl)"
+ },
+ {
+  "verse": 748,
+  "half": "a",
+  "before": "يَهِدِّي",
+  "after": "يَهِدِّى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 754,
+  "half": "a",
+  "before": "وَنَفۡسِيَ",
+  "after": "وَنَفۡسِىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 754,
+  "half": "b",
+  "before": "أَجۡرِي",
+  "after": "أَجۡرِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 755,
+  "half": "b",
+  "before": "وَبَادِيَ",
+  "after": "وَبَادِىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 770,
+  "half": "a",
+  "before": "عَنِّي",
+  "after": "عَنِّى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 770,
+  "half": "b",
+  "before": "وَضَيۡفِي",
+  "after": "وَضَيۡفِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 770,
+  "half": "b",
+  "before": "وَلَٰكِنِّي",
+  "after": "وَلَٰكِنِّى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 770,
+  "half": "b",
+  "before": "وَنُصۡحِيَ",
+  "after": "وَنُصۡحِىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 771,
+  "half": "a",
+  "before": "وَتَوۡفِيقِي",
+  "after": "وَتَوۡفِيقِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 771,
+  "half": "a",
+  "before": "وَرَهۡطِيَ",
+  "after": "وَرَهۡطِىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 771,
+  "half": "b",
+  "before": "أَجۡرِي",
+  "after": "أَجۡرِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 775,
+  "half": "b",
+  "before": "وَبُشۡرَٰيَ",
+  "after": "وَبُشۡرَٰىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 783,
+  "half": "a",
+  "before": "وَنُوحِي",
+  "after": "وَنُوحِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 783,
+  "half": "b",
+  "before": "نُوحِي",
+  "after": "نُوحِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 784,
+  "half": "a",
+  "before": "نُـۨجِي",
+  "after": "نُـۨجِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 785,
+  "half": "a",
+  "before": "رَبِّي",
+  "after": "رَبِّى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 785,
+  "half": "b",
+  "before": "أَرَىٰنِي",
+  "after": "أَرَىٰنِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 785,
+  "half": "b",
+  "before": "نَفۡسِي،",
+  "after": "نَفۡسِى،",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 785,
+  "half": "b",
+  "before": "لَيَحۡزُنُنِي",
+  "after": "لَيَحۡزُنُنِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 786,
+  "half": "b",
+  "before": "ءَابَآءِي،",
+  "after": "ءَابَآءِى،",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 794,
+  "half": "b",
+  "before": "يَسۡتَوِي",
+  "after": "يَسۡتَوِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 797,
+  "half": "a",
+  "before": "ٱلَّذِي",
+  "after": "ٱلَّذِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 798,
+  "half": "b",
+  "before": "مُصۡرِخِيَّ",
+  "after": "مُصۡرِخِىَّ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 801,
+  "half": "b",
+  "before": "عِبَادِيَ",
+  "after": "عِبَادِىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 808,
+  "half": "b",
+  "before": "شُرَكَايَ",
+  "after": "شُرَكَاىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 815,
+  "half": "b",
+  "before": "فِي",
+  "after": "فِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 829,
+  "half": "b",
+  "before": "رَبِّيَ",
+  "after": "رَبِّىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 854,
+  "half": "a",
+  "before": "وَمَكَّنَنِي",
+  "after": "وَمَكَّنَنِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 859,
+  "half": "a",
+  "before": "مَعِي،",
+  "after": "مَعِى،",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 859,
+  "half": "a",
+  "before": "وَرَبِّي",
+  "after": "وَرَبِّى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 866,
+  "half": "a",
+  "before": "وَنُنجِي",
+  "after": "وَنُنجِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 870,
+  "half": "a",
+  "before": "وَرَآءِيَ",
+  "after": "وَرَآءِىَ",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 870,
+  "half": "b",
+  "before": "وَرَبِّي",
+  "after": "وَرَبِّى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 870,
+  "half": "b",
+  "before": "وَءَاتَىٰنِي",
+  "after": "وَءَاتَىٰنِى",
+  "why": "image: final ya printed dotless (t/text_D.jsonl)"
+ },
+ {
+  "verse": 979,
+  "half": "a",
+  "before": "نُجَٰزِي",
+  "after": "نُجَٰزِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 983,
+  "half": "a",
+  "before": "وَأَجۡرِي،",
+  "after": "وَأَجۡرِى،",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 983,
+  "half": "a",
+  "before": "عِبَادِي،",
+  "after": "عِبَادِى،",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1004,
+  "half": "b",
+  "before": "وَبَعۡدِي،",
+  "after": "وَبَعۡدِى،",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1004,
+  "half": "b",
+  "before": "مَسَّنِي،",
+  "after": "مَسَّنِى،",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1004,
+  "half": "b",
+  "before": "لَعۡنَتِي",
+  "after": "لَعۡنَتِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1014,
+  "half": "a",
+  "before": "ذَرُونِيَ",
+  "after": "ذَرُونِىَ",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1014,
+  "half": "a",
+  "before": "وَٱدۡعُونِي",
+  "after": "وَٱدۡعُونِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1014,
+  "half": "a",
+  "before": "وَإِنِّي",
+  "after": "وَإِنِّى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1014,
+  "half": "b",
+  "before": "وَأَمۡرِيَ",
+  "after": "وَأَمۡرِىَ",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 983,
+  "half": "a",
+  "before": "رَبِّيَ",
+  "after": "رَبِّىَ",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 992,
+  "half": "b",
+  "before": "مَالِي",
+  "after": "مَالِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 992,
+  "half": "b",
+  "before": "وَإِنِّي",
+  "after": "وَإِنِّى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1017,
+  "half": "a",
+  "before": "شُرَكَآءِيَ",
+  "after": "شُرَكَآءِىَ",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1017,
+  "half": "b",
+  "before": "رَبِّي",
+  "after": "رَبِّى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1020,
+  "half": "a",
+  "before": "فَيُوحِي",
+  "after": "فَيُوحِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1029,
+  "half": "a",
+  "before": "بِ:تَحۡتِي،",
+  "after": "بِ:تَحۡتِى،",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1029,
+  "half": "a",
+  "before": "عِبَادِي",
+  "after": "عِبَادِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1029,
+  "half": "a",
+  "before": "وَيَغۡلِي",
+  "after": "وَيَغۡلِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1032,
+  "half": "a",
+  "before": "لِيَجۡزِيَ",
+  "after": "لِيَجۡزِىَ",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1035,
+  "half": "a",
+  "before": "تَعِدَانِنِي",
+  "after": "تَعِدَانِنِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1037,
+  "half": "a",
+  "before": "وَلَٰكِنِّي",
+  "after": "وَلَٰكِنِّى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1037,
+  "half": "a",
+  "before": "تَعِدَانِنِي",
+  "after": "تَعِدَانِنِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1037,
+  "half": "b",
+  "before": "وَإِنِّي",
+  "after": "وَإِنِّى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1037,
+  "half": "b",
+  "before": "وَأَوۡزِعۡنِي",
+  "after": "وَأَوۡزِعۡنِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1058,
+  "half": "a",
+  "before": "ذِي",
+  "after": "ذِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1067,
+  "half": "a",
+  "before": "رُسُلِي",
+  "after": "رُسُلِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1072,
+  "half": "a",
+  "before": "وَبَعۡدِي",
+  "after": "وَبَعۡدِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1072,
+  "half": "a",
+  "before": "وَأَنصَارِي",
+  "after": "وَأَنصَارِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1077,
+  "half": "b",
+  "before": "مَعِي",
+  "after": "مَعِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1077,
+  "half": "b",
+  "before": "وَأَهۡلَكَنِي",
+  "after": "وَأَهۡلَكَنِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 1084,
+  "half": "a",
+  "before": "بَيۡتِي",
+  "after": "بَيۡتِى",
+  "why": "image: final ya printed dotless (t/text_E.jsonl)"
+ },
+ {
+  "verse": 713,
+  "half": "a",
+  "before": "وَرَبِّي،",
+  "after": "وَرَبِّى،",
+  "why": "image: final ya printed dotless (/text_F1.jsonl)"
+ },
+ {
+  "verse": 713,
+  "half": "a",
+  "before": "مَعِي،",
+  "after": "مَعِى،",
+  "why": "image: final ya printed dotless (/text_F1.jsonl)"
+ },
+ {
+  "verse": 713,
+  "half": "a",
+  "before": "بَعۡدِي",
+  "after": "بَعۡدِى",
+  "why": "image: final ya printed dotless (/text_F1.jsonl)"
+ },
+ {
+  "verse": 713,
+  "half": "b",
+  "before": "ءَايَٰتِي",
+  "after": "ءَايَٰتِى",
+  "why": "image: final ya printed dotless (/text_F1.jsonl)"
+ },
+ {
+  "verse": 719,
+  "half": "a",
+  "before": "حَـِۧيَ",
+  "after": "حَـِۧىَ",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 737,
+  "half": "b",
+  "before": "وَمَعِي",
+  "after": "وَمَعِى",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 885,
+  "half": "b",
+  "before": "لَعَلِّي،",
+  "after": "لَعَلِّى،",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 885,
+  "half": "b",
+  "before": "أَخِي",
+  "after": "أَخِى",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 886,
+  "half": "a",
+  "before": "وَذِكۡرِي",
+  "after": "وَذِكۡرِى",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 886,
+  "half": "b",
+  "before": "تَنِي،",
+  "after": "تَنِى،",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 886,
+  "half": "b",
+  "before": "نَفۡسِي،",
+  "after": "نَفۡسِى،",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 886,
+  "half": "b",
+  "before": "إِنَّنِي،",
+  "after": "إِنَّنِى،",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 886,
+  "half": "b",
+  "before": "رَأۡسِيَ",
+  "after": "رَأۡسِىَ",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 743,
+  "half": "a",
+  "before": "قُضِيَ",
+  "after": "قُضِىَ",
+  "why": "image: final ya printed dotless (/text_F2.jsonl)"
+ },
+ {
+  "verse": 891,
+  "half": "b",
+  "before": "وَنُـۨجِي",
+  "after": "وَنُـۨجِى",
+  "why": "image: final ya printed dotless (/text_F3.jsonl)"
+ },
+ {
+  "verse": 892,
+  "half": "b",
+  "before": "مَعِي،",
+  "after": "مَعِى،",
+  "why": "image: final ya printed dotless (/text_F3.jsonl)"
+ },
+ {
+  "verse": 892,
+  "half": "b",
+  "before": "عِبَادِيَ",
+  "after": "عِبَادِىَ",
+  "why": "image: final ya printed dotless (/text_F3.jsonl)"
+ },
+ {
+  "verse": 902,
+  "half": "b",
+  "before": "بَيۡتِيَ",
+  "after": "بَيۡتِىَ",
+  "why": "image: final ya printed dotless (/text_F3.jsonl)"
+ },
+ {
+  "verse": 911,
+  "half": "b",
+  "before": "لَعَلِّيَ",
+  "after": "لَعَلِّىَ",
+  "why": "image: final ya printed dotless (/text_F3.jsonl)"
+ },
+ {
+  "verse": 915,
+  "half": "a",
+  "before": "وَدُرِّيࣱّ",
+  "after": "وَدُرِّىࣱّ",
+  "why": "image: final ya printed dotless (/text_F3.jsonl)"
+ },
+ {
+  "verse": 931,
+  "half": "a",
+  "before": "أَجۡرِي",
+  "after": "أَجۡرِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 931,
+  "half": "a",
+  "before": "عِبَادِي",
+  "after": "عِبَادِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 931,
+  "half": "a",
+  "before": "وَلِي،",
+  "after": "وَلِى،",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 931,
+  "half": "a",
+  "before": "مَعِي",
+  "after": "مَعِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 931,
+  "half": "b",
+  "before": "رَبِّيَ",
+  "after": "رَبِّىَ",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 942,
+  "half": "a",
+  "before": "بِهَٰدِي",
+  "after": "بِهَٰدِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 942,
+  "half": "a",
+  "before": "تَهۡدِي",
+  "after": "تَهۡدِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 942,
+  "half": "a",
+  "before": "ٱلۡعُمۡيَ",
+  "after": "ٱلۡعُمۡىَ",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 944,
+  "half": "a",
+  "before": "وَأَوۡزِعۡنِي",
+  "after": "وَأَوۡزِعۡنِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 945,
+  "half": "a",
+  "before": "نُرِيَ",
+  "after": "نُرِىَ",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 948,
+  "half": "a",
+  "before": "يُصَدِّقُنِي",
+  "after": "يُصَدِّقُنِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 951,
+  "half": "a",
+  "before": "وَعِندِي",
+  "after": "وَعِندِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 951,
+  "half": "a",
+  "before": "وَإِنِّيَ",
+  "after": "وَإِنِّىَ",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 951,
+  "half": "b",
+  "before": "رَبِّي",
+  "after": "رَبِّى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 951,
+  "half": "b",
+  "before": "مَعِي",
+  "after": "مَعِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 957,
+  "half": "b",
+  "before": "وَرَبِّي،",
+  "after": "وَرَبِّى،",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 957,
+  "half": "b",
+  "before": "عِبَادِي،",
+  "after": "عِبَادِى،",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 957,
+  "half": "b",
+  "before": "أَرۡضِيَ",
+  "after": "أَرۡضِىَ",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 963,
+  "half": "a",
+  "before": "أُخۡفِي",
+  "after": "أُخۡفِى",
+  "why": "image: final ya printed dotless (/text_F4.jsonl)"
+ },
+ {
+  "verse": 1089,
+  "half": "b",
+  "before": "وَثُلۡثَيۡ",
+  "after": "وَثُلۡثَىۡ",
+  "why": "image: final ya printed dotless (/text_F5.jsonl)"
+ },
+ {
+  "verse": 1119,
+  "half": "b",
+  "before": "وَلِي",
+  "after": "وَلِى",
+  "why": "image: final ya printed dotless (/text_F5.jsonl)"
+ },
+ {
+  "verse": 449,
+  "half": "b",
+  "before": "هِيَ",
+  "after": "هِىَ",
+  "why": "checked by hand: dotless in print"
+ },
+ {
+  "verse": 485,
+  "half": "a",
+  "before": "وَأَرۡنِي",
+  "after": "وَأَرۡنِى",
+  "why": "checked by hand: dotless in print"
+ },
+ {
+  "verse": 515,
+  "half": "a",
+  "before": "وَفِي",
+  "after": "وَفِى",
+  "why": "checked by hand: dotless in print"
+ },
+ {
+  "verse": 650,
+  "half": "a",
+  "before": "فِي",
+  "after": "فِى",
+  "why": "checked by hand: dotless in print"
+ },
+ {
+  "verse": 757,
+  "half": "b",
+  "before": "ـبُنَيَّ",
+  "after": "ـبُنَىَّ",
+  "why": "checked by hand: dotless in print"
+ },
+ {
+  "verse": 989,
+  "half": "a",
+  "before": "فِي",
+  "after": "فِى",
+  "why": "checked by hand: dotless in print"
+ },
+ {
+  "verse": 590,
+  "half": "a",
+  "before": "وَفِي أُمِّ مَعْ فِي أُمِّهَا، فَلِأُمِّهِ",
+  "after": "وَفِى أُمِّ مَعْ فِى أُمِّهَا، فَلِأُمِّهِ",
+  "why": "checked by hand: both فى dotless"
+ },
+ {
+  "verse": 941,
+  "half": "b",
+  "before": "حُلَا",
+  "after": "حُلَى",
+  "why": "checked by hand: printed حُلَى"
+ },
+ {
+  "verse": 984,
+  "half": "a",
+  "before": "فَتْحِ",
+  "after": "فَتْح",
+  "why": "checked by hand: no kasra in print"
+ },
+ {
+  "verse": 752,
+  "half": "a",
+  "before": "وَمَ",
+  "after": "وَمَا",
+  "why": "checked by hand: print ends half a with وَمَا"
+ },
+ {
+  "verse": 772,
+  "half": "a",
+  "before": "وَيَـٰ أَبَتَ",
+  "after": "وَيَـٰأَبَتَ",
+  "why": "checked by hand: one word in print"
+ },
+ {
+  "verse": 533,
+  "half": "b",
+  "before": "نَ عَنۡهُ",
+  "after": "نَ، عَنۡهُ",
+  "why": "checked by hand: comma in print"
+ },
+ {
+  "verse": 1135,
+  "half": "a",
+  "before": "رِبا",
+  "after": "رِبًا",
+  "why": "checked by hand: tanwin in print"
+ },
+ {
+  "verse": 1027,
+  "half": "a",
+  "before": "تَشۡتَهِي حَقُّ",
+  "after": "تَشۡتَهِى حَقُّ",
+  "why": "checked by hand: dotless in print"
+ },
+ {
+  "verse": 50,
+  "half": "b",
+  "span": "ذَ → ذَا",
+  "why": "colour covers ذَا"
+ },
+ {
+  "verse": 137,
+  "half": "b",
+  "span": "ذَ → ذَا",
+  "why": "colour covers ذَا"
+ },
+ {
+  "verse": 264,
+  "half": "a",
+  "span": "ذَ → ذَا",
+  "why": "colour covers ذَا"
+ },
+ {
+  "verse": 327,
+  "half": "b",
+  "span": "بَارِئۡكُمُ → بَارِئۡكُمُۥ",
+  "why": "small waw is green"
+ },
+ {
+  "verse": 1157,
+  "half": "a",
+  "span": "رَاءٌ → وَرَاءٌ",
+  "why": "the وَ is green too"
+ },
+ {
+  "verse": 209,
+  "before": "أُنْزِلاَ",
+  "after": "اُنْزِلاَ",
+  "why": "owner checked on the page: no hamza in print (my change undone)"
+ },
+ {
+  "verse": 926,
+  "before": "لَيۡتَنِي",
+  "after": "لَيۡتَنِى",
+  "why": "owner checked on the page: ya dotless in print (my change undone)"
+ },
+ {
+  "verse": 224,
+  "before": "ٱلنَّسِيٓءُ",
+  "after": "ٱلنَّسِىٓءُ",
+  "why": "owner checked on the page: ya dotless in print"
+ },
+ {
+  "verse": 985,
+  "before": "ٱلسَّيِّيِٕ",
+  "after": "ٱلسَّيِّىِٕ",
+  "why": "owner checked on the page: last ya dotless in print"
+ },
+ {
+  "verse": 1064,
+  "before": "غَنِيُّ",
+  "after": "غَنِىُّ",
+  "why": "owner checked on the page: ya dotless in print"
+ },
+ {
+  "verse": 892,
+  "before": "مَسَّنِي",
+  "after": "مَسَّنِى",
+  "why": "owner checked on the page: ya dotless in print"
+ },
+ {
+  "verse": 1008,
+  "before": "النَّبَأ",
+  "after": "النَّبَأِ",
+  "why": "owner checked on the page: kasra on the hamza"
+ },
+ {
+  "verse": 779,
+  "before": "حَٰشَ",
+  "after": "حَٰشَٰ",
+  "why": "owner checked on the page: small alif after the shin"
+ },
+ {
+  "verse": 480,
+  "span": "لَا → لَ",
+  "why": "owner: only the lam is red"
+ }
+]

@@ -1,0 +1,2230 @@
+[
+ {
+  "id": "119a4",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     77
+    ]
+   ],
+   "x": "الله يعلم ما يسرون",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     2,
+     255
+    ]
+   ],
+   "x": "يعلم ما بين أيديهم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "evidence": "al-Wafi: يَعْلَمُ ما بَيْنَ أَيْدِيهِمْ; Ibn al-Qasih: يعلم ما بين أيديهم البقرة; editor ref 2:255"
+ },
+ {
+  "id": "130a2",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     254
+    ]
+   ],
+   "x": "أن يأتي يوم لا",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "Ibn al-Qasih: مراده يأتي يوم لا مرد له (no surah named; 2:254 is a different phrase)"
+ },
+ {
+  "id": "134a34",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     21
+    ]
+   ],
+   "x": "الذي خلقكم والذين",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     6,
+     2
+    ]
+   ],
+   "x": "هو الذي خلقكم من طين",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: وخلقكم من طين الانعام (editor ref 6:2)"
+ },
+ {
+  "id": "134b26",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     20,
+     132
+    ]
+   ],
+   "x": "نحن نرزقك والعاقبة",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "explanations give نرزقك without any surah"
+ },
+ {
+  "id": "140a0",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     6,
+     101
+    ]
+   ],
+   "x": "صاحبة وخلق كل شيء وهو",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     25,
+     2
+    ]
+   ],
+   "x": "خلق كل شيء فقدره",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: خلق كل شيء فقدره تقديرا الفرقان"
+ },
+ {
+  "id": "140a13",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     6,
+     101
+    ]
+   ],
+   "x": "صاحبة وخلق كل شيء وهو",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     25,
+     2
+    ]
+   ],
+   "x": "خلق كل شيء فقدره",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: خلق كل شيء فقدره تقديرا الفرقان"
+ },
+ {
+  "id": "140a21",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     25,
+     10
+    ]
+   ],
+   "x": "ويجعل لك قصورا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "ويجعل لك قصورا given without any surah"
+ },
+ {
+  "id": "157a30",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     5,
+     39
+    ]
+   ],
+   "x": "تاب من بعد ظلمه وأصلح",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "no explicit surah for من بعد ظلمه; Abu Shama surah list names الشورى not المائدة; ambiguous"
+ },
+ {
+  "id": "157b2",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     19,
+     29
+    ]
+   ],
+   "x": "في المهد صبيا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "Abu Shama examples list names سورة مريم for في المهد صبيا (order of examples)"
+ },
+ {
+  "id": "157b22",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     41,
+     28
+    ]
+   ],
+   "x": "دار الخلد جزاء",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "Abu Shama examples list names سورة فصلت for دار الخلد جزاء"
+ },
+ {
+  "id": "157b34",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     120
+    ],
+    [
+     13,
+     37
+    ]
+   ],
+   "x": "من العلم ما لك · من العلم ما لك",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     13,
+     37
+    ]
+   ],
+   "x": "من العلم ما لك",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Abu Shama examples list names سورة الرعد for من العلم ما لك; البقرة not named"
+ },
+ {
+  "id": "170a4",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     39,
+     69
+    ]
+   ],
+   "x": "الكتاب وجيء بالنبيين",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     89,
+     23
+    ]
+   ],
+   "x": "وجيء يومئذ بجهنم",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: مثال الياء وجيء يومئذ الفجر"
+ },
+ {
+  "id": "170a28",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     20
+    ]
+   ],
+   "x": "ولو شاء الله",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "explanations give شاء (شاء الله) with no surah"
+ },
+ {
+  "id": "170b15",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     28,
+     59
+    ]
+   ],
+   "x": "في أمها رسولا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "في أمها رسولا given without naming a surah"
+ },
+ {
+  "id": "170b19",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     28,
+     59
+    ]
+   ],
+   "x": "في أمها رسولا",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "في أمها رسولا given without naming a surah"
+ },
+ {
+  "id": "170b29",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     275
+    ]
+   ],
+   "x": "سلف وأمره إلى الله",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "وأمره إلى الله given without naming a surah"
+ },
+ {
+  "id": "172a23",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     285
+    ]
+   ],
+   "x": "آمن الرسول",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "al-Wafi gives the example «آمن الرسول» as a rule example without naming a surah"
+ },
+ {
+  "id": "172a32",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     21,
+     99
+    ]
+   ],
+   "x": "لو كان هؤلاء آلهة",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "al-Wafi gives the example «هؤلاء آلهة» as a rule example without naming a surah"
+ },
+ {
+  "id": "172b0",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     21,
+     99
+    ]
+   ],
+   "x": "لو كان هؤلاء آلهة",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "al-Wafi gives the example «هؤلاء آلهة» as a rule example without naming a surah"
+ },
+ {
+  "id": "172b3",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     21,
+     99
+    ]
+   ],
+   "x": "هؤلاء آلهة ما وردوها",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "al-Wafi gives the example «هؤلاء آلهة» as a rule example without naming a surah"
+ },
+ {
+  "id": "172b14",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     177
+    ]
+   ],
+   "x": "والنبيين وآتى المال",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "al-Wafi gives the example «وآتى المال» as a rule example without naming a surah"
+ },
+ {
+  "id": "172b23",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     3,
+     193
+    ]
+   ],
+   "x": "ينادي للإيمان أن",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "al-Wafi gives the example «ينادي للإيمان» as a rule example without naming a surah"
+ },
+ {
+  "id": "173b12",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     185
+    ]
+   ],
+   "x": "فيه القرآن هدى",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "القرآن given as a generic rule example, no surah or حيث وقع"
+ },
+ {
+  "id": "173b24",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     17,
+     34
+    ]
+   ],
+   "x": "كان مسئولا",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "مسؤولا given as a generic rule example, no surah"
+ },
+ {
+  "id": "174a29",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     10,
+     15
+    ]
+   ],
+   "x": "لقاءنا ائت بقرآن",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "ائت بقرآن given as example; surah list in Abu Shama not clearly tied to it"
+ },
+ {
+  "id": "195b27",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     13,
+     5
+    ]
+   ],
+   "x": "أئذا كنا ترابا أئنا",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     37,
+     36
+    ]
+   ],
+   "x": "أئنا لتاركوا آلهتنا",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: أأنا لتاركوا آلهتنا الصافات (editor ref 37:36)"
+ },
+ {
+  "id": "203a19",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     26,
+     187
+    ],
+    [
+     34,
+     9
+    ]
+   ],
+   "x": "كسفا من السماء إن",
+   "note": "في الشعراء وسبأ",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     34,
+     9
+    ]
+   ],
+   "x": "كسفا من السماء إن في ذلك",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Abu Shama: والمكسورتين بقوله في سبأ من السماء إن في ذلك; الشعراء not named"
+ },
+ {
+  "id": "211b0",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     142
+    ]
+   ],
+   "x": "من يشاء إلى صراط",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     10,
+     25
+    ]
+   ],
+   "x": "يهدي من يشاء إلى صراط مستقيم",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: يهدي من يشاء إلى صراط مستقيم يونس (editor ref 10:25)"
+ },
+ {
+  "id": "215b33",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     3,
+     145
+    ]
+   ],
+   "x": "كتابا مؤجلا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "Abu Shama: كتابا مؤجلا quoted as example; no surah named"
+ },
+ {
+  "id": "225b26",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     31
+    ]
+   ],
+   "x": "وعلم آدم الأسماء",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "آدم given as a generic example of the rule; no surah named"
+ },
+ {
+  "id": "247a2",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     14
+    ]
+   ],
+   "x": "نحن مستهزئون",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "مستهزئون given as a rule example with no surah named"
+ },
+ {
+  "id": "256a10",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     30
+    ]
+   ],
+   "x": "وإذ قال ربك",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "explanations treat إذ as a rule term (the word whose ذال is judged); no surah/ayah named"
+ },
+ {
+  "id": "258a12",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     60
+    ]
+   ],
+   "x": "عينا قد علم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "قد is a rule term (دال قد) in explanations; no surah/ayah named"
+ },
+ {
+  "id": "258b6",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     210
+    ]
+   ],
+   "x": "هل ينظرون",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "هل is a rule term in explanations; no surah/ayah named"
+ },
+ {
+  "id": "258b13",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     88
+    ]
+   ],
+   "x": "غلف بل لعنهم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "بل is a rule term in explanations; no surah/ayah named"
+ },
+ {
+  "id": "259a7",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     30
+    ]
+   ],
+   "x": "وإذ قال ربك",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "إذ is the rule term (ذال إذ); no surah/ayah named for it"
+ },
+ {
+  "id": "262a2",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     60
+    ]
+   ],
+   "x": "عينا قد علم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "قد is the rule term (دال قد); no surah/ayah named for it"
+ },
+ {
+  "id": "270a6",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     88
+    ]
+   ],
+   "x": "غلف بل لعنهم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "بل is a rule term; explanations give many examples (بل تأتيهم، بل ظننتم...), none tied to 2:88"
+ },
+ {
+  "id": "270a13",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     210
+    ]
+   ],
+   "x": "هل ينظرون",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "هل is a rule term; examples (هل تنقمون، هل ننبئكم...) none tied to 2:210"
+ },
+ {
+  "id": "274a29",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     30
+    ]
+   ],
+   "x": "وإذ قال ربك",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "إذ is a rule term; examples (إذ ذهب، إذ ظلموا) not tied to 2:30"
+ },
+ {
+  "id": "274b2",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     60
+    ]
+   ],
+   "x": "عينا قد علم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "قد is a rule term; examples (قد تبين، وقد دخلوا) not tied to 2:60"
+ },
+ {
+  "id": "275b7",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     88
+    ]
+   ],
+   "x": "غلف بل لعنهم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "بل is a rule term; examples (بل رفعه، بل لا تكرمون، بل ربكم) not tied to 2:88"
+ },
+ {
+  "id": "275b14",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     210
+    ]
+   ],
+   "x": "هل ينظرون",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "هل is a rule term; examples (هل لكم، هل رأيتم) not tied to 2:210"
+ },
+ {
+  "id": "283a33",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     51
+    ]
+   ],
+   "x": "ثم اتخذتم العجل",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     45,
+     35
+    ]
+   ],
+   "x": "اتخذتم آيات الله هزوا",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: نحو اتخذتم آيات الله الجاثية (editor ref 45:35)"
+ },
+ {
+  "id": "293a0",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     143
+    ]
+   ],
+   "x": "الذين هدى الله",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "«هدى» is a generic grammar example of the imala rule; no surah named"
+ },
+ {
+  "id": "293a9",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     102
+    ]
+   ],
+   "x": "لمن اشتراه",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "«اشترى» is a generic grammar example of the imala rule; no surah named"
+ },
+ {
+  "id": "293a24",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     4,
+     135
+    ]
+   ],
+   "x": "تتبعوا الهوى أن",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "«الهوى» is a generic grammar example of the imala rule; no surah named"
+ },
+ {
+  "id": "293a36",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     272
+    ]
+   ],
+   "x": "ليس عليك هداهم",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "«هداهم» is a generic grammar example of the imala rule; no surah named"
+ },
+ {
+  "id": "296b9",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     14
+    ]
+   ],
+   "x": "وإذا خلوا إلى شياطينهم",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "إلى is named only as a particle (حتى إلى على) that is not inclined; no surah/place"
+ },
+ {
+  "id": "296b28",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     55
+    ]
+   ],
+   "x": "حتى نرى الله جهرة",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "حتى is named only as a particle that is not inclined; no surah/place"
+ },
+ {
+  "id": "296b43",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     2,
+     5
+    ]
+   ],
+   "x": "أولئك على هدى",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "على is named only as a particle that is not inclined; no surah/place"
+ },
+ {
+  "id": "297b25",
+  "verdict": "blank",
+  "before": {
+   "q": [
+    [
+     6,
+     63
+    ]
+   ],
+   "x": "لئن أنجانا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": null,
+   "x": null,
+   "note": null,
+   "u": 1
+  },
+  "evidence": "أنجى examples: فلما أنجاهم، أنجاكم، فأنجاه الله (العنكبوت)، نجانا (الأعراف); لئن أنجانا (6:63) not named"
+ },
+ {
+  "id": "304a9",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     79,
+     29
+    ],
+    [
+     79,
+     46
+    ],
+    [
+     91,
+     1
+    ]
+   ],
+   "x": "وأخرج ضحاها · أو ضحاها · والشمس وضحاها",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     91,
+     1
+    ]
+   ],
+   "x": "والشمس وضحاها",
+   "note": null,
+   "u": null
+  },
+  "evidence": "al-Wafi: وَضُحاها في وَالشَّمْسِ وَضُحاها (النازعات not named)"
+ },
+ {
+  "id": "322b12",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     41
+    ]
+   ],
+   "x": "أول كافر به",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     9,
+     123
+    ]
+   ],
+   "x": "يلونكم من الكفار",
+   "note": "من الكفار",
+   "u": null
+  },
+  "evidence": "al-Wafi: يَلُونَكُمْ مِنَ الْكُفَّارِ ; أَوَّلَ كافِرٍ بِهِ explicitly not imalated, so 2:41 is wrong (surah not named, phrase matched in Mushaf)"
+ },
+ {
+  "id": "342a33",
+  "verdict": "bad_quote",
+  "before": {
+   "q": [
+    [
+     15,
+     78
+    ],
+    [
+     26,
+     176
+    ],
+    [
+     38,
+     13
+    ],
+    [
+     50,
+     14
+    ]
+   ],
+   "x": "أصحاب الأيكة",
+   "note": "حيث وقع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     15,
+     78
+    ],
+    [
+     26,
+     176
+    ],
+    [
+     38,
+     13
+    ],
+    [
+     50,
+     14
+    ]
+   ],
+   "x": null,
+   "note": "حيث وقع",
+   "u": null
+  },
+  "evidence": "Abu Shama: ومثال ما قبله يا اصحاب الايكه ; الايكه جات في القران في غير هاتين السورتين (Shu'ara/Sad ayahs spell لئيكة so quote is not in them)"
+ },
+ {
+  "id": "391a4",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     260
+    ]
+   ],
+   "x": "رب أرني كيف",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     7,
+     143
+    ]
+   ],
+   "x": "رب أرني أنظر إليك",
+   "note": null,
+   "u": null
+  },
+  "evidence": "al-Wafi: قالَ رَبِّ أَرِنِي أَنْظُرْ إِلَيْكَ بالأعراف"
+ },
+ {
+  "id": "398a27",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     27,
+     20
+    ]
+   ],
+   "x": "ما لي لا أرى الهدهد",
+   "note": "ياء إضافة",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     40,
+     41
+    ]
+   ],
+   "x": "ويا قوم ما لي أدعوكم",
+   "note": null,
+   "u": null
+  },
+  "evidence": "al-Wafi: وَيا قَوْمِ ما لِي أَدْعُوكُمْ في غافر (النمل 27:20 not mentioned)"
+ },
+ {
+  "id": "476a0",
+  "verdict": "bad_quote",
+  "before": {
+   "q": [
+    [
+     2,
+     116
+    ]
+   ],
+   "x": "واسع عليم وقالوا اتخذ الله ولدا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     2,
+     116
+    ]
+   ],
+   "x": "وقالوا اتخذ الله ولدا",
+   "note": null,
+   "u": null
+  },
+  "evidence": "al-Wafi: إِنَّ اللَّهَ واسِعٌ عَلِيمٌ وَقالُوا اتَّخَذَ اللَّهُ وَلَدًا (2:116 starts at وقالوا; واسع عليم is in 2:115)"
+ },
+ {
+  "id": "488a10",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     140
+    ]
+   ],
+   "x": "بغافل عما تعملون",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     2,
+     144
+    ]
+   ],
+   "x": "بغافل عما يعملون",
+   "note": "الذي قبل ولئن أتيت",
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: عما يعملون ولين اتيت ... لوقوعه بعد ترجمة روف؛ 2:140 excluded by Abu Shama (no variant there)"
+ },
+ {
+  "id": "496a45",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     5,
+     117
+    ]
+   ],
+   "x": "أن اعبدوا الله",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     71,
+     3
+    ]
+   ],
+   "x": "أن اعبدوا الله واتقوه",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Wafi: أَنِ اعْبُدُوا اللَّهَ في نوح (not al-Ma'ida)"
+ },
+ {
+  "id": "496b25",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     6,
+     10
+    ],
+    [
+     13,
+     32
+    ],
+    [
+     21,
+     41
+    ]
+   ],
+   "x": "ولقد استهزئ برسل",
+   "note": "في الأنعام والرعد والأنبياء",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     6,
+     10
+    ]
+   ],
+   "x": "ولقد استهزئ برسل",
+   "note": "في الأنعام وغيرها",
+   "u": null
+  },
+  "evidence": "Wafi: وَلَقَدِ اسْتُهْزِئَ بِرُسُلٍ مِنْ قَبْلِكَ في الأنعام وغيرها (only Anam named; Ra'd and Anbiya not named)"
+ },
+ {
+  "id": "514b2",
+  "verdict": "bad_quote",
+  "before": {
+   "q": [
+    [
+     2,
+     245
+    ]
+   ],
+   "x": "يقبض ويبسط وإليه",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     2,
+     245
+    ]
+   ],
+   "x": "يقبض ويبصط وإليه",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Mushaf 2:245 is written ويبصط (sad); card has ويبسط"
+ },
+ {
+  "id": "515a27",
+  "verdict": "bad_quote",
+  "before": {
+   "q": [
+    [
+     7,
+     69
+    ]
+   ],
+   "x": "وزادكم في الخلق بسطة",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     7,
+     69
+    ]
+   ],
+   "x": "وزادكم في الخلق بصطة",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: وزادكم في الخلق بصطه بالاعراف; Mushaf 7:69 is written بصطة"
+ },
+ {
+  "id": "524a12",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     260
+    ]
+   ],
+   "x": "منهن جزءا ثم",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     15,
+     44
+    ]
+   ],
+   "x": "لكل باب منهم جزء مقسوم",
+   "note": "المرفوع في الحجر",
+   "u": null
+  },
+  "evidence": "Wafi: والمرفوع وهو في قوله تعالى: لِكُلِّ بابٍ مِنْهُمْ جُزْءٌ مَقْسُومٌ في الحجر"
+ },
+ {
+  "id": "526b8",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     2,
+     281
+    ]
+   ],
+   "x": "ثم توفى كل",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     4,
+     97
+    ]
+   ],
+   "x": "الذين توفاهم الملائكة",
+   "note": null,
+   "u": null
+  },
+  "evidence": "Wafi: إِنَّ الَّذِينَ تَوَفَّاهُمُ الْمَلائِكَةُ في النساء (not Baqarah 2:281)"
+ },
+ {
+  "id": "529a0",
+  "verdict": "bad_quote",
+  "before": {
+   "q": [
+    [
+     15,
+     8
+    ],
+    [
+     26,
+     221
+    ],
+    [
+     26,
+     222
+    ],
+    [
+     97,
+     4
+    ]
+   ],
+   "x": "ما تنزل الملائكة",
+   "note": "أربعة مواضع: الحجر، والشعراء (موضعان)، والقدر",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     15,
+     8
+    ],
+    [
+     26,
+     221
+    ],
+    [
+     26,
+     222
+    ],
+    [
+     97,
+     4
+    ]
+   ],
+   "x": "ما ننزل الملائكة · على من تنزل الشياطين · تنزل على كل أفاك · تنزل الملائكة والروح",
+   "note": "أربعة مواضع: الحجر، والشعراء (موضعان)، والقدر",
+   "u": null
+  },
+  "evidence": "Abu Shama: في الحجر ما ننزل الملايكه وفي الشعرا موضعان ... وفي القدر; Mushaf 15:8 reads ننزل not تنزل"
+ },
+ {
+  "id": "530b41",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     8,
+     46
+    ]
+   ],
+   "x": "ولا تنازعوا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     8,
+     20
+    ]
+   ],
+   "x": "ولا تولوا عنه وأنتم تسمعون",
+   "note": "بعد لا في الأنفال",
+   "u": null
+  },
+  "evidence": "Abu Shama v531: يعني ولا تولوا عنه وانتم تسمعون (the 'after لا' tawalla); ولا تنازعوا is the separate next card"
+ },
+ {
+  "id": "548a2",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     3,
+     15
+    ],
+    [
+     5,
+     16
+    ]
+   ],
+   "x": "مطهرة ورضوان من · اتبع رضوانه سبل",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     3,
+     15
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     47,
+     28
+    ]
+   ],
+   "x": "ورضوان من الله · فضلا من ربهم ورضوانا · برحمة منه ورضوان · وكرهوا رضوانه",
+   "note": "حيث وقع إلا ثاني المائدة",
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: ورضوان من الله ال عمران ... المايده ... التوبه ... محمد; second Ma'ida (5:16) is the excepted one"
+ },
+ {
+  "id": "570a27",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     3,
+     140
+    ]
+   ],
+   "x": "يمسسكم قرح فقد",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     3,
+     172
+    ]
+   ],
+   "x": "بعد ما أصابهم القرح",
+   "note": "الحرف الثالث في هذه السورة",
+   "u": null
+  },
+  "evidence": "Wafi: مِنْ بَعْدِ ما أَصابَهُمُ الْقَرْحُ (the definite القرح; 3:140 has only the indefinite قرح)"
+ },
+ {
+  "id": "579a18",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     3,
+     169
+    ]
+   ],
+   "x": "ولا تحسبن الذين",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     3,
+     180
+    ]
+   ],
+   "x": "ولا يحسبن الذين يبخلون",
+   "note": "حرفا تحسبن (أحدهما هنا)",
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: ولا تحسبن الذين يبخلون ال عمران; the other place disputed (Abu Shama 3:178 vs Ibn al-Qasih النور); 3:169 not supported"
+ },
+ {
+  "id": "611b0",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     4,
+     152
+    ]
+   ],
+   "x": "سوف يؤتيهم أجورهم",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     4,
+     162
+    ]
+   ],
+   "x": "أولئك سنؤتيهم أجرا عظيما",
+   "note": "الموضع الثاني في النساء",
+   "u": null
+  },
+  "evidence": "Wafi: وقرأ حمزة أولئك سيؤتيهم أجرا عظيما بالياء (the second place, not 4:152)"
+ },
+ {
+  "id": "616b6",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     14,
+     12
+    ],
+    [
+     29,
+     69
+    ]
+   ],
+   "x": "وقد هدانا سبلنا",
+   "note": "في إبراهيم والعنكبوت",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     29,
+     69
+    ]
+   ],
+   "x": "لنهدينهم سبلنا",
+   "note": "لنهدينهم سبلنا",
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: لنهدينهم سبلنا العنكبوت; Ibrahim not named in any explanation"
+ },
+ {
+  "id": "700a24",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     7,
+     23
+    ]
+   ],
+   "x": "لم تغفر لنا وترحمنا",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     7,
+     149
+    ]
+   ],
+   "x": "ويغفر لنا",
+   "note": "لئن لم يرحمنا ربنا ويغفر لنا",
+   "u": null
+  },
+  "evidence": "Ibn al-Qasih: لين لم ترحمنا ربنا وتغفر لنا — the variant is the verb in 7:149, not 7:23"
+ },
+ {
+  "id": "740a16",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     10,
+     4
+    ]
+   ],
+   "x": "من حميم وعذاب",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     40,
+     1
+    ],
+    [
+     41,
+     1
+    ],
+    [
+     42,
+     1
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     45,
+     1
+    ],
+    [
+     46,
+     1
+    ]
+   ],
+   "x": "حم",
+   "note": "حم أول السور السبع",
+   "u": null
+  },
+  "evidence": "Wafi/Ibn al-Qasih: ألف (حا) من حم فاتحة السور السبع; not 10:4 حميم"
+ },
+ {
+  "id": "741b26",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     40,
+     1
+    ]
+   ],
+   "x": "حم",
+   "note": "الحواميم السبع",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     40,
+     1
+    ],
+    [
+     41,
+     1
+    ],
+    [
+     42,
+     1
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     45,
+     1
+    ],
+    [
+     46,
+     1
+    ]
+   ],
+   "x": "حم",
+   "note": "حم أول السور السبع",
+   "u": null
+  },
+  "evidence": "Abu Shama/Ibn al-Qasih: حا من حم في السور السبع; no single surah"
+ },
+ {
+  "id": "778a34",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     12,
+     24
+    ]
+   ],
+   "x": "عبادنا المخلصين",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     19,
+     51
+    ]
+   ],
+   "x": "إنه كان مخلصا",
+   "note": null,
+   "u": null
+  },
+  "evidence": "الوافي: إنه كان مخلصا في مريم بفتح اللام ... وتقييد مخلصا بمريم"
+ },
+ {
+  "id": "794a23",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     13,
+     34
+    ],
+    [
+     13,
+     37
+    ],
+    [
+     40,
+     21
+    ]
+   ],
+   "x": "من واق · ولا واق · من واق",
+   "note": "الموضعان",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     13,
+     34
+    ],
+    [
+     13,
+     37
+    ],
+    [
+     40,
+     21
+    ]
+   ],
+   "x": "من واق · ولا واق · من واق",
+   "note": "ثلاثة مواضع: الرعد (٢) وغافر",
+   "u": null
+  },
+  "evidence": "الوافي: وما لهم من الله من واقي، ولا واقي بالرعد، وما كان لهم من الله من واقي في غافر"
+ },
+ {
+  "id": "822b26",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     17,
+     41
+    ]
+   ],
+   "x": "القرآن ليذكروا وما",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     25,
+     62
+    ]
+   ],
+   "x": "أن يذكر",
+   "note": "في الفرقان لحمزة",
+   "u": null
+  },
+  "evidence": "ابن القاصح: حمزة قرأ في الفرقان لمن أراد أن يذكر؛ والوافي: لمن أراد أن يذكر"
+ },
+ {
+  "id": "930a10",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     26,
+     136
+    ]
+   ],
+   "x": "لم تكن من",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     26,
+     197
+    ]
+   ],
+   "x": "أولم يكن لهم آية",
+   "note": "أولم يكن لهم آية",
+   "u": null
+  },
+  "evidence": "الوافي: أولم تكن لهم آية بتاء التأنيث في يكن ورفع التاء في آية (ابن عامر)"
+ },
+ {
+  "id": "984a2",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     34,
+     4
+    ]
+   ],
+   "x": "ليجزي الذين",
+   "note": null,
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     35,
+     36
+    ]
+   ],
+   "x": "نجزي كل كفور",
+   "note": "كذلك نجزي كل كفور (فاطر)",
+   "u": null
+  },
+  "evidence": "Abu Shama: يريد كذلك نجزي كل كفور قراه ابو عمرو بضم اليا (and on v.979: وسياتي في فاطر كذلك نجزي كل كفور)"
+ },
+ {
+  "id": "1008b7",
+  "verdict": "bad_quote",
+  "before": {
+   "q": [
+    [
+     39,
+     71
+    ],
+    [
+     39,
+     73
+    ],
+    [
+     78,
+     19
+    ]
+   ],
+   "x": "فتحت أبوابها",
+   "note": "موضعا الزمر، وفي النبأ",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     39,
+     71
+    ],
+    [
+     39,
+     73
+    ],
+    [
+     78,
+     19
+    ]
+   ],
+   "x": "فتحت أبوابها · فتحت أبوابها · فتحت السماء",
+   "note": "موضعا الزمر، وفي النبأ",
+   "u": null
+  },
+  "evidence": "al-Wafi: فُتِحَتْ أَبْوابُها، وَفُتِحَتْ أَبْوابُها في هذه السورة، وَفُتِحَتِ السَّماءُ في سورة النبأ (78:19 has no «أبوابها» after فتحت)"
+ },
+ {
+  "id": "1084b23",
+  "verdict": "fix",
+  "before": {
+   "q": [
+    [
+     72,
+     3
+    ],
+    [
+     72,
+     18
+    ],
+    [
+     72,
+     19
+    ]
+   ],
+   "x": "وأنه تعالى · وأن المساجد · وأنه لما",
+   "note": "مع الواو في الجن (المواضع الاثنا عشر: 72:3–14، دون 72:18 و72:19)",
+   "u": null
+  },
+  "after": {
+   "q": [
+    [
+     72,
+     3
+    ],
+    [
+     72,
+     4
+    ],
+    [
+     72,
+     5
+    ],
+    [
+     72,
+     6
+    ],
+    [
+     72,
+     7
+    ],
+    [
+     72,
+     8
+    ],
+    [
+     72,
+     9
+    ],
+    [
+     72,
+     10
+    ],
+    [
+     72,
+     11
+    ],
+    [
+     72,
+     12
+    ],
+    [
+     72,
+     13
+    ],
+    [
+     72,
+     14
+    ]
+   ],
+   "x": "وأنه تعالى · وأنه كان يقول · وأنا ظننا أن لن تقول · وأنه كان رجال · وأنهم ظنوا · وأنا لمسنا · وأنا كنا نقعد · وأنا لا ندري · وأنا منا الصالحون · وأنا ظننا أن لن نعجز · وأنا لما سمعنا · وأنا منا المسلمون",
+   "note": "مع الواو في الجن: اثنا عشر موضعا",
+   "u": null
+  },
+  "evidence": "al-Wafi: بفتح الهمزة في المواضع الاثنى عشر ... وَأَنَّهُ تَعالى جَدُّ رَبِّنا ... وَأَنَّا مِنَّا الْمُسْلِمُونَ; 72:18 and 72:19 are treated separately in v.1085 (not among the twelve)"
+ }
+]

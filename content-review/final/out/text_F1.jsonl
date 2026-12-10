@@ -1,0 +1,10 @@
+{"page": 48, "ok": true}
+{"page": 78, "verse": 460, "half": "b", "app": "هُزۡؤࣰا", "pdf": "هُزۡؤًا", "kind": "mark", "sure": false, "note": "App uses open (staggered) fathatan U+08F0 on هزؤا but plain fathatan on كفؤا; in the print the tanwin over both words looks the same, so one of the two app forms likely differs from the print"}
+{"page": 79, "ok": true}
+{"page": 80, "verse": 480, "half": "b", "app": "لَا (red: لَا)", "pdf": "لَاحَ (red: لَ only)", "kind": "colour", "sure": true, "note": "In لَاحَ the print colours only the lam stroke and its fatha red; the alif of the lam-alif is black. App colours لَا (lam and alif) red"}
+{"page": 105, "ok": true}
+{"page": 106, "ok": true}
+{"page": 107, "verse": 713, "half": "a", "app": "رَبِّي", "pdf": "رَبِّى", "kind": "letter", "sure": true, "note": "Print ends with dotless ى (only the ب dot and kasra below); app has dotted ي"}
+{"page": 107, "verse": 713, "half": "a", "app": "مَعِي", "pdf": "مَعِى", "kind": "letter", "sure": true, "note": "Print ends with dotless ى; app has dotted ي"}
+{"page": 107, "verse": 713, "half": "a", "app": "بَعۡدِي", "pdf": "بَعۡدِى", "kind": "letter", "sure": true, "note": "Print ends with dotless ى; app has dotted ي"}
+{"page": 107, "verse": 713, "half": "b", "app": "ءَايَٰتِي", "pdf": "ءَايَٰتِى", "kind": "letter", "sure": true, "note": "Final letter in print is dotless ى (medial ي is dotted, final has only the kasra below); app has dotted ي"}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة متن الشاطبية</title>
+<meta name="claude:search" content="صفحة مراجعة لمواضع مشكوك فيها من متن الشاطبية. لكل موضع صورة السطر من ملف PDF ونص التطبيق، مع أزرار أوافق ولا أوافق وغير متأكد وحقل ملاحظة. A review checklist comparing printed poem lines with the app's text.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+/* VOICE: quiet, exact, like a proof-reader's sheet.
+   IDEA: a printer's proof slip — the printed line on top, the app's line under it, a verdict stamp beside.
+   PICTURE: the PDF crop itself, full width, is the picture of each slip.
+   COLOUR and TYPE: paper white, ink, the poem's own green and red; Noto Naskh for UI, Amiri Quran for the verse.
+   LAYOUT: one column of slips, sticky progress bar on wide screens. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121311);--card:light-dark(#fff,#1b1c1a);--ink:light-dark(#1b1a17,#ecebe6);--mut:light-dark(#6b685f,#a3a198);--line:light-dark(#e4e1d8,#33342f);--g:light-dark(#1f8a5b,#4cc38a);--r:light-dark(#c2185b,#f06292);--ok:light-dark(#e2f2e8,#17352a);--bad:light-dark(#fbe5e3,#3d1f1c);--un:light-dark(#fbf0d4,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Naskh Arabic",serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 12px;max-width:980px;margin:auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mut);margin:0}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar div{max-width:980px;margin:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.meter{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:120px}
+.meter i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+#store{color:var(--mut);font-size:14px}
+main{max-width:980px;margin:auto;padding:16px max(5vw,16px) 60px;display:grid;gap:22px}
+.slip{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.slip.agree{border-color:var(--g)}.slip.reject{border-color:var(--r)}
+.head{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.head b{font-size:20px}.head span{color:var(--mut);font-size:14px}
+.pdf{background:#fff;border-block:1px solid var(--line);overflow-x:auto}
+.pdf img{display:block;width:100%;min-width:640px;height:auto}
+.body{padding:14px 16px;display:grid;gap:10px}
+.lbl{color:var(--mut);font-size:14px}
+.verse{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:24px;line-height:2.1}
+.verse mark{background:light-dark(#fff1a8,#5a4d0f);color:inherit;border-radius:4px;padding:0 3px}
+.q{font-weight:700;font-size:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:16px;min-height:44px;padding:6px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button.on[data-v=agree]{background:var(--ok);border-color:var(--g)}
+button.on[data-v=reject]{background:var(--bad);border-color:var(--r)}
+button.on[data-v=unsure]{background:var(--un);border-color:#9a6a00}
+textarea{font:inherit;font-size:16px;width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.save{color:var(--mut);font-size:14px;min-height:1.4em}
+.note{color:var(--mut);font-size:14px;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>مراجعة ١٤ موضعًا في متن الشاطبية</h1>
+  <p class="sub">لكل موضع: صورة السطر من ملف PDF، ثم نصّ التطبيق والكلمة المقصودة مظلّلة. اختر «أوافق» إذا كان نص التطبيق مطابقًا للطبعة، و«لا أوافق» إذا خالفها، واكتب ملاحظتك إن شئت. يصلني اختيارك مباشرة.</p>
+  <p class="note">نص التطبيق هنا مكتوب بخط Amiri Quran، وقد يختلف شكله قليلًا عن خط التطبيق؛ العبرة بالحروف والحركات.</p>
+</header>
+<div class="bar"><div><span id="count">٠ من ١٤</span><div class="meter"><i id="fill"></i></div><span id="store">جارٍ الاتصال…</span></div></div>
+<main id="list"><p class="sub">جارٍ التحميل…</p></main>
+<script>
+{
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const LBL = { agree: 'أوافق: التطبيق مطابق', reject: 'لا أوافق: يخالف الطبعة', unsure: 'غير متأكد' };
+let ITEMS = [], db = null; const V = {};
+const list = document.getElementById('list');
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function verseLine(text, word) {
+  const p = el('div', 'verse'); const i = word ? text.indexOf(word) : -1;
+  if (i < 0) { p.textContent = text; return p; }
+  p.append(text.slice(0, i), el('mark', null, word), text.slice(i + word.length)); return p;
+}
+function progress() {
+  const n = ITEMS.filter(it => V[it.id]?.v).length;
+  document.getElementById('count').textContent = AR(n) + ' من ' + AR(ITEMS.length);
+  document.getElementById('fill').style.width = (ITEMS.length ? 100 * n / ITEMS.length : 0) + '%';
+}
+function paint(it) {
+  const s = document.getElementById(it.id); if (!s) return; const v = V[it.id]?.v || '';
+  s.className = 'slip ' + v;
+  s.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  const t = s.querySelector('textarea'); if (document.activeElement !== t) t.value = V[it.id]?.note || '';
+}
+function render() {
+  list.replaceChildren(...ITEMS.map(it => {
+    const s = el('section', 'slip'); s.id = it.id;
+    const hd = el('div', 'head'); hd.append(el('b', null, 'البيت ' + AR(it.verse)), el('span', null, 'صفحة ' + AR(it.page) + ' من ملف PDF'));
+    const pdf = el('div', 'pdf'); const img = el('img'); img.src = it.img; img.alt = 'سطر البيت ' + AR(it.verse) + ' في الطبعة'; img.loading = 'lazy'; pdf.append(img);
+    const body = el('div', 'body');
+    const half = it.a.includes(it.word) ? 'a' : 'b';
+    body.append(el('div', 'lbl', 'نص التطبيق:'), verseLine(it.a, half === 'a' ? it.word : null), verseLine(it.b, half === 'b' ? it.word : null),
+      el('div', 'lbl', it.did), el('div', 'q', it.q));
+    const btns = el('div', 'btns');
+    for (const v of ['agree', 'reject', 'unsure']) { const b = el('button', null, LBL[v]); b.dataset.v = v; b.type = 'button'; b.addEventListener('click', () => mark(it, V[it.id]?.v === v ? null : v)); btns.append(b); }
+    const ta = el('textarea'); ta.placeholder = 'ملاحظة (اختياري): ما الذي في الطبعة؟'; ta.addEventListener('change', () => mark(it, V[it.id]?.v || null));
+    const sv = el('div', 'save');
+    body.append(btns, ta, sv); s.append(hd, pdf, body); return s;
+  }));
+  ITEMS.forEach(paint); progress();
+}
+let q = Promise.resolve();
+function mark(it, v) {
+  const s = document.getElementById(it.id); const note = s.querySelector('textarea').value.trim(); const sv = s.querySelector('.save');
+  const rec = { verse: it.verse, word: it.word, v: v || null, note, at: new Date().toISOString() };
+  V[it.id] = rec; paint(it); progress(); sv.textContent = 'جارٍ الحفظ…';
+  q = q.then(async () => {
+    try {
+      if (db) await db.collection('verdicts').doc(it.id).set(rec);
+      else { const all = JSON.parse(localStorage.getItem('final-verdicts') || '{}'); all[it.id] = rec; localStorage.setItem('final-verdicts', JSON.stringify(all)); }
+      sv.textContent = db ? (v ? 'وصلني: ' + LBL[v] : (note ? 'وصلت الملاحظة' : 'أُلغي الاختيار')) : 'حُفظ في هذا المتصفح فقط، ولن يصلني.';
+    } catch (e) { sv.textContent = 'تعذّر الحفظ: ' + (e?.message || e?.code || 'خطأ') + '. حاول مرة أخرى.'; }
+  });
+}
+async function connect() {
+  const st = document.getElementById('store');
+  try { db = await window.claude?.use?.('db'); } catch { db = null; }
+  if (!db) { st.textContent = 'الحفظ هنا في هذا المتصفح فقط.'; try { Object.assign(V, JSON.parse(localStorage.getItem('final-verdicts') || '{}')); } catch {} ITEMS.forEach(paint); progress(); return; }
+  const timer = setTimeout(() => { st.textContent = 'لم يتم الوصول للحفظ بعد؛ ستُرسل اختياراتك عند الاتصال.'; }, 10000);
+  db.collection('verdicts').onSnapshot(snap => {
+    clearTimeout(timer);
+    for (const d of snap.docs) V[d.id] = d.data();
+    st.textContent = 'اختياراتك تصلني مباشرة.'; ITEMS.forEach(paint); progress();
+  }, err => { clearTimeout(timer); st.textContent = 'تعذّر الاتصال: ' + (err?.message || err?.code); });
+}
+fetch('items.json').then(r => r.json()).then(d => { ITEMS = d; render(); connect(); })
+  .catch(() => { list.replaceChildren(el('p', 'sub', 'تعذّر تحميل المواضع. أعد تحميل الصفحة.')); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+{"id":"108a2","verdict":"sure","evidence":"al-Wafi: مالِكِ يَوْمِ الدِّينِ بإثبات الألف (Fatiha section)"}
+{"id":"108b9","verdict":"sure","evidence":"al-Wafi: قراءة لفظ صراط والصراط بالسين حيث وقع... اهْدِنَا الصِّراطَ الْمُسْتَقِيمَ"}
+{"id":"108b20","verdict":"sure","evidence":"Ibn al-Qasih: الأول الذي في الفاتحة يعني اهدنا الصراط المستقيم; حيث وقع"}
+{"id":"110a0","verdict":"sure","evidence":"Ibn al-Qasih: والواقع في الفاتحة عليهم فقط; al-Wafi: عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ"}
+{"id":"110a11","verdict":"sure","evidence":"al-Wafi: جميع القرآن ... إِلَيْهِمْ (حيث وقع); word occurs at 3:77"}
+{"id":"110a33","verdict":"sure","evidence":"al-Wafi: وَما كُنْتَ لَدَيْهِمْ إِذْ يُلْقُونَ ... في جميع القرآن; 3:44 has it"}
+{"id":"119a4","verdict":"fix","q":[[2,255]],"x":"يعلم ما بين أيديهم","note":"حيث وقع","evidence":"al-Wafi: يَعْلَمُ ما بَيْنَ أَيْدِيهِمْ; Ibn al-Qasih: يعلم ما بين أيديهم البقرة; editor ref 2:255"}
+{"id":"119b15","verdict":"sure","evidence":"Ibn al-Qasih: خذ العفو وأمر بالعرف الأعراف"}
+{"id":"121a4","verdict":"sure","evidence":"Ibn al-Qasih: نحو كنت ترابا النبا"}
+{"id":"124a27","verdict":"sure","evidence":"al-Wafi: وَإِنْ يَكُ كاذِبًا فَعَلَيْهِ كَذِبُهُ في غافر"}
+{"id": "126a19", "verdict": "sure", "evidence": "Abu Shama: منعوا ادغام آل لوط حيث وقع وهو في الحجر والنمل والقمر"}
+{"id": "127a12", "verdict": "sure", "evidence": "al-Wafi: فَيَكِيدُوا لَكَ كَيْدًا ... في يوسف"}
+{"id": "129a8", "verdict": "sure", "evidence": "Ibn al-Qasih: هو ومن يأمر النحل (مثال الناظم)"}
+{"id": "129a35", "verdict": "sure", "evidence": "Ibn al-Qasih: النحل هو ومن يأمر وهذا الذي مثل به الناظم"}
+{"id": "130a2", "verdict": "blank", "evidence": "Ibn al-Qasih: مراده يأتي يوم لا مرد له (no surah named; 2:254 is a different phrase)"}
+{"id": "134a4", "verdict": "sure", "evidence": "Ibn al-Qasih: يرزقكم من السماء النمل يونس"}
+{"id": "134a34", "verdict": "fix", "q": [[6, 2]], "x": "هو الذي خلقكم من طين", "note": "الأنعام", "evidence": "Ibn al-Qasih: وخلقكم من طين الانعام (editor ref 6:2)"}
+{"id": "134b2", "verdict": "sure", "evidence": "Abu Shama: وقد جاء في القران منصوبا في البقرة (ميثاقكم)"}
+{"id": "134b26", "verdict": "blank", "evidence": "explanations give نرزقك without any surah"}
+{"id": "137a0", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137a6", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137a11", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137a18", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137a26", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137a32", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137a37", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137a43", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b0", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b6", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b12", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b16", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b23", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b29", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b36", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "137b41", "verdict": "letter_ok", "evidence": "Abu Shama: ث وي ك ان ذ ا ح سن... حروف أوائل كلمات البيت (the sixteen letters)"}
+{"id": "139a4", "verdict": "sure", "evidence": "al-Wafi: فَمَنْ زُحْزِحَ عَنِ النَّارِ في آل عمران"}
+{"id": "140a0", "verdict": "fix", "q": [[25, 2]], "x": "خلق كل شيء فقدره", "note": "الفرقان", "evidence": "Ibn al-Qasih: خلق كل شيء فقدره تقديرا الفرقان"}
+{"id": "140a13", "verdict": "fix", "q": [[25, 2]], "x": "خلق كل شيء فقدره", "note": "الفرقان", "evidence": "Ibn al-Qasih: خلق كل شيء فقدره تقديرا الفرقان"}
+{"id": "140a21", "verdict": "blank", "evidence": "ويجعل لك قصورا given without any surah"}
+{"id": "141a6", "verdict": "sure", "evidence": "al-Wafi: ذِي الْمَعارِجِ (٣) تَعْرُجُ"}
+{"id": "142b8", "verdict": "sure", "evidence": "al-Wafi: فَإِذَا اسْتَأْذَنُوكَ لِبَعْضِ شَأْنِهِمْ في النور"}
+{"id": "151a6", "verdict": "sure", "evidence": "Ibn al-Qasih: ادغمت في كل را بعدها نحو قال رب قال رجلان (حيث وقع)"}
+{"id": "151b29", "verdict": "sure", "evidence": "Ibn al-Qasih: ونحن له مسلمون البقرة"}
+{"id": "153a6", "verdict": "sure", "evidence": "al-Wafi: خمسة مواضع: آل عمران، موضعين بالمائدة، الفتح، العنكبوت"}
+{"id": "153a22", "verdict": "sure", "evidence": "al-Wafi: أما الذي في البقرة: السوسي يقرؤه بسكون الباء (only يعذب at 2:284)"}
+{"id": "154b14", "verdict": "sure", "evidence": "al-Wafi: وَتَوَفَّنا مَعَ الْأَبْرارِ (١٩٣) رَبَّنا"}
+{"id": "154b29", "verdict": "sure", "evidence": "Ibn al-Qasih: وقنا عذاب النار آل عمران ربنا"}
+{"id": "157a0", "verdict": "sure", "evidence": "Ibn al-Qasih: خذ العفو وأمر بالعرف الأعراف"}
+{"id": "157a15", "verdict": "sure", "evidence": "Ibn al-Qasih: خذ العفو وأمر بالعرف الأعراف"}
+{"id": "157a30", "verdict": "blank", "evidence": "no explicit surah for من بعد ظلمه; Abu Shama surah list names الشورى not المائدة; ambiguous"}
+{"id": "157b2", "verdict": "sure", "evidence": "Abu Shama examples list names سورة مريم for في المهد صبيا (order of examples)"}
+{"id": "157b22", "verdict": "sure", "evidence": "Abu Shama examples list names سورة فصلت for دار الخلد جزاء"}
+{"id": "157b34", "verdict": "fix", "q": [[13, 37]], "x": "من العلم ما لك", "note": "الرعد", "evidence": "Abu Shama examples list names سورة الرعد for من العلم ما لك; البقرة not named"}
+{"id": "160a10", "verdict": "sure", "evidence": "al-Wafi: يُؤَدِّهِ ... في آل عمران في موضعين في هذه الآية بِقِنْطارٍ يُؤَدِّهِ إِلَيْكَ"}
+{"id": "160b2", "verdict": "sure", "evidence": "al-Wafi: نُؤْتِهِ في آل عمران مَنْ يُرِدْ ثَوابَ الدُّنْيا نُؤْتِهِ مِنْها"}
+{"id": "161a25", "verdict": "sure", "evidence": "al-Wafi: فَأَلْقِهْ إِلَيْهِمْ في سورة النمل"}
+{"id": "161a39", "verdict": "sure", "evidence": "Ibn al-Qasih: ويخش الله ويتقه النور بالنور"}
+{"id": "162b2", "verdict": "sure", "evidence": "al-Wafi: يَأْتِهِ مُؤْمِنًا ... في طه (لدى طاها)"}
+{"id": "164a12", "verdict": "sure", "evidence": "al-Wafi: وَإِنْ تَشْكُرُوا يَرْضَهُ لَكُمْ، في سورة الزمر"}
+{"id": "166a13", "verdict": "sure", "evidence": "al-Wafi: أَرْجِهْ وَأَخاهُ، في سورتي الأعراف والشعراء"}
+{"id": "170a4", "verdict": "fix", "q": [[89, 23]], "x": "وجيء يومئذ بجهنم", "note": "الفجر", "evidence": "Ibn al-Qasih: مثال الياء وجيء يومئذ الفجر"}
+{"id": "170a28", "verdict": "blank", "evidence": "explanations give شاء (شاء الله) with no surah"}
+{"id": "170b15", "verdict": "blank", "evidence": "في أمها رسولا given without naming a surah"}
+{"id": "170b19", "verdict": "blank", "evidence": "في أمها رسولا given without naming a surah"}
+{"id": "170b29", "verdict": "blank", "evidence": "وأمره إلى الله given without naming a surah"}
+{"id": "172a23", "verdict": "blank", "evidence": "al-Wafi gives the example «آمن الرسول» as a rule example without naming a surah"}
+{"id": "172a32", "verdict": "blank", "evidence": "al-Wafi gives the example «هؤلاء آلهة» as a rule example without naming a surah"}
+{"id": "172b0", "verdict": "blank", "evidence": "al-Wafi gives the example «هؤلاء آلهة» as a rule example without naming a surah"}
+{"id": "172b3", "verdict": "blank", "evidence": "al-Wafi gives the example «هؤلاء آلهة» as a rule example without naming a surah"}
+{"id": "172b14", "verdict": "blank", "evidence": "al-Wafi gives the example «وآتى المال» as a rule example without naming a surah"}
+{"id": "172b23", "verdict": "blank", "evidence": "al-Wafi gives the example «ينادي للإيمان» as a rule example without naming a surah"}
+{"id": "173a12", "verdict": "sure", "evidence": "al-Wafi: إِسْرائِيلَ حيث وقعت في القرآن الكريم"}
+{"id": "173b12", "verdict": "blank", "evidence": "القرآن given as a generic rule example, no surah or حيث وقع"}
+{"id": "173b24", "verdict": "blank", "evidence": "مسؤولا given as a generic rule example, no surah"}
+{"id": "174a29", "verdict": "blank", "evidence": "ائت بقرآن given as example; surah list in Abu Shama not clearly tied to it"}
+{"id": "174b0", "verdict": "sure", "evidence": "al-Wafi: يُؤاخِذُ حيث وقعت وكيف تصرفت نحو لا يُؤاخِذُكُمُ اللَّهُ; editor ref 2:225"}
+{"id": "174b15", "verdict": "sure", "evidence": "al-Wafi: في سورة يونس آلْآنَ وَقَدْ كُنْتُمْ، آلْآنَ وَقَدْ عَصَيْتَ قَبْلُ"}
+{"id": "175a2", "verdict": "sure", "evidence": "al-Wafi: في سورة النجم: وَأَنَّهُ أَهْلَكَ عادًا الْأُولى"}
+{"id": "177b6", "verdict": "sure", "evidence": "al-Wafi: لفظ عين أول مريم والشورى (كهيعص، حم عسق)"}
+{"id": "178a13", "verdict": "sure", "evidence": "al-Wafi: الطاء في طه ... ما كان على حرفين فليس فيه إلا القصر"}
+{"id": "178b10", "verdict": "sure", "evidence": "al-Wafi: لام في الم أول البقرة ...؛ لفظ ألف في الم ونحوه"}
+{"id": "182b38", "verdict": "sure", "evidence": "al-Wafi: لَنْ يَجِدُوا مِنْ دُونِهِ مَوْئِلًا في الكهف"}
+{"id": "189b0", "verdict": "sure", "evidence": "al-Wafi: وقعت كلمة آمَنْتُمْ في ثلاث سور، الأعراف، طه، الشعراء"}
+{"id": "193b25", "verdict": "sure", "evidence": "al-Wafi: آلْآنَ في موضعين بيونس"}
+{"id": "195b0", "verdict": "sure", "evidence": "Abu Shama: أأنذرتهم في سورة البقرة ويس"}
+{"id": "195b27", "verdict": "fix", "q": [[37, 36]], "x": "أئنا لتاركوا آلهتنا", "note": "الصافات", "evidence": "Ibn al-Qasih: أأنا لتاركوا آلهتنا الصافات (editor ref 37:36)"}
+{"id": "195b37", "verdict": "sure", "evidence": "Ibn al-Qasih: أأنزل عليه بص"}
+{"id": "198a0", "verdict": "sure", "evidence": "al-Wafi: الخامس: أَإِنَّكَ لَمِنَ الْمُصَدِّقِينَ ... في الصافات"}
+{"id": "198a10", "verdict": "sure", "evidence": "al-Wafi: السادس: أَإِفْكًا آلِهَةً وكلاهما في الصافات"}
+{"id": "199a2", "verdict": "sure", "evidence": "al-Wafi: موضع في التوبة فَقاتِلُوا أَئِمَّةَ الْكُفْرِ"}
+{"id": "203a4", "verdict": "sure", "evidence": "Ibn al-Qasih: جاء أمرنا نجينا هودا/صالحا/جعلنا/شعيبا (هود) وجاء أمرنا وفار المؤمنون; سبعة في هود"}
+{"id": "203a19", "verdict": "fix", "q": [[34, 9]], "x": "كسفا من السماء إن في ذلك", "note": "سبأ", "evidence": "Abu Shama: والمكسورتين بقوله في سبأ من السماء إن في ذلك; الشعراء not named"}
+{"id": "203a40", "verdict": "sure", "evidence": "Abu Shama: والمضمومتين بقوله في الأحقاف أولياء أولئك"}
+{"id": "203b0", "verdict": "sure", "evidence": "Abu Shama: والمضمومتين بقوله في الأحقاف أولياء أولئك"}
+{"id": "211b0", "verdict": "fix", "q": [[10, 25]], "x": "يهدي من يشاء إلى صراط مستقيم", "note": "يونس", "evidence": "Ibn al-Qasih: يهدي من يشاء إلى صراط مستقيم يونس (editor ref 10:25)"}
+{"id": "215b33", "verdict": "blank", "evidence": "Abu Shama: كتابا مؤجلا quoted as example; no surah named"}
+{"id": "217a0", "verdict": "sure", "evidence": "al-Wafi: تَسُؤْهُمْ في آل عمران والتوبة"}
+{"id": "217a9", "verdict": "sure", "evidence": "al-Wafi: نَشَأْ في ثلاثة مواضع: الشعراء، سبأ، يس"}
+{"id": "217b0", "verdict": "sure", "evidence": "al-Wafi: وَيُهَيِّئْ لَكُمْ بالكهف"}
+{"id": "217b12", "verdict": "sure", "evidence": "al-Wafi: أَوْ نَنْسَأْها في البقرة"}
+{"id": "217b24", "verdict": "sure", "evidence": "al-Wafi: أَمْ لَمْ يُنَبَّأْ في النجم"}
+{"id": "218a2", "verdict": "sure", "evidence": "al-Wafi: وَهَيِّئْ لَنا بالكهف"}
+{"id": "218a12", "verdict": "sure", "evidence": "al-Wafi: أَنْبِئْهُمْ في البقرة"}
+{"id": "218a27", "verdict": "sure", "evidence": "al-Wafi: نَبِّئْنا بيوسف، نَبِّئْ عِبادِي بالحجر، وَنَبِّئْهُمْ بالحجر والقمر"}
+{"id": "218b2", "verdict": "sure", "evidence": "al-Wafi: أَرْجِئْهُ بالأعراف والشعراء"}
+{"id": "218b20", "verdict": "sure", "evidence": "al-Wafi: اقْرَأْ بالإسراء، وموضعين بالعلق"}
+{"id": "219a2", "verdict": "sure", "evidence": "al-Wafi: وَتُؤْوِي إِلَيْكَ مَنْ تَشاءُ بالأحزاب"}
+{"id": "219b2", "verdict": "sure", "evidence": "al-Wafi: أَثاثًا وَرِءْيًا بمريم"}
+{"id": "221a2", "verdict": "sure", "evidence": "al-Wafi: بارِئِكُمْ في الموضعين بسورة البقرة"}
+{"id": "222a15", "verdict": "sure", "evidence": "al-Wafi: بئر وهو في سورة الحج وَبِئْرٍ مُعَطَّلَةٍ"}
+{"id": "222a28", "verdict": "sure", "evidence": "al-Wafi: بئس حيث جاء وكيف أتى ... لَبِئْسَ ما كانُوا يَصْنَعُونَ"}
+{"id": "222b6", "verdict": "sure", "evidence": "al-Wafi: الذئب في سورة يوسف وَأَخافُ أَنْ يَأْكُلَهُ الذِّئْبُ"}
+{"id": "223b2", "verdict": "sure", "evidence": "al-Wafi: لا يَلِتْكُمْ ... في سورة الحجرات"}
+{"id": "224a9", "verdict": "sure", "evidence": "al-Wafi: لِئَلَّا حيث وقعت ... في البقرة لِئَلَّا يَكُونَ لِلنَّاسِ عَلَيْكُمْ حُجَّةٌ"}
+{"id": "225b26", "verdict": "blank", "evidence": "آدم given as a generic example of the rule; no surah named"}
+{"id": "228a15", "verdict": "sure", "evidence": "Ibn al-Qasih: يسكت على الساكن من لفظ شيء وشيئا في جميع القرآن (حيث وقع)"}
+{"id": "228a24", "verdict": "sure", "evidence": "Ibn al-Qasih: يسكت على الساكن من لفظ شيء وشيئا في جميع القرآن (حيث وقع)"}
+{"id": "229a2", "verdict": "sure", "evidence": "Ibn al-Qasih: يسكت على الساكن من لفظ شيء وشيئا في جميع القرآن (حيث وقع)"}
+{"id": "229a11", "verdict": "sure", "evidence": "Ibn al-Qasih: يسكت على الساكن من لفظ شيء وشيئا في جميع القرآن (حيث وقع)"}
+{"id": "229b14", "verdict": "sure", "evidence": "al-Wafi: آلْآنَ في الموضعين من سورة يونس"}
+{"id": "230a7", "verdict": "sure", "evidence": "al-Wafi: في سورة النجم وَأَنَّهُ أَهْلَكَ عادًا الْأُولى"}
+{"id": "234a9", "verdict": "sure", "evidence": "al-Wafi: وهذه الكلمة في سورة القصص فَأَرْسِلْهُ مَعِيَ رِدْءًا"}
+{"id": "234a30", "verdict": "sure", "evidence": "al-Wafi: كِتابِيَهْ بالحاقة وإبقاء همزة إِنِّي ظَنَنْتُ"}
+{"id": "243a2", "verdict": "sure", "evidence": "al-Wafi: لفظ وَرِءْيًا في قوله تعالى في سورة مريم أَحْسَنُ أَثاثًا وَرِءْيًا"}
+{"id": "244a12", "verdict": "sure", "evidence": "al-Wafi: في سورة البقرة أَنْبِئْهُمْ بِأَسْمائِهِمْ"}
+{"id": "244a27", "verdict": "sure", "evidence": "al-Wafi: وَنَبِّئْهُمْ في الحجر عَنْ ضَيْفِ إِبْراهِيمَ وفي القمر"}
+{"id":"247a2","verdict":"blank","evidence":"مستهزئون given as a rule example with no surah named"}
+{"id":"249a7","verdict":"letter_ok","evidence":"al-Wafi: الحروف الزوائد ها (للتنبيه) ويا (للنداء) تدخل على الهمز - particles, not a Qur'an word"}
+{"id":"249a14","verdict":"letter_ok","evidence":"al-Wafi: ومثال (يا) وهي للنداء ... حروف زوائد - particle, not a Qur'an word"}
+{"id":"256a10","verdict":"blank","evidence":"explanations treat إذ as a rule term (the word whose ذال is judged); no surah/ayah named"}
+{"id":"258a12","verdict":"blank","evidence":"قد is a rule term (دال قد) in explanations; no surah/ayah named"}
+{"id":"258b6","verdict":"blank","evidence":"هل is a rule term in explanations; no surah/ayah named"}
+{"id":"258b13","verdict":"blank","evidence":"بل is a rule term in explanations; no surah/ayah named"}
+{"id": "259a7", "verdict": "blank", "evidence": "إذ is the rule term (ذال إذ); no surah/ayah named for it"}
+{"id": "259a12", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "259a22", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "259a31", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "259a37", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "259b0", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "259b8", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "260b35", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "261a27", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "261a33", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "261b28", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: الحروف الستة التي تظهر عندها ذال إذ أوائل كلمات البيت (تمشت زينب صال دلها سمي جمال) - letters of the rule"}
+{"id": "262a2", "verdict": "blank", "evidence": "قد is the rule term (دال قد); no surah/ayah named for it"}
+{"id": "262a7", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "262a16", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "262a24", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "262a30", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "262a36", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "262b0", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "262b9", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "262b18", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "263b18", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "263b24", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "264a26", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "264a33", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "264b0", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "264b6", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: الحروف التي تدغم فيها دال قد ... أوائل الكلم (سحبت ذيلا ضفا ظل زرنب جلته صباه شائقا) - letters of the rule"}
+{"id": "265a13", "verdict": "sure", "evidence": "Ibn al-Qasih: ولقد زينا السماء الدنيا بمصابيح الملك"}
+{"id": "266a8", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "266a11", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "266a17", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "266a24", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "266a31", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "266a38", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "266b0", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "267b18", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "268a26", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "268a33", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "268b0", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف تاء التأنيث الستة أوائل كلم البيت (سنا ثغر صفت زرق ظلمه جمعن) - letters of the rule"}
+{"id": "270a6", "verdict": "blank", "evidence": "بل is a rule term; explanations give many examples (بل تأتيهم، بل ظننتم...), none tied to 2:88"}
+{"id": "270a13", "verdict": "blank", "evidence": "هل is a rule term; examples (هل تنقمون، هل ننبئكم...) none tied to 2:210"}
+{"id": "270a18", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "270a26", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "270a32", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "270a39", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "270b0", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "270b8", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "270b17", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "270b24", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "271b8", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "271b17", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "271b23", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "273a23", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "273a31", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف لام هل وبل الثمانية أوائل الكلم (تروي ثنا ظعن زينب سمير نواها طلح ضر) - letters of the rule"}
+{"id": "272a2", "verdict": "sure", "evidence": "Ibn al-Qasih: قرأ في سورة النساء قوله بل طبع الله عليها"}
+{"id": "272b6", "verdict": "sure", "evidence": "Ibn al-Qasih: أدغم هل ترى من فطور بالملك"}
+{"id": "274a29", "verdict": "blank", "evidence": "إذ is a rule term; examples (إذ ذهب، إذ ظلموا) not tied to 2:30"}
+{"id": "274b2", "verdict": "blank", "evidence": "قد is a rule term; examples (قد تبين، وقد دخلوا) not tied to 2:60"}
+{"id": "275b7", "verdict": "blank", "evidence": "بل is a rule term; examples (بل رفعه، بل لا تكرمون، بل ربكم) not tied to 2:88"}
+{"id": "275b14", "verdict": "blank", "evidence": "هل is a rule term; examples (هل لكم، هل رأيتم) not tied to 2:210"}
+{"id": "274a34", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "274a40", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "274b7", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "274b17", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "275a7", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "275a19", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "275a28", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "275b19", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "275b26", "verdict": "letter_ok", "evidence": "Ibn al-Qasih/al-Wafi: حروف الإدغام المتفق عليه (ذل ظالم تيمت دعد، تريه دمية طيب، راها لبيب) - letters of the rule"}
+{"id": "279a2", "verdict": "sure", "evidence": "al-Wafi: عُذْتُ في وَإِنِّي عُذْتُ بِرَبِّي وَرَبِّكُمْ في غافر والدخان"}
+{"id": "279a29", "verdict": "sure", "evidence": "al-Wafi: فَنَبَذْتُها في طه"}
+{"id": "279b22", "verdict": "sure", "evidence": "al-Wafi: أُورِثْتُمُوها في الأعراف والزخرف"}
+{"id": "281a2", "verdict": "sure", "evidence": "al-Wafi: إظهار نون يس عند واو وَالْقُرْآنِ الْحَكِيمِ"}
+{"id": "281b2", "verdict": "sure", "evidence": "al-Wafi: ونون ن عند واو وَالْقَلَمِ"}
+{"id": "282a19", "verdict": "sure", "evidence": "al-Wafi: الدال عند الذال في كهيعص أول مريم"}
+{"id": "283a2", "verdict": "sure", "evidence": "al-Wafi: طسم أولى الشعراء والقصص"}
+{"id": "284a6", "verdict": "sure", "evidence": "al-Wafi: ارْكَبْ مَعَنا في هود"}
+{"id": "284b17", "verdict": "sure", "evidence": "al-Wafi: يَلْهَثْ ذلِكَ بالأعراف"}
+{"id":"283a33","verdict":"fix","q":[[45,35]],"x":"اتخذتم آيات الله هزوا","note":"الجاثية","evidence":"Ibn al-Qasih: نحو اتخذتم آيات الله الجاثية (editor ref 45:35)"}
+{"id": "287a10", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: ادغموا النون الساكنة والتنوين في حروف ينمو الأربعة - mnemonic word for letters"}
+{"id": "289b0", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف الحلق بأوائل كلمات (ألا هاج حكم عم خاليه غفلا) - letters of the rule"}
+{"id": "289b6", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف الحلق بأوائل كلمات (ألا هاج حكم عم خاليه غفلا) - letters of the rule"}
+{"id": "289b12", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف الحلق بأوائل كلمات (ألا هاج حكم عم خاليه غفلا) - letters of the rule"}
+{"id": "289b19", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف الحلق بأوائل كلمات (ألا هاج حكم عم خاليه غفلا) - letters of the rule"}
+{"id": "289b25", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف الحلق بأوائل كلمات (ألا هاج حكم عم خاليه غفلا) - letters of the rule"}
+{"id": "289b34", "verdict": "letter_ok", "evidence": "Ibn al-Qasih: حروف الحلق بأوائل كلمات (ألا هاج حكم عم خاليه غفلا) - letters of the rule"}
+{"id": "293a0", "verdict": "blank", "evidence": "«هدى» is a generic grammar example of the imala rule; no surah named"}
+{"id": "293a9", "verdict": "blank", "evidence": "«اشترى» is a generic grammar example of the imala rule; no surah named"}
+{"id": "293a24", "verdict": "blank", "evidence": "«الهوى» is a generic grammar example of the imala rule; no surah named"}
+{"id": "293a36", "verdict": "blank", "evidence": "«هداهم» is a generic grammar example of the imala rule; no surah named"}
+{"id": "295a32", "verdict": "sure", "evidence": "al-Wafi: لفظ أَنَّى حيث وقع في القرآن؛ Ibn al-Qasih: أنى شئتم البقرة"}
+{"id": "295a46", "verdict": "sure", "evidence": "al-Wafi: ولفظ مَتى حيث وقع في القرآن"}
+{"id": "295b8", "verdict": "sure", "evidence": "Ibn al-Qasih: أمالا متى وعسى وبلى حيث وقعن"}
+{"id": "295b39", "verdict": "sure", "evidence": "Ibn al-Qasih: متى وعسى وبلى حيث وقعن (بلى من كسب سيئة)"}
+{"id": "296a32", "verdict": "sure", "evidence": "al-Wafi: لَدَى الْحَناجِرِ في غافر"}
+{"id": "296a41", "verdict": "sure", "evidence": "al-Wafi: ما زَكى مِنْكُمْ مِنْ أَحَدٍ أَبَدًا في سورة النور"}
+{"id": "296b0", "verdict": "sure", "evidence": "al-Wafi: ما زَكى مِنْكُمْ مِنْ أَحَدٍ أَبَدًا في سورة النور"}
+{"id": "296b9", "verdict": "blank", "evidence": "إلى is named only as a particle (حتى إلى على) that is not inclined; no surah/place"}
+{"id": "296b28", "verdict": "blank", "evidence": "حتى is named only as a particle that is not inclined; no surah/place"}
+{"id": "296b43", "verdict": "blank", "evidence": "على is named only as a particle that is not inclined; no surah/place"}
+{"id": "297b12", "verdict": "sure", "evidence": "Ibn al-Qasih: قد أفلح من زكاها الشمس"}
+{"id": "297b25", "verdict": "blank", "evidence": "أنجى examples: فلما أنجاهم، أنجاكم، فأنجاه الله (العنكبوت)، نجانا (الأعراف); لئن أنجانا (6:63) not named"}
+{"id": "297b38", "verdict": "sure", "evidence": "Ibn al-Qasih: وإذ ابتلى إبراهيم ربه البقرة"}
+{"id": "135a29", "verdict": "sure", "evidence": "al-Wafi: اللفظ الذي وقع في سورة التحريم وهو طَلَّقَكُنَّ"}
+{"id": "144a20", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144a27", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144a34", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144a40", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144b0", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144b6", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144b12", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144b19", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144b28", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "144b36", "verdict": "letter_ok", "evidence": "al-Wafi: الأحرف العشرة المجموعة في أوائل كلمات البيت (ترب سهل ذكا شذا ضفا ثم زهد صدقه ظاهر جلا) - letters of the rule"}
+{"id": "147a7", "verdict": "sure", "evidence": "al-Wafi: مَثَلُ الَّذِينَ حُمِّلُوا التَّوْراةَ ثم ... سورة الجمعة"}
+{"id": "147a39", "verdict": "sure", "evidence": "al-Wafi: وَآتُوا الزَّكاةَ ثُمَّ تَوَلَّيْتُمْ في البقرة"}

@@ -1,0 +1,11 @@
+{"page": 133, "verse": 887, "half": "heading", "app": "سُورَةُ الأَنْبِيَاءِ", "pdf": "سُورَةُ الأَنْبِيَاءِ عليهم السلام", "kind": "heading", "sure": true, "note": "Print follows the heading with the honorific ligature 'عليهم السلام'; app heading lacks it"}
+{"page": 133, "verse": 891, "half": "b", "app": "نُـۨجِي", "pdf": "نُـۨجِى", "kind": "letter", "sure": true, "note": "Print ends the word with dotless ى; app has dotted ي"}
+{"page": 133, "verse": 892, "half": "b", "app": "مَعِي", "pdf": "مَعِى", "kind": "letter", "sure": true, "note": "Print writes final dotless ى (only the kasra below); app has dotted ي"}
+{"page": 133, "verse": 892, "half": "b", "app": "مَسَّنِي", "pdf": "مَسَّنِى", "kind": "letter", "sure": false, "note": "Print appears to write final dotless ى (only kasra under the nun visible); app has dotted ي"}
+{"page": 133, "verse": 892, "half": "b", "app": "عِبَادِيَ", "pdf": "عِبَادِىَ", "kind": "letter", "sure": true, "note": "Print writes dotless ى with fatha; app has dotted ي"}
+{"page": 134, "ok": true}
+{"page": 135, "verse": 902, "half": "b", "app": "بَيۡتِيَ", "pdf": "بَيۡتِىَ", "kind": "letter", "sure": true, "note": "Print writes the final ya dotless ى (only the kasra under the ta); app has dotted ي"}
+{"page": 136, "verse": 911, "half": "b", "app": "لَعَلِّيَ", "pdf": "لَعَلِّىَ", "kind": "letter", "sure": true, "note": "Print writes the final ya dotless ى with fatha (only the kasra under the lam below); app has dotted ي"}
+{"page": 137, "verse": 915, "half": "a", "app": "دُرِّيࣱّ", "pdf": "دُرِّىࣱّ", "kind": "letter", "sure": true, "note": "Print writes the final ya dotless ى (under shadda and tanwin); app has dotted ي"}
+{"page": 138, "verse": 926, "half": "a", "app": "قَوۡمِي", "pdf": "قَوۡمِى", "kind": "letter", "sure": true, "note": "Print writes the final ya dotless ى (only the kasra under the mim); app has dotted ي"}
+{"page": 138, "verse": 926, "half": "a", "app": "لَيۡتَنِى", "pdf": "لَيۡتَنِي", "kind": "letter", "sure": true, "note": "Print writes the final ya with its two dots ي; app has dotless ى"}

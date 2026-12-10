@@ -16,3 +16,8 @@ content-review/_ref/
 lab/recite/_samples/
 lab/recite/_models/
 lab/recite/_out/
+
+# Page crops and audio rebuilt from the PDF and reciters by content-review scripts
+content-review/final/img/
+content-review/viewer/audio/
+content-review/viewer/pages/

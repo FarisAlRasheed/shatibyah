@@ -1,0 +1,34 @@
+{
+ "cards": [
+  [
+   "cards/g001_v0108.md",
+   "cards/g058_v0295.md",
+   58
+  ],
+  [
+   "cards/g059_v0299.md",
+   "cards/g116_v0480.md",
+   58
+  ],
+  [
+   "cards/g117_v0485.md",
+   "cards/g204_v0623.md",
+   88
+  ],
+  [
+   "cards/g205_v0626.md",
+   "cards/g292_v0761.md",
+   88
+  ],
+  [
+   "cards/g293_v0762.md",
+   "cards/g393_v0931.md",
+   101
+  ],
+  [
+   "cards/g394_v0932.md",
+   "cards/g501_v1156.md",
+   108
+  ]
+ ]
+}

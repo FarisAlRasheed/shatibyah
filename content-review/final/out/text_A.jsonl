@@ -1,0 +1,36 @@
+{"page": 17, "verse": 1, "half": "heading", "app": "مُقَدِّمَةُ النَّاظِمِ", "pdf": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "kind": "heading", "sure": true, "note": "Print has no heading 'مقدمة الناظم' before verse 1; it shows only a calligraphic basmala"}
+{"page": 18, "ok": true}
+{"page": 19, "ok": true}
+{"page": 20, "ok": true}
+{"page": 21, "ok": true}
+{"page": 22, "verse": 50, "half": "b", "app": "ذَالُهُمْ (red: ذَ)", "pdf": "ذَالُهُمْ (red: ذَا)", "kind": "colour", "sure": true, "note": "Print colours ذَا (dhal and the alif) red; app colours only ذَ"}
+{"page": 23, "ok": true}
+{"page": 24, "ok": true}
+{"page": 25, "ok": true}
+{"page": 26, "ok": true}
+{"page": 27, "ok": true}
+{"page": 28, "ok": true}
+{"page": 29, "ok": true}
+{"page": 30, "ok": true}
+{"page": 31, "ok": true}
+{"page": 32, "verse": 137, "half": "b", "app": "ذَا (green: ذَ)", "pdf": "ذَا (green: ذَا)", "kind": "colour", "sure": true, "note": "Print colours both the dhal and the alif of ذَا green; app colours only ذَ"}
+{"page": 33, "ok": true}
+{"page": 34, "ok": true}
+{"page": 35, "ok": true}
+{"page": 36, "ok": true}
+{"page": 37, "verse": 170, "half": "a", "app": "جِاْيٓءَ", "pdf": "جِاْىٓءَ", "kind": "letter", "sure": true, "note": "Print writes the ya after the alif as dotless ى (isolated, with madda); app has dotted ي"}
+{"page": 38, "ok": true}
+{"page": 39, "ok": true}
+{"page": 40, "verse": 198, "half": "a", "app": "أَٰئِفۡكًا", "pdf": "أَٰىِٕفۡكًا", "kind": "mark", "sure": false, "note": "Print writes the second hamza BELOW a dotless ya-seat with kasra (ىِٕ, as the app does in ٱلَّـٰٓىِٕ v131); app uses ئِ with hamza above. Same seat; may be only a style choice"}
+{"page": 40, "verse": 199, "half": "a", "app": "أَٰئِمَّةً", "pdf": "أَٰىِٕمَّةً", "kind": "mark", "sure": false, "note": "Same as v198: print shows hamza below a dotless ya-seat with kasra; app has ئِ (hamza above)"}
+{"page": 41, "verse": 203, "half": "b", "app": "أُوْلَٰٓئِكَ", "pdf": "أُوْلَٰٓىِٕكَ", "kind": "mark", "sure": false, "note": "Print shows the hamza below a dotless ya-seat with kasra (ىِٕ); app has ئِ (hamza above). Same seat; may be only a style choice (see p40 v198-199)"}
+{"page": 41, "verse": 209, "half": "b", "app": "تَفِيٓءَ", "pdf": "تَفِىٓءَ", "kind": "letter", "sure": true, "note": "Print writes the ya as dotless ى (with madda); app has dotted ي"}
+{"page": 41, "verse": 209, "half": "b", "app": "أُمَّةࣰ (green: مَّةࣰ)", "pdf": "أُمَّةࣰ (green: أُمَّةࣰ)", "kind": "colour", "sure": true, "note": "Print colours the whole word green including the first letter أُ; app green span starts at مَّ, leaving أُ uncoloured"}
+{"page": 41, "verse": 209, "half": "b", "app": "اُنْزِلاَ", "pdf": "أُنْزِلَا", "kind": "letter", "sure": true, "note": "Print has a hamza on the alif (أُنْزِلَا); app has bare alif with damma (اُ)"}
+{"page": 42, "ok": true}
+{"page": 43, "ok": true}
+{"page": 44, "verse": 224, "half": "a", "app": "ٱلنَّسِيٓءُ", "pdf": "ٱلنَّسِىٓءُ", "kind": "letter", "sure": true, "note": "Print writes the ya before the madda-hamza as dotless ى; app has dotted ي"}
+{"page": 45, "verse": 228, "half": "a", "app": "شَيۡءࣲ", "pdf": "شَىۡءࣲ", "kind": "letter", "sure": true, "note": "Print writes the ya of shay' as dotless ى; app has dotted ي (the next word شَيۡـًٔا is dotted in both)"}
+{"page": 45, "verse": 229, "half": "a", "app": "شَيۡءࣲ", "pdf": "شَىۡءࣲ", "kind": "letter", "sure": true, "note": "Same as v228: print has dotless ى in shay'; app has dotted ي"}
+{"page": 46, "ok": true}
+{"page": 47, "ok": true}

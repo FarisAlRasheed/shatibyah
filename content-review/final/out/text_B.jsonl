@@ -1,0 +1,31 @@
+{"page": 49, "verse": 255, "half": "heading", "app": "وَالإِدْغَامِ", "pdf": "وَالإِدْغامِ", "kind": "heading", "sure": false, "note": "Heading: print seems to have no fatha on غ; app has غَ"}
+{"page": 50, "ok": true}
+{"page": 51, "verse": 264, "half": "a", "app": "ذَابِلٍ", "pdf": "ذَابِلٍ", "kind": "colour", "sure": true, "note": "Print colours ذَا (dhal and the alif after it) green; app colours only ذَ"}
+{"page": 52, "ok": true}
+{"page": 53, "ok": true}
+{"page": 54, "ok": true}
+{"page": 55, "ok": true}
+{"page": 56, "ok": true}
+{"page": 57, "verse": 293, "half": "a", "app": "وَٱشۡتَرَىٰهُۥ", "pdf": "وَٱشۡتَرَىٰهُۥ", "kind": "colour", "sure": true, "note": "Print colours the whole word green including the leading وَ; app greens only ٱشۡتَرَىٰهُۥ (the other two وَ in this half are black in print)"}
+{"page": 58, "ok": true}
+{"page": 59, "ok": true}
+{"page": 60, "verse": 327, "half": "b", "app": "بَارِئۡكُمُۥ", "pdf": "بَارِئۡكُمُۥ", "kind": "colour", "sure": true, "note": "Print colours the small waw ۥ green too; app green span is بَارِئۡكُمُ and leaves the ۥ uncoloured"}
+{"page": 61, "ok": true}
+{"page": 62, "ok": true}
+{"page": 63, "ok": true}
+{"page": 64, "ok": true}
+{"page": 65, "ok": true}
+{"page": 66, "ok": true}
+{"page": 67, "ok": true}
+{"page": 68, "verse": 382, "half": "a", "app": "وَيَٰأَيُّهَ", "pdf": "وَيَٰأَيُّهَٰ", "kind": "mark", "sure": true, "note": "Print has a small alif mark after the final هَ (shown free-standing to its left); app has nothing after هَ"}
+{"page": 68, "verse": 382, "half": "a", "app": "وَأَيُّهَ", "pdf": "وَأَيُّهَٰ", "kind": "mark", "sure": true, "note": "Same as the first word: print has a small alif mark after the final هَ; app lacks it"}
+{"page": 69, "ok": true}
+{"page": 70, "ok": true}
+{"page": 71, "ok": true}
+{"page": 72, "ok": true}
+{"page": 73, "ok": true}
+{"page": 74, "verse": 428, "half": "a", "app": "إِذْ", "pdf": "إِذْ", "kind": "colour", "sure": false, "note": "App colours إِ red; in print the alif body of إِذْ looks black and only the kasra (and hamza) under it are red"}
+{"page": 75, "ok": true}
+{"page": 76, "ok": true}
+{"page": 77, "verse": 447, "half": "a", "app": "جِاْيٓءَ", "pdf": "جِاْىٓءَ", "kind": "letter", "sure": true, "note": "Print writes the ya after the alif dotless (ى with madda); app has dotted ي"}
+{"page": 77, "verse": 448, "half": "b", "app": "سِيٓءَ", "pdf": "سِىٓءَ", "kind": "letter", "sure": true, "note": "Print writes the final ya dotless (ى with madda); app has dotted ي. The following سِيٓـَٔتۡ is dotted in print too, matching the app"}

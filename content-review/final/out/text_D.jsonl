@@ -1,0 +1,48 @@
+{"page": 113, "verse": 748, "half": "a", "app": "يَهِدِّي", "pdf": "يَهِدِّى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 113, "verse": 752, "half": "a", "app": "وَمَ", "pdf": "وَمَـا", "kind": "letter", "sure": true, "note": "print has alif after مَ at the end of half a (وَمَا / جَ); app drops the alif"}
+{"page": 113, "verse": 754, "half": "a", "app": "نَفۡسِيَ", "pdf": "نَفۡسِىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 113, "verse": 754, "half": "b", "app": "رَبِّيَ", "pdf": "رَبِّىَ", "kind": "letter", "sure": false, "note": "print ya looks dotless (only one mark under the word); app has dotted ي"}
+{"page": 113, "verse": 754, "half": "b", "app": "أَجۡرِي", "pdf": "أَجۡرِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 114, "verse": 755, "half": "heading", "app": "سُورَةُ هُودٍ", "pdf": "سُورَةُ هُودٍ عليه السلام", "kind": "heading", "sure": true, "note": "print heading ends with the honorific ligature (عليه السلام) after هُودٍ; app heading has none"}
+{"page": 114, "verse": 755, "half": "b", "app": "بَادِيَ", "pdf": "بَادِىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 115, "verse": 770, "half": "a", "app": "عَنِّي", "pdf": "عَنِّى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 115, "verse": 770, "half": "b", "app": "ضَيۡفِي", "pdf": "ضَيۡفِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 115, "verse": 770, "half": "b", "app": "لَٰكِنِّي", "pdf": "لَٰكِنِّى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 115, "verse": 770, "half": "b", "app": "نُصۡحِيَ", "pdf": "نُصۡحِىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 115, "verse": 771, "half": "a", "app": "تَوۡفِيقِي", "pdf": "تَوۡفِيقِى", "kind": "letter", "sure": true, "note": "print final ya is dotless ى; app has dotted ي"}
+{"page": 115, "verse": 771, "half": "a", "app": "رَهۡطِيَ", "pdf": "رَهۡطِىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 115, "verse": 771, "half": "b", "app": "أَجۡرِي", "pdf": "أَجۡرِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 116, "verse": 772, "half": "heading", "app": "سُورَةُ يُوسُفَ", "pdf": "سُورَةُ يُوسُفَ عليه السلام", "kind": "heading", "sure": true, "note": "print heading ends with the honorific ligature (عليه السلام) after يُوسُفَ; app heading has none"}
+{"page": 116, "verse": 772, "half": "a", "app": "يَـٰ أَبَتَ", "pdf": "يَـٰأَبَتَ", "kind": "other", "sure": false, "note": "print writes يَـٰأَبَتَ as one joined word (ya stretched into the hamza-alif); app has a space between يَـٰ and أَبَتَ"}
+{"page": 116, "verse": 775, "half": "b", "app": "بُشۡرَٰيَ", "pdf": "بُشۡرَٰىَ", "kind": "letter", "sure": true, "note": "print final ya is dotless ى; app has dotted ي"}
+{"page": 116, "verse": 779, "half": "a", "app": "حَٰشَ", "pdf": "حَٰشَ ٰ", "kind": "mark", "sure": false, "note": "print has a detached small alif ٰ after حَٰشَ (before حَجَّ); app has nothing there"}
+{"page": 117, "verse": 783, "half": "a", "app": "نُوحِي", "pdf": "نُوحِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 117, "verse": 783, "half": "b", "app": "نُوحِي", "pdf": "نُوحِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 117, "verse": 784, "half": "a", "app": "نُـۨجِي", "pdf": "نُۨجِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 117, "verse": 785, "half": "a", "app": "رَبِّي", "pdf": "رَبِّى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 117, "verse": 785, "half": "b", "app": "أَرَىٰنِي", "pdf": "أَرَىٰنِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 117, "verse": 785, "half": "b", "app": "نَفۡسِي", "pdf": "نَفۡسِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 117, "verse": 785, "half": "b", "app": "لَيَحۡزُنُنِي", "pdf": "لَيَحۡزُنُنِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 117, "verse": 786, "half": "b", "app": "ءَابَآءِي", "pdf": "ءَابَآءِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 118, "verse": 794, "half": "b", "app": "يَسۡتَوِي", "pdf": "يَسۡتَوِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 119, "ok": true}
+{"page": 120, "verse": 797, "half": "heading", "app": "سُورَةُ إِبْرَاهِيمَ", "pdf": "سُورَةُ إِبْرَاهِيمَ عليه السلام", "kind": "heading", "sure": true, "note": "print heading ends with the honorific ligature (عليه السلام); app heading has none"}
+{"page": 120, "verse": 797, "half": "a", "app": "ٱلَّذِي", "pdf": "ٱلَّذِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 120, "verse": 798, "half": "b", "app": "مُصۡرِخِيَّ", "pdf": "مُصۡرِخِىَّ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 120, "verse": 800, "half": "b", "app": "أَفۡـِٔـۧدَةࣰ", "pdf": "أَفۡـِٔـدَةࣰ", "kind": "mark", "sure": true, "note": "print has no small ya ۧ after the hamza; app adds one"}
+{"page": 120, "verse": 801, "half": "b", "app": "عِبَادِيَ", "pdf": "عِبَادِىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 121, "verse": 803, "half": "b", "app": "مَلَٰٓئِكَةَ", "pdf": "مَلَٰٓـِٕكَةَ", "kind": "letter", "sure": false, "note": "print puts the hamza BELOW a dotless tooth (with kasra), not above it as ئ; may be only the font's way of drawing ئِ"}
+{"page": 122, "verse": 808, "half": "b", "app": "شُرَكَايَ", "pdf": "شُرَكَاىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 122, "verse": 815, "half": "b", "app": "فِي", "pdf": "فِى", "kind": "letter", "sure": true, "note": "in the green فِى ضِيقٍ the print writes فِى with dotless ى; app has dotted ي"}
+{"page": 123, "ok": true}
+{"page": 124, "verse": 829, "half": "b", "app": "رَبِّيَ", "pdf": "رَبِّىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى (only the ba dot and kasra below); app has dotted ي"}
+{"page": 125, "ok": true}
+{"page": 126, "ok": true}
+{"page": 127, "verse": 854, "half": "a", "app": "مَكَّنَنِي", "pdf": "مَكَّنَنِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى (only a kasra below); app has dotted ي"}
+{"page": 128, "verse": 859, "half": "a", "app": "مَعِي", "pdf": "مَعِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 128, "verse": 859, "half": "a", "app": "رَبِّي", "pdf": "رَبِّى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 129, "verse": 860, "half": "heading", "app": "سُورَةُ مَرْيَمَ", "pdf": "سُورَةُ مَرْيَمَ عليها السلام", "kind": "heading", "sure": true, "note": "print heading ends with the honorific ligature (عليها السلام); app heading has none"}
+{"page": 129, "verse": 866, "half": "a", "app": "نُنجِي", "pdf": "نُنجِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 130, "verse": 870, "half": "a", "app": "وَرَآءِيَ", "pdf": "وَرَآءِىَ", "kind": "letter", "sure": true, "note": "print ya is dotless ى; app has dotted ي"}
+{"page": 130, "verse": 870, "half": "b", "app": "رَبِّي", "pdf": "رَبِّى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
+{"page": 130, "verse": 870, "half": "b", "app": "ءَاتَىٰنِي", "pdf": "ءَاتَىٰنِى", "kind": "letter", "sure": true, "note": "print ends with dotless ى; app has dotted ي"}
