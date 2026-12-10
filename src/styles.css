@@ -58,6 +58,9 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--ui-font); }
 /* The page never zooms: pinching changes the verse size instead (zoom.ts). */
+/* On every element, not only html: inside a scrolling panel the browser stops looking up at the scroller,
+   so a double tap there zoomed the whole page on iPad. Rules that set touch-action on a class still win. */
+* { touch-action: pan-x pan-y; }
 html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { transition: background-color 0.25s; }
 button, select, input, textarea { font: inherit; color: inherit; }
@@ -188,6 +191,9 @@ html.pinching .app { overflow-x: clip; }
 
 .list { list-style: none; margin: 0; padding: 0; }
 .list li.child button { padding-inline-start: 30px; }
+/* The index has 84 chapter rows: rows off screen are laid out only when scrolled near, so the
+   index opens quickly on slow phones (the size is a guess until a row has been drawn once). */
+.index-list > li { content-visibility: auto; contain-intrinsic-size: auto 66px; }
 .list li > button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; background: none; text-align: right; color: inherit; }
 .list-title { flex: 1; display: flex; align-items: center; gap: 8px; }
 .list-title.stack { flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -486,3 +492,7 @@ html.native input:not([type=checkbox]):not([type=range]):not([type=color]), html
 .icon-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .icon-thumb.auto img + img { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .group-note { font-size: 13px; margin: 6px 4px 0; }
+.cc-missing { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cc-missing p { margin: 0; font-size: 14px; font-weight: 600; }
+.cc-missing .btn { padding: 6px 12px; font-size: 14px; }
+.cc-flag { display: flex; align-items: center; gap: 5px; margin: 10px 0 0; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }

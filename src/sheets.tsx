@@ -6,7 +6,8 @@ import { APP_VERSION, OWNER_EMAIL } from './config'
 import { sectionOf, verseRange } from './data'
 import { cumulativeStages, type PlayState, type Stage } from './player'
 import type { Notes, RepeatSettings } from './store'
-import type { Edition, Range, Reciter, VerseTiming } from './types'
+import type { Edition, EditionColors, Range, Reciter, VerseTiming } from './types'
+import { SURAHS, type OpenMark } from './colors'
 
 export type SetState<T> = (next: T | ((prev: T) => T)) => void
 
@@ -264,6 +265,89 @@ export function FlagSheet(p: { n: number; edition: Edition; reciter: Reciter | n
         </button>
       </div>
       {!OWNER_EMAIL && <p className="muted">لم يُضبط بريد المسؤول بعد؛ يمكنك نسخ البلاغ وإرساله يدويًا.</p>}
+    </Sheet>
+  )
+}
+
+const CARD_FLAGS = {
+  place: 'موضع الآية غير صحيح',
+  ayah: 'نص الآية في البطاقة غير صحيح',
+  code: 'معنى الرمز غير صحيح',
+  word: 'الكلمة ليست كلمة قرآنية (أو العكس)',
+  other: 'مشكلة أخرى',
+}
+
+/** A reader sends a missing Quran place («أرسل الموضع») or flags a wrong card, by email. */
+export function CardReportSheet(p: { n: number; open: OpenMark; colors: EditionColors; edition: Edition; mode: 'place' | 'flag'; onClose: () => void }) {
+  const { mark, text } = p.open
+  const red = mark.k === 'r'
+  const [type, setType] = useState<keyof typeof CARD_FLAGS>(red ? 'code' : 'place')
+  const [comment, setComment] = useState('')
+  const [copied, setCopied] = useState(false)
+  const v = p.edition.verses.find((x) => x.n === p.n)
+  const section = sectionOf(p.edition, p.n)
+  const code = mark.c ? p.colors.codes[mark.c] : undefined
+  const card = red
+    ? `الرمز: ${mark.c ?? '—'} = ${code?.label ?? '—'}`
+    : mark.q?.length
+      ? `الموضع في البطاقة: ${mark.q.map(([s, a]) => `${SURAHS[s - 1]} ${a}`).join('، ')}${mark.x ? ` ﴿${mark.x}﴾` : ''}`
+      : 'الموضع في البطاقة: لم يتم إضافته'
+  const place = p.mode === 'place'
+  const message = [
+    place ? 'موضع مقترح من تطبيق متن الشاطبية' : 'بلاغ عن بطاقة من تطبيق متن الشاطبية',
+    place ? '' : `النوع: ${CARD_FLAGS[type]}`,
+    `النسخة: ${p.edition.name}`,
+    `الباب: ${section?.title ?? '—'}`,
+    `البيت: ${p.n}`,
+    `النص: ${v?.a} ... ${v?.b}`,
+    `الكلمة: ${text}`,
+    card,
+    comment.trim() ? `${place ? 'الموضع المقترح' : 'الملاحظة'}: ${comment.trim()}` : '',
+    `الإصدار: ${APP_VERSION}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+  const subject = place ? `موضع: البيت ${p.n} — ${text}` : `بلاغ بطاقة: البيت ${p.n} — ${text}`
+
+  return (
+    <Sheet title={place ? `أرسل موضع «${text}»` : `الإبلاغ عن بطاقة «${text}»`} onClose={p.onClose}>
+      <VersePreview edition={p.edition} n={p.n} />
+      {!place && (
+        <div className="seg vertical">
+          {(Object.keys(CARD_FLAGS) as (keyof typeof CARD_FLAGS)[])
+            .filter((k) => (red ? k === 'code' || k === 'word' || k === 'other' : k !== 'code'))
+            .map((k) => (
+              <button key={k} className={type === k ? 'on' : ''} onClick={() => setType(k)}>
+                {CARD_FLAGS[k]}
+              </button>
+            ))}
+        </div>
+      )}
+      <textarea
+        rows={3}
+        autoFocus={place}
+        placeholder={place ? 'اكتب السورة ورقم الآية، ومصدرك إن وُجد (مثل: الوافي)' : 'وصف المشكلة (اختياري)'}
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+      />
+      <div className="row">
+        {OWNER_EMAIL && (
+          <a className="btn" href={`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}>
+            إرسال بالبريد
+          </a>
+        )}
+        <button
+          className="btn secondary"
+          onClick={() =>
+            navigator.clipboard?.writeText(message).then(
+              () => setCopied(true),
+              () => setCopied(false),
+            )
+          }
+        >
+          {copied ? 'نُسخ ✓' : 'نسخ النص'}
+        </button>
+      </div>
     </Sheet>
   )
 }

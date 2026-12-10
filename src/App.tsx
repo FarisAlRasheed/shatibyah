@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, ChevronDown, ChevronUp, Eye, EyeOff, GraduationCap, ListTree, LocateFixed, Maximize2, Menu, Search, Settings as SettingsIcon, Undo2, X } from 'lucide-react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { BookOpen, ChevronDown, ChevronUp, Ear, EyeOff, GraduationCap, ListTree, LocateFixed, Maximize2, Menu, PanelLeftOpen, Search, Settings as SettingsIcon, Undo2, X } from 'lucide-react'
 import { IOS_APP, NATIVE } from './native'
 import { audioUrl, loadColors, loadEdition, loadManifest, loadPages, loadReciter, sectionOf, verseRange } from './data'
-import { ColorCard, fadeShare, type OpenMark } from './colors'
+import { ColorCard, fadeShare, verseOfMark, type OpenMark } from './colors'
 import { DEFAULT_EDITION } from './config'
 import { toArabicDigits } from './arabic'
 import { cumulativeStages, idleState, RepeatPlayer, type PlayerSession, type PlayState } from './player'
@@ -15,10 +15,11 @@ import MiniPlayer from './MiniPlayer'
 import Memorize from './Memorize'
 import './flow.css'
 import './chrome.css'
-import { Drawer, FlagSheet, NoteSheet, plural, RepeatSheet, VERSES, VerseSheet } from './sheets'
+import { CardReportSheet, Drawer, FlagSheet, NoteSheet, plural, RepeatSheet, Sheet, VERSES, VerseSheet } from './sheets'
 import CodesSheet from './Codes'
 import { IndexScreen, MarkNamesSettings, SettingsScreen } from './screens'
-import PlanScreen, { usePlan, useToday } from './PlanScreen'
+import { usePlan, useToday } from './planHooks'
+import './plan.css'
 import { todayState } from './plan'
 import { FindBar, FindList, useFind, type FindState } from './Find'
 import LookPanel from './Look'
@@ -29,9 +30,10 @@ import TwinsSheet from './TwinsSheet'
 import { buildTwins } from './twins'
 import WirdStrip from './WirdStrip'
 import SidePanel, { useWide } from './SidePanel'
-import ExplainPanel, { type ExplainTarget } from './Explain'
-import Listener, { ListenerCard, ListenerSettings } from './Listener'
-import { DEFAULT_SLIP_TYPES, readerMarks, type SlipLog, type SlipTypesStore } from './slips'
+import type { ExplainTarget } from './Explain'
+import Listener, { ListenerCard, ListenerSettings, SlipTypesEditor } from './Listener'
+import { DEFAULT_SLIP_TYPES, IDLE_MS, fixSlip, isDraft, keepSame, markedBefore, words, readerMarks, slipVerses, toggleSlip, type SessionKind, type Slip, type SlipLog, type SlipTypesStore, type VerseSlips } from './slips'
+import { DraftAsk, DraftPill, SlipCard, TasmeeBar, TasmeeTop, type TasmeeTool } from './Tasmee'
 import Quiz, { PracticeGroup, QuizRow } from './Quiz'
 import { reviewDue } from './review'
 import { DEFAULT_MARK_NAMES, markSlot, type MarkNames } from './marks'
@@ -41,6 +43,20 @@ import './listener.css'
 import './explain.css'
 import './extras.css'
 import './bars.css'
+import './lite.css'
+import { useLiteMode } from './lite'
+
+// Screens most visits never open are loaded when first needed, so a slow phone reads less script
+// at start. They are fetched quietly once the app is idle, so opening them later is still instant.
+const loadPlan = () => import('./PlanScreen')
+const loadExplain = () => import('./Explain')
+const PlanScreen = lazy(loadPlan)
+const ExplainPanel = lazy(loadExplain)
+function preloadLater() {
+  const go = () => void Promise.all([loadPlan(), loadExplain()]).catch(() => {})
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 4000 })
+  else setTimeout(go, 2500)
+}
 
 type Tab = 'read' | 'plan' | 'settings'
 export type Panel =
@@ -52,6 +68,7 @@ export type Panel =
   | { type: 'verse'; n: number }
   | { type: 'note'; n: number }
   | { type: 'flag'; n: number }
+  | { type: 'card'; n: number; open: OpenMark; mode: 'place' | 'flag' } // «أرسل الموضع» / a card's flag
   | { type: 'twins'; n: number }
 
 // The tab bar. المظهر, the curtain and the codes legend live in the top bar's ☰ menu.
@@ -103,12 +120,14 @@ const defaultSettings: Settings = {
   wirdStrip: true,
   pageMarks: false,
   sidePanel: true,
+  sideHidden: false,
   sketches: true,
   slipMarks: true,
   exFont: 'ui',
   exSize: 16,
   exLine: 1.95,
   commentary: '',
+  lite: 'auto',
 }
 const defaultRepeat: RepeatSettings = {
   scope: 'verse',
@@ -175,7 +194,24 @@ export default function App() {
   const [weak, setWeak] = useStored<Weak>('weak', {})
   const [slipTypes, setSlipTypes] = useStored<SlipTypesStore>('slipTypes', { list: DEFAULT_SLIP_TYPES })
   const [slipLog, setSlipLog] = useStored<SlipLog>('slipLog', { sessions: [] })
-  const [listening, setListening] = useState(false)
+  // The التسميع sheet (setup, drafts, reports), and what it opens on.
+  const [listening, setListening] = useState<false | { report?: number; range?: Range; kind?: SessionKind }>(false)
+  // The recitation session running in the reader (TASMEE-PLAN.md); it lives in slipLog, saved on every mark.
+  const [liveId, setLiveId] = useState<number | null>(null)
+  const [slipType, setSlipType] = useState('')
+  const [undo, setUndo] = useState<Slip[][]>([])
+  // What a tap on a word does in the session (mark, erase, or browse the verse as usual).
+  const [tool, setTool] = useState<TasmeeTool>('mark')
+  // «تعديل أنواع الأخطاء» from the session bar.
+  const [typesOpen, setTypesOpen] = useState(false)
+  // A new session asked for while a draft waits: the draft is settled first.
+  const [draftAsk, setDraftAsk] = useState<{ draft: number; range: Range; kind: SessionKind } | null>(null)
+  // The slipped word whose card is open (outside a session).
+  const [openSlip, setOpenSlip] = useState<{ n: number; h: 'a' | 'b'; w: number; rect: DOMRect } | null>(null)
+  // The draft pill is dismissed for this visit.
+  const [draftHidden, setDraftHidden] = useState(false)
+  // A range picked in the text is for a recitation session of this kind (not for التكرار).
+  const [pickFor, setPickFor] = useState<SessionKind | null>(null)
   const [markNames, setMarkNames] = useStored<MarkNames>('markNames', { list: DEFAULT_MARK_NAMES })
   const [sketches, setSketches] = useStored<Sketches>('sketches', {})
   const [highlights, setHighlights] = useStored<HighlightStore>('highlights', { list: [] })
@@ -203,8 +239,6 @@ export default function App() {
   const [pick, setPick] = useState<PickState | null>(null)
   // The range the running repeat walks, for its end markers.
   const [run, setRun] = useState<{ from: number; to: number } | null>(null)
-  // Recitation curtain: on for this visit only, with the verses tapped open.
-  const [curtainOn, setCurtainOn] = useState(false)
   // The top bar's ☰ menu.
   const [menuOpen, setMenuOpen] = useState(false)
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set())
@@ -221,6 +255,10 @@ export default function App() {
   }, [])
 
   useTheme(settings.theme)
+  useEffect(preloadLater, [])
+  // Light mode for weak phones (lite.ts). The note says once that «تلقائي» switched it on.
+  const [liteNote, setLiteNote] = useState(false)
+  const lite = useLiteMode(settings.lite ?? 'auto', () => setLiteNote(true))
 
   useEffect(() => {
     loadManifest().then(setManifest, (e) => setError(String(e)))
@@ -418,11 +456,34 @@ export default function App() {
   const tap = useRef((_n: number) => {})
   const onTap = useCallback((n: number) => tap.current(n), [])
 
-  // Listener mode: the slips drawn on the reader's words.
-  const slipMarks = useMemo(
-    () => (settings.slipMarks && edition ? readerMarks(slipLog.sessions, slipTypes.list, edition.id) : null),
-    [settings.slipMarks, slipLog, slipTypes, edition],
-  )
+  // The live recitation session, if any (a draft that is being carried on).
+  const live = (liveId != null && slipLog.sessions.find((s) => s.id === liveId && isDraft(s))) || null
+  const liveKind = live?.kind ?? 'listener'
+  const lastMarks = useRef<Map<number, VerseSlips> | null>(null)
+  // The slips drawn on the reader's words: earlier sessions (faded while a session runs) and the live one.
+  const slipMarks = useMemo(() => {
+    if (!edition || (!settings.slipMarks && !live)) return (lastMarks.current = null)
+    return (lastMarks.current = keepSame(lastMarks.current, readerMarks(slipLog.sessions, slipTypes.list, edition.id, live)))
+  }, [settings.slipMarks, slipLog, slipTypes, edition, live])
+  useEffect(() => {
+    if (pick == null) setPickFor(null)
+  }, [pick])
+  // A tap on a word in a session (kept stable: the handler changes on every render).
+  const onWord = useRef((_n: number, _h: 'a' | 'b', _w: number) => {})
+  const tapWord = useCallback((n: number, h: 'a' | 'b', w: number) => onWord.current(n, h, w), [])
+  // A session left alone too long (or the app put away and opened again much later) waits as a draft.
+  useEffect(() => {
+    if (!live) return
+    const check = () => {
+      if (document.visibilityState === 'visible' && Date.now() - (live.touched ?? live.id) > IDLE_MS) setLiveId(null)
+    }
+    const t = setInterval(check, 60_000)
+    document.addEventListener('visibilitychange', check)
+    return () => {
+      clearInterval(t)
+      document.removeEventListener('visibilitychange', check)
+    }
+  }, [live])
 
   /** Change reciter from the player: the same session carries on from the same verse with the new voice. */
   const [switching, setSwitching] = useState<{ at: number; session: PlayerSession } | null>(null)
@@ -495,21 +556,108 @@ export default function App() {
 
   tap.current = (n) => {
     if (pick) return setPick(pickTap(pick, n))
-    if (curtainOn) setRevealed((r) => (r.has(n) ? r : new Set(r).add(n)))
+    // In a session a tap on a verse only shows a hidden one (self recitation); words are taken by onWord.
+    if (live && tool !== 'browse') return void (liveKind === 'self' && setRevealed((r) => (r.has(n) ? r : new Set(r).add(n))))
     setSelected(n)
     setBar((b) => (b === n ? null : n))
   }
   const span = pickSpan(pick)
+
+  // ---- Recitation session ----
+  const types = slipTypes.list
+  const activeType = types.some((t) => t.id === slipType) ? slipType : (types[0]?.id ?? '')
+  const startTasmee = (r: Range, kind: SessionKind, settled = false) => {
+    // Only one draft at a time: one waiting is resumed, finished or deleted before a new session.
+    const waiting = settled ? undefined : slipLog.sessions.filter((s) => isDraft(s) && s.editionId === edition.id && s.id !== liveId).sort((x, y) => (y.touched ?? y.id) - (x.touched ?? x.id))[0]
+    if (waiting) {
+      setDraftAsk({ draft: waiting.id, range: r, kind })
+      return
+    }
+    if (active) player.stop()
+    setTool('mark')
+    const now = Date.now()
+    setSlipLog((l) => ({ sessions: [...l.sessions, { id: now, editionId: edition.id, from: r.from, to: r.to, slips: [], shown: true, kind, status: 'draft', touched: now }] }))
+    setLiveId(now)
+    setUndo([])
+    setRevealed(new Set())
+    setPick(null)
+    setListening(false)
+    setDraftHidden(false)
+    jumpTo(r.from)
+  }
+  const resumeTasmee = (id: number) => {
+    const s = slipLog.sessions.find((x) => x.id === id)
+    if (!s) return
+    if (active) player.stop()
+    setTool('mark')
+    setSlipLog((l) => ({ sessions: l.sessions.map((x) => (x.id === id ? { ...x, touched: Date.now() } : x)) }))
+    setLiveId(id)
+    setUndo([])
+    // Self recitation: the verses already marked stay shown.
+    setRevealed(new Set(slipVerses(s)))
+    setPick(null)
+    setListening(false)
+    const marked = slipVerses(s)
+    jumpTo(marked.length ? marked[marked.length - 1] : s.from)
+  }
+  const setLiveSlips = (id: number, slips: Slip[]) =>
+    setSlipLog((l) => ({ sessions: l.sessions.map((x) => (x.id === id ? { ...x, slips, touched: Date.now() } : x)) }))
+  onWord.current = (n, h, w) => {
+    if (!live || n < live.from || n > live.to) return
+    if (tool === 'erase') {
+      const rest = live.slips.filter((s) => !(s.n === n && s.h === h && s.w === w))
+      if (rest.length === live.slips.length) return
+      setUndo((u) => [...u.slice(-49), live.slips])
+      return setLiveSlips(live.id, rest)
+    }
+    if (!activeType) return
+    const again = markedBefore(slipLog.sessions, edition.id, live.id, { n, h, w })
+    setUndo((u) => [...u.slice(-49), live.slips])
+    setLiveSlips(live.id, toggleSlip(live.slips, { n, h, w }, activeType, again))
+  }
+  const undoTasmee = () => {
+    if (!live || !undo.length) return
+    setLiveSlips(live.id, undo[undo.length - 1])
+    setUndo((u) => u.slice(0, -1))
+  }
+  const finishTasmee = (id: number, report = true) => {
+    const s = slipLog.sessions.find((x) => x.id === id)
+    if (!s) return
+    setSlipLog((l) => ({ sessions: l.sessions.map((x) => (x.id === id ? { ...x, status: 'done', touched: Date.now() } : x)) }))
+    // The slipped verses go to the weak list.
+    const verses = slipVerses(s)
+    if (verses.length)
+      setWeak((w) => {
+        const next = { ...w }
+        for (const n of verses) next[n] = { count: (next[n]?.count ?? 0) + 1, at: Date.now() }
+        return next
+      })
+    setLiveId(null)
+    setUndo([])
+    setRevealed(new Set())
+    if (report) setListening({ report: id })
+  }
+  const draft = edition && !live && !draftHidden ? slipLog.sessions.filter((s) => isDraft(s) && s.editionId === edition.id).sort((x, y) => (y.touched ?? y.id) - (x.touched ?? x.id))[0] : undefined
+  const chooseTasmee = (kind: SessionKind) => {
+    setMenuOpen(false)
+    setBar(null)
+    setPick({ anchor: null, end: null })
+    setPickFor(kind)
+  }
   const pickRepeat = (): RepeatSettings => ({ ...repeat, scope: 'range', from: span!.from, to: span!.to })
 
   // Today's wird of the memorization plan: for the strip (when due) and the repeat sheet's shortcut.
   const wirdNow = plan ? todayState(plan, today) : null
   const wird = wirdNow && wirdNow.kind !== 'finished' ? wirdNow.wird : null
   const wirdDue = wirdNow?.kind === 'wird' && !wirdNow.offDay && !wirdNow.notStarted ? wirdNow.wird : null
-  const showStrip = settings.wirdStrip && !!wirdDue && wirdHidden.day !== today && tab === 'read' && !find && !memorize
+  // Not during a recitation session: its own line takes that place under the top bar.
+  const showStrip = settings.wirdStrip && !!wirdDue && wirdHidden.day !== today && tab === 'read' && !find && !memorize && !live
   const explaining = !!explain && !!bookId && tab === 'read' && !memorize
   // On a wide screen the explanation takes the side panel's place (shown even when that extra is off).
-  const showSide = (settings.sidePanel || explaining) && wide && tab === 'read' && !memorize && panel !== 'look'
+  const sideRoom = wide && tab === 'read' && !memorize && panel !== 'look'
+  const showSide = ((settings.sidePanel && !settings.sideHidden) || explaining) && sideRoom
+  // Panel tucked away by hand: a small tab brings it back, and the verses take the whole width.
+  const sideTucked = settings.sidePanel && settings.sideHidden && !explaining && sideRoom
   const explainSheet = explaining && !wide
 
   const step = (d: 1 | -1) => {
@@ -676,6 +824,7 @@ export default function App() {
         />
       )
     if (panel?.type === 'note') return <NoteSheet n={panel.n} edition={edition} notes={notes} setNotes={setNotes} onClose={close} />
+    if (panel?.type === 'card' && colors) return <CardReportSheet n={panel.n} open={panel.open} colors={colors} edition={edition} mode={panel.mode} onClose={close} />
     if (panel?.type === 'flag') return <FlagSheet n={panel.n} edition={edition} reciter={reciter} playState={play} onClose={close} />
     if (panel?.type === 'twins') return <TwinsSheet n={panel.n} edition={edition} twins={twins.get(panel.n) ?? []} onJump={jumpTo} onClose={close} />
     return null
@@ -754,7 +903,7 @@ export default function App() {
 
   return (
     <div
-      className={`app${active ? ' has-player' : ''}${settings.numberStyle === 'plain' ? ' plain-numbers' : ''}${hideBars ? ' immersed' : ''}${find && tab === 'read' ? ' searching' : ''}${panel === 'look' ? ' look-open' : ''}${showStrip ? ' has-strip' : ''}${showSide ? ' side-open' : ''}${explainSheet ? ' explain-sheet' : ''}${explaining && showSide ? ' explain-side' : ''}`}
+      className={`app${active ? ' has-player' : ''}${live && tab === 'read' ? ' has-tasmee' : ''}${settings.numberStyle === 'plain' ? ' plain-numbers' : ''}${hideBars ? ' immersed' : ''}${find && tab === 'read' ? ' searching' : ''}${panel === 'look' ? ' look-open' : ''}${showStrip ? ' has-strip' : ''}${showSide ? ' side-open' : ''}${sideTucked ? ' side-hidden' : ''}${explainSheet ? ' explain-sheet' : ''}${explaining && showSide ? ' explain-side' : ''}`}
       style={{
         ['--verse-size' as string]: `${settings.fontSize}px`,
         ['--verse-font' as string]: FONT_FAMILY[settings.font],
@@ -817,17 +966,13 @@ export default function App() {
               </span>
               المظهر
             </button>
-            <button
-              role="menuitemcheckbox"
-              aria-checked={curtainOn}
-              onClick={() => {
-                setCurtainOn((x) => !x)
-                setRevealed(new Set())
-              }}
-            >
-              {curtainOn ? <EyeOff size={20} /> : <Eye size={20} />}
-              <span className="grow">ستارة التسميع</span>
-              <span className={`menu-switch${curtainOn ? ' on' : ''}`} aria-hidden="true" />
+            <button role="menuitem" onClick={() => chooseTasmee('listener')}>
+              <Ear size={20} />
+              <span className="grow">التسميع على مستمع</span>
+            </button>
+            <button role="menuitem" onClick={() => chooseTasmee('self')}>
+              <EyeOff size={20} />
+              <span className="grow">التسميع الذاتي</span>
             </button>
             <button
               role="menuitem"
@@ -852,8 +997,41 @@ export default function App() {
         />
       )}
       {tab === 'read' && settings.rail && !IOS_APP && !panel && !memorize && <Rail edition={edition} />}
-      {tab === 'read' && pick && pick.end == null && <PickBanner pick={pick} onCancel={() => setPick(null)} />}
-      {tab === 'read' && pick && pick.end != null && span && (
+      {tab === 'read' && pick && pick.end == null && (
+        <PickBanner
+          pick={pick}
+          what={pickFor ? (pickFor === 'self' ? 'التسميع الذاتي' : 'التسميع') : undefined}
+          onOther={pickFor ? () => setListening({ kind: pickFor, range: span ?? undefined }) : undefined}
+          onCancel={() => setPick(null)}
+        />
+      )}
+      {tab === 'read' && pick && pick.end != null && span && pickFor && (
+        <PickBar
+          from={span.from}
+          to={span.to}
+          canPlay
+          onStart={() => startTasmee(span, pickFor)}
+          onEdit={() => {
+            setListening({ kind: pickFor, range: span })
+            setPick(null)
+          }}
+          onCancel={() => setPick(null)}
+        />
+      )}
+      {tab === 'read' && live && !pick && <TasmeeTop
+          session={live}
+          onLeave={() => setLiveId(null)}
+          onCancel={() => {
+            setSlipLog((l) => ({ sessions: l.sessions.filter((x) => x.id !== live.id) }))
+            setLiveId(null)
+            setUndo([])
+            setRevealed(new Set())
+          }}
+        />}
+      {tab === 'read' && draft && !pick && !find && (
+        <DraftPill session={draft} onResume={() => resumeTasmee(draft.id)} onFinish={() => finishTasmee(draft.id)} onHide={() => setDraftHidden(true)} />
+      )}
+      {tab === 'read' && pick && pick.end != null && span && !pickFor && (
         <PickBar
           from={span.from}
           to={span.to}
@@ -891,6 +1069,17 @@ export default function App() {
         </span>
       )}
 
+      {tab === 'read' && liteNote && back == null && !find?.list && !pick && (
+        <span className="back-pill lite-note" role="status">
+          <button className="back-go" onClick={() => { setLiteNote(false); setTab('settings') }}>
+            فُعّل الوضع الخفيف ليكون التمرير أسلس
+          </button>
+          <button className="x" onClick={() => setLiteNote(false)} aria-label="إخفاء">
+            <X size={15} />
+          </button>
+        </span>
+      )}
+
       <div inert={tab !== 'read'}>
         <Reader
           edition={edition}
@@ -916,7 +1105,10 @@ export default function App() {
           pick={span}
           run={active ? run : null}
           count={active && play.verse != null && play.verseTimes !== 1 ? { n: play.verse, round: play.verseRound, times: play.verseTimes } : null}
-          curtain={curtainOn ? { revealed } : null}
+          curtain={live && liveKind === 'self' ? { from: live.from, to: live.to, revealed } : null}
+          tasmee={live ? { from: live.from, to: live.to } : null}
+          onWord={live && tool === 'browse' ? undefined : tapWord}
+          onSlip={(n, h, w, rect) => setOpenSlip({ n, h, w, rect })}
           pageStarts={settings.pageMarks ? pageStarts : null}
           explain={explain && explainGroup ? { ...explainGroup, n: explain.opened } : null}
           active={tab === 'read' && !panel && !memorize && !find?.list}
@@ -928,6 +1120,7 @@ export default function App() {
       </div>
       {tab === 'plan' && (
         <div className="tab-page">
+        <Suspense fallback={null}>
         <PlanScreen
           edition={edition}
           mastered={mastered}
@@ -941,10 +1134,15 @@ export default function App() {
           extra={
             <PracticeGroup>
               <QuizRow due={dueCount} onOpen={() => { if (active) player.stop(); setQuizzing(true) }} />
-              <ListenerCard sessions={slipLog.sessions.filter((s) => s.editionId === edition.id).length} onOpen={() => { if (active) player.stop(); setListening(true) }} />
+              <ListenerCard
+                sessions={slipLog.sessions.filter((s) => s.editionId === edition.id && !isDraft(s)).length}
+                drafts={slipLog.sessions.filter((s) => s.editionId === edition.id && isDraft(s)).length}
+                onOpen={() => { if (active) player.stop(); setListening({}) }}
+              />
             </PracticeGroup>
           }
         />
+        </Suspense>
         </div>
       )}
       {tab === 'settings' && (
@@ -960,6 +1158,7 @@ export default function App() {
           reciters={reciters}
           edition={edition}
           reciter={reciter}
+          lite={lite}
           listener={
             <>
             <MarkNamesSettings names={markNames.list} setNames={(list) => setMarkNames({ list })} />
@@ -978,6 +1177,7 @@ export default function App() {
       )}
 
       {explaining && (wide ? showSide : true) && (
+        <Suspense fallback={null}>
         <ExplainPanel
           edition={edition}
           books={books}
@@ -993,6 +1193,7 @@ export default function App() {
           highlights={highlights.list}
           setHighlights={setHighlights}
         />
+        </Suspense>
       )}
       {showSide && !explaining && (
         <SidePanel
@@ -1003,7 +1204,18 @@ export default function App() {
           twins={settings.twins ? (twins.get(selected ?? focusVerse) ?? []) : null}
           onNote={() => setPanel({ type: 'note', n: selected ?? focusVerse })}
           onJump={jumpTo}
+          onHide={() => setSettings((s) => ({ ...s, sideHidden: true }))}
         />
+      )}
+      {sideTucked && (
+        <button
+          className="side-tab"
+          aria-label="إظهار تفاصيل البيت"
+          title="إظهار تفاصيل البيت"
+          onClick={() => setSettings((s) => ({ ...s, sideHidden: false }))}
+        >
+          <PanelLeftOpen size={20} />
+        </button>
       )}
 
       {tab === 'read' && active && !following && settings.autoScroll && play.verse != null && !pick && (
@@ -1024,6 +1236,22 @@ export default function App() {
         </button>
       )}
       <div className="bottom-dock">
+        {tab === 'read' && live && (
+          <TasmeeBar
+            types={types}
+            active={activeType}
+            onActive={setSlipType}
+            tool={tool}
+            onTool={(t) => {
+              setTool(t)
+              if (t !== 'browse') setBar(null)
+            }}
+            onEditTypes={() => setTypesOpen(true)}
+            canUndo={undo.length > 0}
+            onUndo={undoTasmee}
+            onFinish={() => finishTasmee(live.id)}
+          />
+        )}
         {(active || switching) && (
           <MiniPlayer
             state={switching ? { ...play, status: 'loading' } : play}
@@ -1064,7 +1292,7 @@ export default function App() {
           colors={settings.memorizeColors ? (colors ?? null) : null}
           onMark={setOpenMark}
           canPlay={hasAudio}
-          peek={curtainOn}
+          peek={liveKind === 'self' && !!live}
           onHide={(hide) => setSettings((s) => ({ ...s, hide }))}
           onClose={() => setMemorize(false)}
           onPlay={togglePlay}
@@ -1095,8 +1323,39 @@ export default function App() {
         />
       )}
 
+      {typesOpen && (
+        <Sheet title="أنواع الأخطاء" onClose={() => setTypesOpen(false)}>
+          <SlipTypesEditor types={slipTypes.list} setTypes={(list) => setSlipTypes({ list })} />
+        </Sheet>
+      )}
+      {draftAsk && (() => {
+        const d = slipLog.sessions.find((x) => x.id === draftAsk.draft)
+        if (!d) return null
+        const { range, kind } = draftAsk
+        return (
+          <DraftAsk
+            session={d}
+            onResume={() => {
+              setDraftAsk(null)
+              resumeTasmee(d.id)
+            }}
+            onFinish={() => {
+              setDraftAsk(null)
+              finishTasmee(d.id, false)
+              startTasmee(range, kind, true)
+            }}
+            onDelete={() => {
+              setDraftAsk(null)
+              setSlipLog((l) => ({ sessions: l.sessions.filter((x) => x.id !== d.id) }))
+              startTasmee(range, kind, true)
+            }}
+            onBack={() => setDraftAsk(null)}
+          />
+        )
+      })()}
       {listening && (
         <Listener
+          key={listening.report ?? 'setup'}
           edition={edition}
           types={slipTypes.list}
           log={slipLog}
@@ -1104,21 +1363,48 @@ export default function App() {
           at={selected ?? verseRange(edition).from}
           wird={wirdDue}
           hasAudio={hasAudio}
-          onFinish={(verses) =>
-            verses.length &&
-            setWeak((w) => {
-              const next = { ...w }
-              for (const n of verses) next[n] = { count: (next[n]?.count ?? 0) + 1, at: Date.now() }
-              return next
-            })
-          }
+          report={listening.report}
+          range={listening.range}
+          kind={listening.kind}
+          onStart={startTasmee}
+          onPickText={(kind) => {
+            setListening(false)
+            goTab('read')
+            chooseTasmee(kind)
+          }}
+          onResume={resumeTasmee}
           onRepeat={repeatVerses}
           onClose={() => setListening(false)}
         />
       )}
 
       {panelEl}
-      {openMark && colors && <ColorCard open={openMark} colors={colors} onClose={() => setOpenMark(null)} />}
+      {openMark && colors && (
+        <ColorCard
+          open={openMark}
+          colors={colors}
+          onClose={() => setOpenMark(null)}
+          onReport={(mode) => {
+            setPanel({ type: 'card', n: verseOfMark(colors, openMark.mark), open: openMark, mode })
+            setOpenMark(null)
+          }}
+        />
+      )}
+      {openSlip && (() => {
+        const look = slipMarks?.get(openSlip.n)?.[openSlip.h]?.get(openSlip.w)
+        const v = edition.verses.find((x) => x.n === openSlip.n)
+        if (!look || !v) return null
+        return (
+          <SlipCard
+            word={words(v[openSlip.h])[openSlip.w] ?? ''}
+            look={look}
+            session={slipLog.sessions.find((x) => x.id === look.sid)}
+            rect={openSlip.rect}
+            onFixed={() => setSlipLog((l) => fixSlip(l, look.sid, openSlip))}
+            onClose={() => setOpenSlip(null)}
+          />
+        )
+      })()}
     </div>
   )
 }

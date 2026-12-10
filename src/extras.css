@@ -147,7 +147,26 @@
   .app.has-strip .side-panel { top: calc(env(safe-area-inset-top) + 114px); }
   .app.immersed .side-panel { top: calc(env(safe-area-inset-top) + 16px); bottom: calc(env(safe-area-inset-bottom) + 16px); }
   .app.side-open main.reader { margin-left: calc(356px + max(0px, (100% - 1336px) / 2)); margin-right: auto; }
+  /* Panel tucked away: the verses take the whole width (clear of the rail and the tab). */
+  .app.side-hidden main.reader { max-width: none; padding-inline: 56px; }
+  .side-tab {
+    position: fixed; z-index: 7; left: 40px; top: calc(env(safe-area-inset-top) + 72px);
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    border: 0.5px solid var(--line); background: var(--raised); color: var(--accent);
+    transition: top 0.28s;
+  }
+  .app.has-strip .side-tab { top: calc(env(safe-area-inset-top) + 114px); }
+  .app.immersed .side-tab { top: calc(env(safe-area-inset-top) + 16px); }
 }
+.side-tab { display: none; }
+@media (min-width: 1180px) { .side-tab { display: grid; } }
+.sp-head { display: flex; align-items: flex-start; gap: 8px; }
+.sp-head .sp-kicker { flex: 1; }
+.sp-hide {
+  flex: none; width: 32px; height: 32px; margin-top: -6px; margin-inline-end: -6px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: none; color: var(--muted); cursor: pointer;
+}
+.sp-hide:hover { background: var(--surface); color: var(--text); }
 .sp-kicker { margin: 0; font-size: 13px; color: var(--muted); }
 .sp-verse { margin: 0; font-size: 20px; line-height: 1.9; }
 .side-panel section { display: flex; flex-direction: column; gap: 6px; }

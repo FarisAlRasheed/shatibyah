@@ -16,16 +16,29 @@ export function pickSpan(pick: PickState | null): { from: number; to: number } |
   return { from: Math.min(pick.anchor, end), to: Math.max(pick.anchor, end) }
 }
 
-/** The next state after tapping verse n. Once both ends are set, a tap moves the end. */
-export const pickTap = (pick: PickState, n: number): PickState => (pick.anchor == null ? { anchor: n, end: null } : { ...pick, end: n })
+/**
+ * The next state after tapping verse n, like a calendar's range picker: the first tap sets the start;
+ * a tap before the start moves the start there; a tap on or after it sets the end (the same verse
+ * twice = just that verse); once both ends are set, a tap starts a new range there.
+ */
+export function pickTap(pick: PickState, n: number): PickState {
+  if (pick.anchor == null || pick.end != null || n < pick.anchor) return { anchor: n, end: null }
+  return { anchor: pick.anchor, end: n }
+}
 
 /** «اختر بيت البداية / النهاية», at the top while an end is still open. */
-export function PickBanner({ pick, onCancel }: { pick: PickState; onCancel: () => void }) {
+export function PickBanner({ pick, what, onOther, onCancel }: { pick: PickState; what?: string; onOther?: () => void; onCancel: () => void }) {
   return (
     <div className="pick-banner" role="status">
       <span>
+        {what ? `${what}: ` : ''}
         {pick.anchor == null ? 'اختر بيت البداية' : `من البيت ${toArabicDigits(pick.anchor)} · اختر بيت النهاية`}
       </span>
+      {onOther && (
+        <button className="x" onClick={onOther}>
+          الباب أو الرقم
+        </button>
+      )}
       <button className="x" onClick={onCancel}>
         <X size={15} /> إلغاء
       </button>

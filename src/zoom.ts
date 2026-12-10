@@ -146,12 +146,16 @@ export function usePinch(ref: RefObject<HTMLElement | null>, opts: PinchOptions)
       commitTimer = window.setTimeout(end, 220)
     }
 
+    // If the page got zoomed anyway (an old iPad build, or Safari ignoring the viewport limits), leave
+    // pinches to the browser so the reader can pinch back out instead of being stuck until a restart.
+    const pageZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
+
     // Touch: two fingers.
     let startDist = 0
     let startSize = 0
     const dist = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY)
     const touchStart = (e: TouchEvent) => {
-      if (e.touches.length !== 2) return
+      if (e.touches.length !== 2 || pageZoomed()) return
       begin((e.touches[0].clientY + e.touches[1].clientY) / 2)
       startDist = dist(e)
       startSize = size
@@ -171,12 +175,14 @@ export function usePinch(ref: RefObject<HTMLElement | null>, opts: PinchOptions)
     // Safari on a Mac: trackpad pinch arrives as gesture events.
     type GestureEvent = Event & { scale: number; clientY: number }
     const gestureStart = (e: Event) => {
+      if (pageZoomed()) return
       e.preventDefault()
       if (startDist) return // the touch handlers have it
       begin((e as GestureEvent).clientY || innerHeight / 2)
       startSize = size
     }
     const gestureChange = (e: Event) => {
+      if (pageZoomed() && !startSize) return
       e.preventDefault()
       if (!startDist && startSize) apply(startSize * (e as GestureEvent).scale)
     }

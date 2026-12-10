@@ -87,13 +87,13 @@
 /* Wide screen: in the side panel's place, a little wider for reading, the verses moved over for it. */
 @media (min-width: 1180px) {
   .side-panel.ex-side { width: 380px; padding: 0; gap: 0; overflow: hidden; }
-  .ex-side .ex-head { padding: 12px 12px 6px; touch-action: auto; cursor: auto; }
+  .ex-side .ex-head { padding: 12px 12px 6px; touch-action: pan-x pan-y; cursor: auto; }
   .ex-side .ex-body { padding-inline: 18px; }
   .app.side-open.explain-side main.reader { margin-left: calc(436px + max(0px, (100% - 1416px) / 2)); }
 }
 
 /* The explanation's own appearance controls */
-.ex-look { display: flex; flex-direction: column; gap: 6px; padding: 8px 2px 4px; cursor: auto; touch-action: auto; }
+.ex-look { display: flex; flex-direction: column; gap: 6px; padding: 8px 2px 4px; cursor: auto; touch-action: pan-x pan-y; }
 .ex-look-row { display: flex; align-items: center; gap: 6px; }
 .ex-look-row button {
   flex: 1; min-height: 38px; padding: 4px 8px; border: 0.5px solid var(--line); border-radius: 10px;

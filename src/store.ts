@@ -76,12 +76,14 @@ export interface Settings {
   wirdStrip: boolean // today's wird at the top of the reader
   pageMarks: boolean // printed page markers
   sidePanel: boolean // verse details beside the text on wide screens
+  sideHidden: boolean // the user tucked the side panel away (wide screens); the verses take its room
   sketches: boolean // draw the user's sketch notes over the verses
   slipMarks: boolean // draw listener-mode slips on the words in the reader
   exFont: 'ui' | VerseFont // the explanation text's own font, size and line spacing
   exSize: number
   exLine: number
   commentary: string // last commentary book chosen in the explanation panel
+  lite: 'auto' | 'on' | 'off' // light mode for weak phones (lite.ts); «تلقائي» decides by itself
 }
 
 export interface RepeatSettings {

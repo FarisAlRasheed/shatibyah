@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Flag } from 'lucide-react'
 import { toArabicDigits } from './arabic'
 import { withTatweel } from './kashida'
 import { drawnOffset, halfModel, joinedAt } from './verseText'
 import type { ColorMark, EditionColors } from './types'
-import type { SlipType } from './slips'
+import type { SlipLook } from './slips'
 
 export const SURAHS = [
   'الفاتحة', 'البقرة', 'آل عمران', 'النساء', 'المائدة', 'الأنعام', 'الأعراف', 'الأنفال', 'التوبة', 'يونس',
@@ -114,10 +115,12 @@ export function HalfText(p: {
   hits?: [number, number][]
   /** Words (by index) drawn as a blank bar of the same width. */
   veil?: (word: number) => boolean
-  /** Words (by index) the listener marked as slipped, with the slip's type. */
-  slips?: Map<number, SlipType>
+  /** Words (by index) marked as slipped, with the slip's type and how it is drawn. */
+  slips?: Map<number, SlipLook>
+  /** During a recitation session: every word is wrapped with its index (`data-w`), so a tap finds it. */
+  tapWords?: boolean
 }) {
-  const { text, ins, veil, slips } = p
+  const { text, ins, veil, slips, tapWords } = p
   const model = useMemo(() => halfModel(text, p.marks, p.hits), [text, p.marks, p.hits])
   const root = useRef<HTMLSpanElement>(null)
   const veiled = (i: number) => veil?.(i) ?? false
@@ -159,15 +162,23 @@ export function HalfText(p: {
     }
   }, [])
 
-  /** Wraps a finished word in its slip mark, if it has one. */
-  const marked = (key: number, slip: SlipType | undefined, node: ReactNode) =>
-    slip ? (
-      <span key={key} className="slip-mark" style={{ '--slip': slip.color } as CSSProperties} title={slip.name}>
+  /** Wraps a finished word in its slip mark, if it has one, and (in a session) in its tap target. */
+  const marked = (key: number, i: number, slip: SlipLook | undefined, node: ReactNode) => {
+    const body = slip ? (
+      <span key={key} className={`slip-mark${slip.look === 'now' ? '' : ` ${slip.look}`}`} data-sw={i} style={{ '--slip': slip.type.color } as CSSProperties} title={slip.type.name}>
         {node}
       </span>
     ) : (
       node
     )
+    return tapWords ? (
+      <span key={key} className="tw" data-w={i}>
+        {body}
+      </span>
+    ) : (
+      body
+    )
+  }
 
   const out: ReactNode[] = []
   let plain = '' // text between wrapped words, kept as one text node
@@ -181,7 +192,7 @@ export function HalfText(p: {
     const inHits = HIGHLIGHTS ? [] : model.hits.filter((h) => h.s < w.e && h.e > w.s)
     const hide = veiled(w.i)
     const slip = hide ? undefined : slips?.get(w.i)
-    if (!inWord.length && !inHits.length && !hide && !slip) continue
+    if (!inWord.length && !inHits.length && !hide && !slip && !tapWords) continue
     plain += withTatweel(text, ins, last, w.s)
     flush()
     last = w.e
@@ -197,7 +208,7 @@ export function HalfText(p: {
     const body = HIGHLIGHTS ? word : cutWord(text, ins, model.edges, w.s, w.e, inWord, inHits)
     const target = inWord[0]?.mark
     out.push(
-      marked(w.s, slip, target ? (
+      marked(w.s, w.i, slip, target ? (
         <span
           key={w.s}
           className="cw"
@@ -278,9 +289,9 @@ export function fadeShare(s: { verseRound: number; verseTimes: number; rangeRoun
   return (round - 1) / (times - 1)
 }
 
-/** The small card beside a tapped colour: whom a code stands for, or where a Quranic word is. */
-export function ColorCard(p: { open: OpenMark; colors: EditionColors; onClose: () => void }) {
-  const { mark, text, rect } = p.open
+/** A small card beside a tapped word, closed by a tap elsewhere, a scroll or Escape. */
+export function FloatCard(p: { rect: DOMRect; className: string; label: string; style?: CSSProperties; onClose: () => void; children: ReactNode }) {
+  const { rect } = p
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null)
   const onClose = useRef(p.onClose)
@@ -316,17 +327,33 @@ export function ColorCard(p: { open: OpenMark; colors: EditionColors; onClose: (
     }
   }, [])
 
+  return (
+    <div ref={ref} className={p.className} role="dialog" aria-label={p.label} style={{ ...p.style, ...(pos ?? { visibility: 'hidden', top: 0, left: 0 }) }}>
+      {p.children}
+    </div>
+  )
+}
+
+/** The small card beside a tapped colour: whom a code stands for, or where a Quranic word is. */
+/** The verse a colour mark belongs to (marks are shared objects from colors.json). */
+export function verseOfMark(colors: EditionColors, mark: ColorMark): number {
+  for (const [n, marks] of Object.entries(colors.verses)) if (marks.includes(mark)) return +n
+  return 0
+}
+
+export function ColorCard(p: {
+  open: OpenMark
+  colors: EditionColors
+  onClose: () => void
+  /** «أرسل الموضع» (a place readers can send) or the card's flag button. */
+  onReport?: (mode: 'place' | 'flag') => void
+}) {
+  const { mark, text, rect } = p.open
   const code = mark.c ? p.colors.codes[mark.c] : undefined
   // Green without a Quran place: letters of the باب (إدغام, مخارج الحروف), not a Quranic word.
-  const greenLabel = mark.q?.length ? 'كلمة قرآنية' : 'حرف'
+  const greenLabel = mark.q?.length || mark.u ? 'كلمة قرآنية' : 'حرف'
   return (
-    <div
-      ref={ref}
-      className={`color-card ${mark.k === 'r' ? 'red' : 'green'}`}
-      role="dialog"
-      aria-label={mark.k === 'r' ? 'رمز القارئ' : greenLabel}
-      style={pos ?? { visibility: 'hidden', top: 0, left: 0 }}
-    >
+    <FloatCard rect={rect} className={`color-card ${mark.k === 'r' ? 'red' : 'green'}`} label={mark.k === 'r' ? 'رمز القارئ' : greenLabel} onClose={p.onClose}>
       <div className="cc-head">
         <span className="cc-word verse-text">{text}</span>
         <span className="cc-kind">
@@ -349,8 +376,23 @@ export function ColorCard(p: { open: OpenMark; colors: EditionColors; onClose: (
           </ul>
           {mark.x && <p className="cc-ayah verse-text">﴿{mark.x}﴾</p>}
           {mark.note && <p className="cc-sub">{mark.note}</p>}
+          {mark.u && !mark.q?.length && (
+            <div className="cc-missing">
+              <p>لم يتم إضافة الموضع</p>
+              {p.onReport && (
+                <button className="btn" onClick={() => p.onReport?.('place')}>
+                  أرسل الموضع
+                </button>
+              )}
+            </div>
+          )}
         </>
       )}
-    </div>
+      {p.onReport && (
+        <button className="cc-flag" onClick={() => p.onReport?.('flag')}>
+          <Flag size={13} /> إبلاغ عن خطأ في البطاقة
+        </button>
+      )}
+    </FloatCard>
   )
 }

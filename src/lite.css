@@ -1,0 +1,51 @@
+/* Light mode («الوضع الخفيف», lite.ts): for weak phones only. Each rule here trades a little of the
+   look for smoother scrolling, so none of it applies unless <html> has the `lite` class. */
+
+/* No glass: a blur redrawn under every bar on every scroll frame is the heaviest work a weak
+   phone's graphics chip does here. The bars become solid instead of see-through. */
+html.lite {
+  --glass: var(--raised);
+  --glass-blur: none;
+}
+html.lite .topbar,
+html.lite .tabbar,
+html.lite .mini-player,
+html.lite .bars-show,
+html.lite .bottom-dock,
+html.lite .tasmee-top,
+html.lite .tasmee-bar,
+html.lite .app::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.lite .app::before { background: var(--bg); }
+html.lite .bottom-dock { background: var(--raised); }
+
+/* No soft drop shadows under floating pills and sheets (the borders stay, so edges still show). */
+html.lite .topbar,
+html.lite .top-menu,
+html.lite .bars-show,
+html.lite .tabbar,
+html.lite .mini-player,
+html.lite .verse-bar,
+html.lite .pick-banner,
+html.lite .pick-bar,
+html.lite .follow-pill,
+html.lite .find-list,
+html.lite .rail-bubble,
+html.lite .back-pill,
+html.lite .ex-sheet,
+html.lite .overlay.clear .sheet {
+  box-shadow: none;
+}
+
+/* No motion: things appear at once. A near-zero time (not `none`) so code that waits for an
+   animation or transition to end (Memorize's slide) still hears that it ended. */
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}

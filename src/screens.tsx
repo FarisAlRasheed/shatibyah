@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { BookOpen, Bookmark, Check, ChevronLeft, Download, FileText, GraduationCap, NotebookPen, Trash2 } from 'lucide-react'
 import { toArabicDigits, toLatinDigits } from './arabic'
-import { APP_VERSION } from './config'
+import { APP_VERSION, SITE_URL } from './config'
 import { audioUrl, sectionOf, verseRange } from './data'
 import { IOS_APP, NATIVE } from './native'
 import { download, formatMB, isDownloaded, offlineSupported, remove } from './offline'
@@ -11,6 +11,7 @@ import type { Edition, Manifest, PrintedPage, Reciter, Verse } from './types'
 import { VersePreview, type SetState } from './sheets'
 import BackupGroup from './BackupGroup'
 import AppIconGroup from './AppIconGroup'
+import type { LiteReason } from './lite'
 import { MARK_COLORS, markName, markSlot } from './marks'
 import { HL_COLORS, type Highlight } from './highlights'
 
@@ -98,7 +99,7 @@ export function IndexScreen(p: {
         <>
           <PilotNote edition={p.edition} />
           {p.pages && p.pages.length > 0 && <PageJump pages={p.pages} onJump={p.onJump} />}
-          <ul className="group list">
+          <ul className="group list index-list">
             {p.edition.sections.map((s) => {
               const isHere = here?.id === s.id
               const ns = p.edition.verses.filter((v) => v.n >= s.start && v.n <= s.end)
@@ -527,6 +528,13 @@ export function MarkNamesSettings({ names, setNames }: { names: string[]; setNam
   )
 }
 
+const LITE_REASON: Record<LiteReason, string> = {
+  hardware: 'مفعّل الآن: الجهاز محدود الذاكرة أو المعالج.',
+  scrolling: 'مفعّل الآن: كان التمرير بطيئًا على هذا الجهاز.',
+  strong: 'متوقف الآن: الجهاز يعرض التطبيق بسلاسة.',
+  unknown: 'سيُقرَّر بعد قليل من التمرير في صفحة القراءة.',
+}
+
 export function SettingsScreen(p: FieldProps & {
   hasColors: boolean
   /** Open the appearance panel over the reader. */
@@ -539,6 +547,7 @@ export function SettingsScreen(p: FieldProps & {
   reciter: Reciter | null
   /** The listener-mode groups (slip marks and slip types). */
   listener?: ReactNode
+  lite: { on: boolean; reason: LiteReason; recheck: () => void }
 }) {
   const { settings: s, setSettings } = p
   return (
@@ -605,6 +614,35 @@ export function SettingsScreen(p: FieldProps & {
 
       <AppIconGroup />
 
+      <h2 className="group-title">الأداء</h2>
+      <div className="group">
+        <div className="field-col">
+          <span>الوضع الخفيف</span>
+          <div className="seg">
+            {(
+              [
+                ['auto', 'تلقائي'],
+                ['on', 'مفعّل'],
+                ['off', 'متوقف'],
+              ] as const
+            ).map(([k, label]) => (
+              <button key={k} className={(s.lite ?? 'auto') === k ? 'on' : ''} onClick={() => setSettings((x) => ({ ...x, lite: k }))}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <small className="muted">
+            للأجهزة الضعيفة: أشرطة بلا تمويه وبلا حركة ولا ظلال، فيكون التمرير أسلس.{' '}
+            {(s.lite ?? 'auto') === 'auto' && LITE_REASON[p.lite.reason]}
+          </small>
+          {(s.lite ?? 'auto') === 'auto' && p.lite.reason !== 'hardware' && p.lite.reason !== 'unknown' && (
+            <button className="link-btn" onClick={p.lite.recheck}>
+              إعادة الفحص
+            </button>
+          )}
+        </div>
+      </div>
+
       <h2 className="group-title">مزايا إضافية</h2>
       <div className="group">
         {EXTRAS.filter(([key]) => !(IOS_APP && key === 'rail')).map(([key, label, hint]) => (
@@ -645,6 +683,10 @@ export function SettingsScreen(p: FieldProps & {
           </p>
         )}
         <PilotNote edition={p.edition} />
+        <p>
+          <a href={`${SITE_URL}/privacy.html`} target="_blank" rel="noreferrer">سياسة الخصوصية</a> ·{' '}
+          <a href={`${SITE_URL}/support.html`} target="_blank" rel="noreferrer">الدعم</a>
+        </p>
         <p className="muted">الإصدار {APP_VERSION}. الملاحظات والعلامات تُحفظ على هذا الجهاز فقط؛ احفظ نسخة احتياطية منها من الأعلى.</p>
       </div>
     </Screen>

@@ -1,4 +1,4 @@
-import type { SlipType, VerseSlips } from './slips'
+import type { SlipLook, VerseSlips } from './slips'
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Bookmark, Check, Pencil, PenLine } from 'lucide-react'
 import { MARK_COLORS, markSlot } from './marks'
@@ -37,7 +37,7 @@ interface Props {
    *  changes, the verse at the top of the screen is kept where it was. */
   look: string
   /** Search matches to mark, by verse number. */
-  hits: Map<number, VerseHits> | null
+  hits: HitLookup | null
   /** «إخفاء تدريجي»: the verse being repeated and the share of its words to hide now. */
   veil?: { n: number; share: number } | null
   /** Listener-mode slips to draw on the words, by verse. */
@@ -52,8 +52,13 @@ interface Props {
   bothNumbers?: boolean
   /** The verse repeating now and its count, shown as a ring on its number. */
   count?: { n: number; round: number; times: number } | null
-  /** Recitation curtain: every second half-line veiled, except in the verses in `revealed`. */
-  curtain?: { revealed: Set<number> } | null
+  /** Self recitation: every verse from `from` to `to` hidden whole, except the verses in `revealed`. */
+  curtain?: { from: number; to: number; revealed: Set<number> } | null
+  /** A recitation session runs on these verses: their words take taps (`onWord`), the rest is dimmed. */
+  tasmee?: { from: number; to: number } | null
+  onWord?: (n: number, h: 'a' | 'b', w: number) => void
+  /** Outside a session: a tap on a slipped word (its card offers «ضُبط»). */
+  onSlip?: (n: number, h: 'a' | 'b', w: number, rect: DOMRect) => void
   /** The group the explanation panel shows, and the verse it was opened from (tinted more strongly). */
   explain?: { from: number; to: number; n: number | null } | null
   /** Printed page that begins at each verse (page markers). */
@@ -71,6 +76,10 @@ interface Props {
 export interface VerseHits {
   a: [number, number][]
   b: [number, number][]
+}
+/** Search matches by verse number, worked out when asked (Find.tsx). */
+export interface HitLookup {
+  get(n: number): VerseHits | undefined
 }
 
 /** The room a verse list has: its text width, the shared half-line width, and the size limits that follow.
@@ -333,6 +342,28 @@ export default function Reader(p: Props) {
       data-even={p.fits ? 1 : 0}
       style={{ ['--verse-size' as string]: `${size}px`, ['--half-w' as string]: `${half}em` }}
       onClick={(e) => (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('vgroup')) && p.onBackgroundTap?.()}
+      onClickCapture={(e) => {
+        // Outside a session, a tap on a slipped word opens its card (before the verse's own tap).
+        if (!p.tasmee) {
+          const mark = (e.target as HTMLElement).closest<HTMLElement>('[data-sw]')
+          const v = mark?.closest<HTMLElement>('article.verse')
+          const hf = mark?.closest<HTMLElement>('.half')
+          if (!mark || !v || !hf || !p.onSlip) return
+          e.stopPropagation()
+          e.preventDefault()
+          p.onSlip(Number(v.id.slice(2)), hf.classList.contains('b') ? 'b' : 'a', Number(mark.dataset.sw), mark.getBoundingClientRect())
+          return
+        }
+        // A recitation session: a tap on a word marks it (before the verse's own tap or a colour's card).
+        if (!p.onWord) return
+        const word = (e.target as HTMLElement).closest<HTMLElement>('[data-w]')
+        const verse = word?.closest<HTMLElement>('article.verse')
+        const half = word?.closest<HTMLElement>('.half')
+        if (!word || !verse || !half) return
+        e.stopPropagation()
+        e.preventDefault()
+        p.onWord(Number(verse.id.slice(2)), half.classList.contains('b') ? 'b' : 'a', Number(word.dataset.w))
+      }}
     >
       <div className="vspacer top" ref={topRef} style={{ height: vw.top }} />
       {blocks.slice(vw.start, vw.end).map(({ v, banners }, k) => {
@@ -370,7 +401,8 @@ export default function Reader(p: Props) {
             hits={p.hits?.get(v.n)}
             veil={p.veil?.n === v.n ? p.veil.share : 0}
             slips={p.slips?.get(v.n)}
-            curtain={!!p.curtain && !p.curtain.revealed.has(v.n)}
+            curtain={!!p.curtain && v.n >= p.curtain.from && v.n <= p.curtain.to && !p.curtain.revealed.has(v.n)}
+            tasmee={p.tasmee ? (v.n >= p.tasmee.from && v.n <= p.tasmee.to ? 'in' : 'out') : undefined}
             pick={roleIn(p.pick, v.n, true)}
             run={roleIn(p.run, v.n, false)}
             explain={roleIn(p.explain, v.n, true)}
@@ -425,8 +457,10 @@ interface RowProps {
   /** Share of the words to veil (0 = none). */
   veil?: number
   slips?: VerseSlips
-  /** Second half veiled (recitation curtain). */
+  /** Whole verse veiled (self recitation). */
   curtain?: boolean
+  /** In a recitation session: inside its range (words take taps) or outside (dimmed). */
+  tasmee?: 'in' | 'out'
   /** Part of the range being picked. */
   pick?: RangeRole
   /** First or last verse of the range a repeat is playing. */
@@ -454,11 +488,12 @@ function Half(p: {
   hits?: [number, number][]
   veil?: number
   curtain?: boolean
-  slips?: Map<number, SlipType>
+  slips?: Map<number, SlipLook>
+  tapWords?: boolean
   onMark: (m: OpenMark) => void
 }) {
   const veil = p.curtain ? ALL_WORDS : p.veil ? veilFor(p.text, p.veil) : undefined
-  const body = <HalfText text={p.text} marks={p.marks.filter((m) => m.h === p.h)} onMark={p.onMark} ins={p.fit?.ins} hits={p.hits} veil={veil} slips={p.slips} />
+  const body = <HalfText text={p.text} marks={p.marks.filter((m) => m.h === p.h)} onMark={p.onMark} ins={p.fit?.ins} hits={p.hits} veil={veil} slips={p.slips} tapWords={p.tapWords} />
   const s = p.fit?.squeeze ?? 1
   // `.fit` carries the squeeze: the kashida's (`--sq`) and the after-layout check's (`--fix`).
   return (
@@ -493,7 +528,7 @@ function VerseNumber({ n, local, round, times }: { n: number; local?: number; ro
 const VerseRow = memo(function VerseRow(p: RowProps) {
   const cls = `verse${p.isSelected ? ' selected' : ''}${p.isPlaying ? ' playing' : ''}${p.pick ? ` pick pick-${p.pick}` : ''}${p.run ? ` run-${p.run}` : ''}${p.explain ? ` ex ex-${p.explain}${p.explainHere ? ' ex-here' : ''}` : ''}`
   return (
-    <article id={p.sample ? undefined : `v-${p.n}`} className={`${cls}${p.mark != null ? ' marked' : ''}`} style={p.mark != null ? ({ '--mark': MARK_COLORS[p.mark] } as CSSProperties) : undefined}>
+    <article id={p.sample ? undefined : `v-${p.n}`} className={`${cls}${p.mark != null ? ' marked' : ''}${p.tasmee ? ` tasmee-${p.tasmee}` : ''}${p.curtain ? ' hidden-verse' : ''}`} style={p.mark != null ? ({ '--mark': MARK_COLORS[p.mark] } as CSSProperties) : undefined}>
       <button className="verse-body" onClick={() => p.onTap(p.n)}>
         <span className="vnum-col">
           <VerseNumber n={p.n} local={p.local} round={p.round} times={p.times} />
@@ -507,8 +542,8 @@ const VerseRow = memo(function VerseRow(p: RowProps) {
           )}
         </span>
         <span className="halves verse-text">
-          <Half h="a" text={p.a} marks={p.marks} fit={p.fitA} hits={p.hits?.a} veil={p.veil} slips={p.slips?.a} onMark={p.onMark} />
-          <Half h="b" text={p.b} marks={p.marks} fit={p.fitB} hits={p.hits?.b} veil={p.veil} curtain={p.curtain} slips={p.slips?.b} onMark={p.onMark} />
+          <Half h="a" text={p.a} marks={p.marks} fit={p.fitA} hits={p.hits?.a} veil={p.veil} curtain={p.curtain} slips={p.slips?.a} tapWords={p.tasmee === 'in'} onMark={p.onMark} />
+          <Half h="b" text={p.b} marks={p.marks} fit={p.fitB} hits={p.hits?.b} veil={p.veil} curtain={p.curtain} slips={p.slips?.b} tapWords={p.tasmee === 'in'} onMark={p.onMark} />
         </span>
         {p.sketch && p.showSketch && <SketchView sketch={p.sketch} />}
       </button>

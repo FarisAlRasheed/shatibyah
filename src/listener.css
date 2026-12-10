@@ -49,6 +49,8 @@ button.lis-word:active { background: var(--surface); }
   box-shadow: inset 0 -3px 0 var(--slip);
 }
 span.lis-word { min-height: 0; padding: 0 5px; }
+.lis-word.slip.again { box-shadow: inset 0 -2px 0 var(--slip), inset 0 -5px 0 var(--raised), inset 0 -7px 0 var(--slip); }
+.lis-counts li.again { color: var(--danger); }
 
 /* Slip types bar */
 .lis-types {
@@ -104,3 +106,101 @@ span.lis-word { min-height: 0; padding: 0 5px; }
   box-shadow: inset 0 -2px 0 var(--slip);
   border-radius: 5px;
 }
+/* An earlier session's slip, while a new session runs: faded. */
+.verse .slip-mark.old {
+  background: color-mix(in srgb, var(--slip) 9%, transparent);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--slip) 45%, transparent);
+}
+/* A repeated slip (marked again on a word an earlier session marked): two lines under it. */
+.verse .slip-mark.again {
+  background: color-mix(in srgb, var(--slip) 24%, transparent);
+  box-shadow: inset 0 -2px 0 var(--slip), inset 0 -5px 0 var(--raised), inset 0 -7px 0 var(--slip);
+}
+
+/* The recitation session in the reader (TASMEE-PLAN.md) */
+.verse.tasmee-out { opacity: 0.38; }
+.verse.tasmee-in .tw { border-radius: 5px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.verse.tasmee-in .tw:active { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.verse.tasmee-in .verse-body:active { background: none; }
+.verse.hidden-verse .verse-body { cursor: pointer; }
+
+.tasmee-top {
+  position: fixed; z-index: 11; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
+  top: calc(env(safe-area-inset-top) + 66px);
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; border-radius: 999px;
+  background: var(--glass, var(--bar)); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--line); font-size: 14px;
+}
+.tasmee-top small { color: var(--muted); }
+.tasmee-top .saved { color: var(--accent); font-size: 12px; }
+.tasmee-top .icon-btn { width: 30px; height: 30px; }
+.tasmee-bar {
+  display: flex; align-items: center; gap: 6px; margin: 0 auto 8px; width: max-content; max-width: calc(100% - 24px);
+  padding: 6px; border-radius: 999px;
+  background: var(--glass, var(--bar)); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--line);
+}
+.tasmee-types { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
+.tasmee-types::-webkit-scrollbar { display: none; }
+.tasmee-bar .lis-type { min-height: 40px; padding: 6px 11px; }
+.tasmee-bar .icon-btn { flex: none; }
+.tasmee-bar .btn { flex: none; padding: 9px 16px; border-radius: 999px; }
+.draft-pill {
+  position: fixed; z-index: 11; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
+  top: calc(env(safe-area-inset-top) + 66px);
+  display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; border-radius: 999px; font-size: 14px;
+  background: var(--accent-soft); border: 0.5px solid var(--line);
+}
+.draft-pill button { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; padding: 6px 8px; }
+.draft-pill .x { color: var(--muted); font-weight: 400; display: inline-flex; }
+.lis-kind { display: flex; gap: 8px; padding: 12px 14px; }
+.lis-kind button {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: none; color: var(--text); font: inherit;
+}
+.lis-kind button small { color: var(--muted); font-size: 12px; }
+.lis-kind button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+
+/* Room for the session pill above the tab bar (and above the player, when both show). */
+.app.has-tasmee { --player-h: 58px; }
+.app.has-tasmee.has-player { --player-h: 168px; }
+
+/* «ضُبط» card beside a slipped word */
+.color-card.slip-card { border-top-color: var(--slip, var(--accent)); }
+.slip-card .slip-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--slip); vertical-align: middle; }
+.slip-card .slip-fixed { width: 100%; margin-top: 10px; justify-content: center; }
+.verse .slip-mark[data-sw] { cursor: pointer; }
+/* A word marked «ضُبط», in a report: struck through lightly, no colour. */
+.lis-word.fixed { background: none; box-shadow: none; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); }
+.lis-counts li.fixed { color: var(--accent); }
+
+/* «إلغاء الجلسة؟» */
+.tasmee-confirm-layer {
+  position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgb(0 0 0 / 0.35); animation: cc-in 0.14s ease-out;
+}
+.tasmee-confirm {
+  width: 100%; max-width: 340px; padding: 18px 18px 14px; border-radius: 18px;
+  background: var(--raised); border: 0.5px solid var(--line); box-shadow: 0 12px 36px rgb(0 0 0 / 0.25);
+}
+.tasmee-confirm h2 { margin: 0 0 6px; font-size: 18px; }
+.tasmee-confirm p { margin: 0 0 14px; color: var(--muted); line-height: 1.7; font-size: 15px; }
+.tasmee-confirm-actions { display: flex; gap: 8px; }
+.tasmee-confirm-actions .btn { flex: 1; justify-content: center; padding: 10px 12px; }
+.tasmee-confirm-actions.stack { flex-direction: column; }
+.tasmee-confirm .danger-text { color: var(--danger, #c0392b); }
+
+/* Session tools: the eraser and the edit chip sit after the types; «تصفّح» lights up while on. */
+.tasmee-bar .tasmee-erase.on { --slip: var(--text); }
+.tasmee-bar .tasmee-edit { padding: 6px 10px; color: var(--muted); }
+.tasmee-bar .tasmee-browse.on { background: var(--accent); color: #fff; border-radius: 999px; }
+.tasmee-bar.browsing .tasmee-types { opacity: 0.45; }
+
+/* The floating lines under the top bar share one place; keep them apart (they piled up on iPad):
+   with the wird strip showing, the draft pill goes below it; with the bars hidden, the session line
+   and the draft pill move up; during a session the «back to the verse» pill goes under its line. */
+.app.has-strip .draft-pill { top: calc(env(safe-area-inset-top) + 108px); }
+.app.immersed .tasmee-top, .app.immersed .draft-pill { top: calc(env(safe-area-inset-top) + 12px); }
+.app.has-tasmee .back-pill { top: calc(env(safe-area-inset-top) + 112px); }
+.app.immersed.has-tasmee .back-pill { top: calc(env(safe-area-inset-top) + 58px); }

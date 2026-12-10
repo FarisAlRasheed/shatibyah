@@ -1,6 +1,6 @@
 // Details of the selected verse in the empty margin of a wide screen (UX-PLAN 6.2).
 import { useEffect, useState } from 'react'
-import { Pencil } from 'lucide-react'
+import { PanelLeftClose, Pencil } from 'lucide-react'
 import { toArabicDigits } from './arabic'
 import { SURAHS } from './colors'
 import { sectionOf } from './data'
@@ -32,6 +32,7 @@ export default function SidePanel(p: {
   twins: number[] | null
   onNote: () => void
   onJump: (n: number) => void
+  onHide: () => void
 }) {
   const v = p.edition.verses.find((x) => x.n === p.n)
   if (!v) return null
@@ -45,9 +46,14 @@ export default function SidePanel(p: {
   const words = marks.filter((m) => m.k === 'g' && m.q?.length)
   return (
     <aside className="side-panel" aria-label="تفاصيل البيت">
-      <p className="sp-kicker">
-        البيت {toArabicDigits(p.n)} · {sectionOf(p.edition, p.n)?.title}
-      </p>
+      <div className="sp-head">
+        <p className="sp-kicker">
+          البيت {toArabicDigits(p.n)} · {sectionOf(p.edition, p.n)?.title}
+        </p>
+        <button className="sp-hide" aria-label="إخفاء اللوحة" title="إخفاء اللوحة" onClick={p.onHide}>
+          <PanelLeftClose size={18} />
+        </button>
+      </div>
       <p className="sp-verse verse-text">
         {v.a}
         <br />

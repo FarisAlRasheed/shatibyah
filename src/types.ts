@@ -127,6 +127,8 @@ export interface ColorMark {
   x?: string // green: a few words of the ayah
   w?: string // green: the whole Quran word or phrase when the colour splits it («ٱلۡـ / ـقِتَالُ»)
   note?: string
+  u?: 1 // green: a Quran word whose place no explanation confirmed yet; the card asks readers to send it
+
 }
 
 export interface ColorCode {

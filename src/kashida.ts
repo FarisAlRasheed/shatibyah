@@ -3,7 +3,6 @@
 // Display only: the edition's text is never changed, and positions are counted in that text
 // so colour marks and search highlights keep lining up.
 import { useEffect, useState } from 'react'
-import { APP_VERSION } from './config'
 import type { Edition, EditionColors } from './types'
 
 /** How one half-line is fitted to the shared width. */
@@ -139,6 +138,46 @@ function fitHalf(
 }
 
 const NONE: HalfFit = { ins: [], squeeze: 1 }
+
+/**
+ * A short fingerprint of everything the fitting depends on in the data: the verse text and the
+ * Quranic words (left unstretched). The cache follows it, not the app version, so an app update
+ * that leaves the text alone does not make every phone work the fitting out again.
+ */
+function textPrint(edition: Edition, colors: EditionColors | null): string {
+  let h = 0x811c9dc5
+  const add = (s: string) => {
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193)
+  }
+  for (const v of edition.verses) {
+    add(v.a)
+    add('|')
+    add(v.b)
+    for (const m of colors?.verses[v.n] ?? []) if (m.k === 'g') add(`${m.h}${m.s},${m.e};`)
+  }
+  return (h >>> 0).toString(36)
+}
+
+const FITS_PREFIX = 'shatibiyyah:fits:'
+
+/**
+ * Drop cached fittings of this edition's older text, of older rules, and of the old keys that
+ * carried the app version, so they do not pile up in the phone's storage. Other editions' stay.
+ */
+function dropStaleFits(editionId: string, print: string) {
+  try {
+    const keep = `${FITS_PREFIX}${ALGO}:${editionId}:${print}:`
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i)
+      if (!k?.startsWith(FITS_PREFIX) || k.startsWith(keep)) continue
+      const [algo, a, b] = k.slice(FITS_PREFIX.length).split(':')
+      // New keys: ALGO:edition:print:…; old ones: ALGO:appVersion:edition:…
+      if (algo !== String(ALGO) || a === editionId || b === editionId) localStorage.removeItem(k)
+    }
+  } catch {
+    /* storage blocked */
+  }
+}
 const pause = () => new Promise<void>((r) => setTimeout(r, 0))
 
 function greenRanges(colors: EditionColors | null, n: number, h: 'a' | 'b'): [number, number][] {
@@ -167,7 +206,8 @@ export function useFits(
     setFits(null)
     if (!edition || colors === undefined) return
     let live = true
-    const cacheKey = `shatibiyyah:fits:${ALGO}:${APP_VERSION}:${edition.id}:${fontKey}:${colors ? 'c' : 'n'}:${stretch ? 1 : 0}`
+    const print = textPrint(edition, colors)
+    const cacheKey = `${FITS_PREFIX}${ALGO}:${edition.id}:${print}:${fontKey}:${colors ? 'c' : 'n'}:${stretch ? 1 : 0}`
     const run = async () => {
       try {
         const cached = JSON.parse(localStorage.getItem(cacheKey) ?? 'null') as Fits | null
@@ -232,6 +272,7 @@ export function useFits(
         document.fonts.addEventListener('loadingdone', arrived)
         return
       }
+      dropStaleFits(edition.id, print)
       try {
         localStorage.setItem(cacheKey, JSON.stringify(out))
       } catch {
