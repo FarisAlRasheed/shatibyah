@@ -1,0 +1,1168 @@
+{
+  "items": {
+    "A": [
+      {
+        "chunk": "c01",
+        "item": "10"
+      },
+      {
+        "chunk": "c01",
+        "item": "29"
+      },
+      {
+        "chunk": "c01",
+        "item": "48"
+      },
+      {
+        "chunk": "c01",
+        "item": "66"
+      },
+      {
+        "chunk": "c01",
+        "item": "85"
+      },
+      {
+        "chunk": "c02",
+        "item": "105"
+      },
+      {
+        "chunk": "c02",
+        "item": "128"
+      },
+      {
+        "chunk": "c02",
+        "item": "151"
+      },
+      {
+        "chunk": "c02",
+        "item": "172"
+      },
+      {
+        "chunk": "c03",
+        "item": "193"
+      },
+      {
+        "chunk": "c03",
+        "item": "211"
+      },
+      {
+        "chunk": "c03",
+        "item": "232"
+      },
+      {
+        "chunk": "c03",
+        "item": "250"
+      },
+      {
+        "chunk": "c03",
+        "item": "268"
+      },
+      {
+        "chunk": "c04",
+        "item": "287"
+      },
+      {
+        "chunk": "c04",
+        "item": "309"
+      },
+      {
+        "chunk": "c04",
+        "item": "332"
+      },
+      {
+        "chunk": "c04",
+        "item": "354"
+      },
+      {
+        "chunk": "c05",
+        "item": "374"
+      },
+      {
+        "chunk": "c05",
+        "item": "394"
+      },
+      {
+        "chunk": "c05",
+        "item": "415"
+      },
+      {
+        "chunk": "c05",
+        "item": "435"
+      },
+      {
+        "chunk": "c06",
+        "item": "454"
+      },
+      {
+        "chunk": "c06",
+        "item": "473"
+      },
+      {
+        "chunk": "c06",
+        "item": "494"
+      },
+      {
+        "chunk": "c06",
+        "item": "513"
+      },
+      {
+        "chunk": "c06",
+        "item": "535"
+      },
+      {
+        "chunk": "c07",
+        "item": "555"
+      },
+      {
+        "chunk": "c07",
+        "item": "577"
+      },
+      {
+        "chunk": "c07",
+        "item": "599"
+      },
+      {
+        "chunk": "c07",
+        "item": "619"
+      },
+      {
+        "chunk": "c08",
+        "item": "643"
+      },
+      {
+        "chunk": "c08",
+        "item": "664"
+      },
+      {
+        "chunk": "c08",
+        "item": "685"
+      },
+      {
+        "chunk": "c08",
+        "item": "706"
+      },
+      {
+        "chunk": "c08",
+        "item": "727"
+      },
+      {
+        "chunk": "c09",
+        "item": "748"
+      },
+      {
+        "chunk": "c09",
+        "item": "765"
+      },
+      {
+        "chunk": "c09",
+        "item": "784"
+      },
+      {
+        "chunk": "c09",
+        "item": "803"
+      },
+      {
+        "chunk": "c09",
+        "item": "820"
+      },
+      {
+        "chunk": "c10",
+        "item": "838"
+      },
+      {
+        "chunk": "c10",
+        "item": "857"
+      },
+      {
+        "chunk": "c10",
+        "item": "882"
+      },
+      {
+        "chunk": "c10",
+        "item": "900"
+      },
+      {
+        "chunk": "c10",
+        "item": "916"
+      },
+      {
+        "chunk": "c10",
+        "item": "935"
+      },
+      {
+        "chunk": "c11",
+        "item": "955"
+      },
+      {
+        "chunk": "c11",
+        "item": "973"
+      },
+      {
+        "chunk": "c11",
+        "item": "992"
+      },
+      {
+        "chunk": "c11",
+        "item": "1012"
+      },
+      {
+        "chunk": "c11",
+        "item": "1031"
+      },
+      {
+        "chunk": "c11",
+        "item": "1050"
+      },
+      {
+        "chunk": "c12",
+        "item": "1067"
+      },
+      {
+        "chunk": "c12",
+        "item": "1090"
+      },
+      {
+        "chunk": "c12",
+        "item": "1110"
+      },
+      {
+        "chunk": "c12",
+        "item": "1129"
+      },
+      {
+        "chunk": "c12",
+        "item": "1147"
+      },
+      {
+        "chunk": "c12",
+        "item": "1165"
+      }
+    ],
+    "B": [
+      {
+        "chunk": "c01",
+        "item": "10"
+      },
+      {
+        "chunk": "c01",
+        "item": "28"
+      },
+      {
+        "chunk": "c01",
+        "item": "49"
+      },
+      {
+        "chunk": "c01",
+        "item": "67"
+      },
+      {
+        "chunk": "c01",
+        "item": "85"
+      },
+      {
+        "chunk": "c02",
+        "item": "107"
+      },
+      {
+        "chunk": "c02",
+        "item": "128"
+      },
+      {
+        "chunk": "c02",
+        "item": "150"
+      },
+      {
+        "chunk": "c02",
+        "item": "172"
+      },
+      {
+        "chunk": "c03",
+        "item": "193"
+      },
+      {
+        "chunk": "c03",
+        "item": "211"
+      },
+      {
+        "chunk": "c03",
+        "item": "230"
+      },
+      {
+        "chunk": "c03",
+        "item": "249"
+      },
+      {
+        "chunk": "c03",
+        "item": "267"
+      },
+      {
+        "chunk": "c04",
+        "item": "287"
+      },
+      {
+        "chunk": "c04",
+        "item": "309"
+      },
+      {
+        "chunk": "c04",
+        "item": "332"
+      },
+      {
+        "chunk": "c04",
+        "item": "354"
+      },
+      {
+        "chunk": "c05",
+        "item": "374"
+      },
+      {
+        "chunk": "c05",
+        "item": "396"
+      },
+      {
+        "chunk": "c05",
+        "item": "415"
+      },
+      {
+        "chunk": "c05",
+        "item": "435"
+      },
+      {
+        "chunk": "c06",
+        "item": "455"
+      },
+      {
+        "chunk": "c06",
+        "item": "475"
+      },
+      {
+        "chunk": "c06",
+        "item": "496"
+      },
+      {
+        "chunk": "c06",
+        "item": "516"
+      },
+      {
+        "chunk": "c06",
+        "item": "536"
+      },
+      {
+        "chunk": "c07",
+        "item": "556"
+      },
+      {
+        "chunk": "c07",
+        "item": "577"
+      },
+      {
+        "chunk": "c07",
+        "item": "599"
+      },
+      {
+        "chunk": "c07",
+        "item": "620"
+      },
+      {
+        "chunk": "c08",
+        "item": "642"
+      },
+      {
+        "chunk": "c08",
+        "item": "663"
+      },
+      {
+        "chunk": "c08",
+        "item": "685"
+      },
+      {
+        "chunk": "c08",
+        "item": "706"
+      },
+      {
+        "chunk": "c08",
+        "item": "727"
+      },
+      {
+        "chunk": "c09",
+        "item": "747"
+      },
+      {
+        "chunk": "c09",
+        "item": "765"
+      },
+      {
+        "chunk": "c09",
+        "item": "784"
+      },
+      {
+        "chunk": "c09",
+        "item": "802"
+      },
+      {
+        "chunk": "c09",
+        "item": "820"
+      },
+      {
+        "chunk": "c10",
+        "item": "839"
+      },
+      {
+        "chunk": "c10",
+        "item": "858"
+      },
+      {
+        "chunk": "c10",
+        "item": "878"
+      },
+      {
+        "chunk": "c10",
+        "item": "897"
+      },
+      {
+        "chunk": "c10",
+        "item": "916"
+      },
+      {
+        "chunk": "c10",
+        "item": "935"
+      },
+      {
+        "chunk": "c11",
+        "item": "954"
+      },
+      {
+        "chunk": "c11",
+        "item": "973"
+      },
+      {
+        "chunk": "c11",
+        "item": "992"
+      },
+      {
+        "chunk": "c11",
+        "item": "1010"
+      },
+      {
+        "chunk": "c11",
+        "item": "1029"
+      },
+      {
+        "chunk": "c11",
+        "item": "1049"
+      },
+      {
+        "chunk": "c12",
+        "item": "1070"
+      },
+      {
+        "chunk": "c12",
+        "item": "1090"
+      },
+      {
+        "chunk": "c12",
+        "item": "1109"
+      },
+      {
+        "chunk": "c12",
+        "item": "1127"
+      },
+      {
+        "chunk": "c12",
+        "item": "1146"
+      },
+      {
+        "chunk": "c12",
+        "item": "1164"
+      }
+    ],
+    "C": [
+      {
+        "chunk": "c01",
+        "item": "10"
+      },
+      {
+        "chunk": "c01",
+        "item": "29"
+      },
+      {
+        "chunk": "c01",
+        "item": "48"
+      },
+      {
+        "chunk": "c01",
+        "item": "66"
+      },
+      {
+        "chunk": "c01",
+        "item": "85"
+      },
+      {
+        "chunk": "c02",
+        "item": "104"
+      },
+      {
+        "chunk": "c02",
+        "item": "124"
+      },
+      {
+        "chunk": "c02",
+        "item": "144"
+      },
+      {
+        "chunk": "c02",
+        "item": "173"
+      },
+      {
+        "chunk": "c03",
+        "item": "193"
+      },
+      {
+        "chunk": "c03",
+        "item": "212"
+      },
+      {
+        "chunk": "c03",
+        "item": "235"
+      },
+      {
+        "chunk": "c03",
+        "item": "251"
+      },
+      {
+        "chunk": "c03",
+        "item": "267"
+      },
+      {
+        "chunk": "c04",
+        "item": "288"
+      },
+      {
+        "chunk": "c04",
+        "item": "310"
+      },
+      {
+        "chunk": "c04",
+        "item": "338"
+      },
+      {
+        "chunk": "c04",
+        "item": "355"
+      },
+      {
+        "chunk": "c05",
+        "item": "371"
+      },
+      {
+        "chunk": "c05",
+        "item": "387"
+      },
+      {
+        "chunk": "c05",
+        "item": "410"
+      },
+      {
+        "chunk": "c05",
+        "item": "429"
+      },
+      {
+        "chunk": "c06",
+        "item": "451"
+      },
+      {
+        "chunk": "c06",
+        "item": "472"
+      },
+      {
+        "chunk": "c06",
+        "item": "492"
+      },
+      {
+        "chunk": "c06",
+        "item": "509"
+      },
+      {
+        "chunk": "c06",
+        "item": "531"
+      },
+      {
+        "chunk": "c07",
+        "item": "557"
+      },
+      {
+        "chunk": "c07",
+        "item": "576"
+      },
+      {
+        "chunk": "c07",
+        "item": "602"
+      },
+      {
+        "chunk": "c07",
+        "item": "623"
+      },
+      {
+        "chunk": "c08",
+        "item": "641"
+      },
+      {
+        "chunk": "c08",
+        "item": "660"
+      },
+      {
+        "chunk": "c08",
+        "item": "678"
+      },
+      {
+        "chunk": "c08",
+        "item": "705"
+      },
+      {
+        "chunk": "c08",
+        "item": "729"
+      },
+      {
+        "chunk": "c09",
+        "item": "748"
+      },
+      {
+        "chunk": "c09",
+        "item": "768"
+      },
+      {
+        "chunk": "c09",
+        "item": "788"
+      },
+      {
+        "chunk": "c09",
+        "item": "802"
+      },
+      {
+        "chunk": "c09",
+        "item": "819"
+      },
+      {
+        "chunk": "c10",
+        "item": "836"
+      },
+      {
+        "chunk": "c10",
+        "item": "856"
+      },
+      {
+        "chunk": "c10",
+        "item": "876"
+      },
+      {
+        "chunk": "c10",
+        "item": "893"
+      },
+      {
+        "chunk": "c10",
+        "item": "915"
+      },
+      {
+        "chunk": "c10",
+        "item": "934"
+      },
+      {
+        "chunk": "c11",
+        "item": "954"
+      },
+      {
+        "chunk": "c11",
+        "item": "976"
+      },
+      {
+        "chunk": "c11",
+        "item": "998"
+      },
+      {
+        "chunk": "c11",
+        "item": "1017"
+      },
+      {
+        "chunk": "c11",
+        "item": "1035"
+      },
+      {
+        "chunk": "c11",
+        "item": "1051"
+      },
+      {
+        "chunk": "c12",
+        "item": "1068"
+      },
+      {
+        "chunk": "c12",
+        "item": "1089"
+      },
+      {
+        "chunk": "c12",
+        "item": "1109"
+      },
+      {
+        "chunk": "c12",
+        "item": "1129"
+      },
+      {
+        "chunk": "c12",
+        "item": "1147"
+      },
+      {
+        "chunk": "c12",
+        "item": "1165"
+      }
+    ],
+    "F": [
+      {
+        "chunk": "c01",
+        "item": "10"
+      },
+      {
+        "chunk": "c01",
+        "item": "29"
+      },
+      {
+        "chunk": "c01",
+        "item": "48"
+      },
+      {
+        "chunk": "c01",
+        "item": "66"
+      },
+      {
+        "chunk": "c01",
+        "item": "85"
+      },
+      {
+        "chunk": "c02",
+        "item": "106"
+      },
+      {
+        "chunk": "c02",
+        "item": "128"
+      },
+      {
+        "chunk": "c02",
+        "item": "150"
+      },
+      {
+        "chunk": "c02",
+        "item": "172"
+      },
+      {
+        "chunk": "c03",
+        "item": "192"
+      },
+      {
+        "chunk": "c03",
+        "item": "211"
+      },
+      {
+        "chunk": "c03",
+        "item": "230"
+      },
+      {
+        "chunk": "c03",
+        "item": "248"
+      },
+      {
+        "chunk": "c03",
+        "item": "267"
+      },
+      {
+        "chunk": "c04",
+        "item": "288"
+      },
+      {
+        "chunk": "c04",
+        "item": "310"
+      },
+      {
+        "chunk": "c04",
+        "item": "332"
+      },
+      {
+        "chunk": "c04",
+        "item": "354"
+      },
+      {
+        "chunk": "c05",
+        "item": "375"
+      },
+      {
+        "chunk": "c05",
+        "item": "395"
+      },
+      {
+        "chunk": "c05",
+        "item": "415"
+      },
+      {
+        "chunk": "c05",
+        "item": "435"
+      },
+      {
+        "chunk": "c06",
+        "item": "455"
+      },
+      {
+        "chunk": "c06",
+        "item": "477"
+      },
+      {
+        "chunk": "c06",
+        "item": "497"
+      },
+      {
+        "chunk": "c06",
+        "item": "516"
+      },
+      {
+        "chunk": "c06",
+        "item": "536"
+      },
+      {
+        "chunk": "c07",
+        "item": "556"
+      },
+      {
+        "chunk": "c07",
+        "item": "577"
+      },
+      {
+        "chunk": "c07",
+        "item": "598"
+      },
+      {
+        "chunk": "c07",
+        "item": "619"
+      },
+      {
+        "chunk": "c08",
+        "item": "642"
+      },
+      {
+        "chunk": "c08",
+        "item": "665"
+      },
+      {
+        "chunk": "c08",
+        "item": "686"
+      },
+      {
+        "chunk": "c08",
+        "item": "706"
+      },
+      {
+        "chunk": "c08",
+        "item": "727"
+      },
+      {
+        "chunk": "c09",
+        "item": "746"
+      },
+      {
+        "chunk": "c09",
+        "item": "764"
+      },
+      {
+        "chunk": "c09",
+        "item": "782"
+      },
+      {
+        "chunk": "c09",
+        "item": "802"
+      },
+      {
+        "chunk": "c09",
+        "item": "820"
+      },
+      {
+        "chunk": "c10",
+        "item": "839"
+      },
+      {
+        "chunk": "c10",
+        "item": "858"
+      },
+      {
+        "chunk": "c10",
+        "item": "877"
+      },
+      {
+        "chunk": "c10",
+        "item": "897"
+      },
+      {
+        "chunk": "c10",
+        "item": "916"
+      },
+      {
+        "chunk": "c10",
+        "item": "935"
+      },
+      {
+        "chunk": "c11",
+        "item": "955"
+      },
+      {
+        "chunk": "c11",
+        "item": "975"
+      },
+      {
+        "chunk": "c11",
+        "item": "993"
+      },
+      {
+        "chunk": "c11",
+        "item": "1011"
+      },
+      {
+        "chunk": "c11",
+        "item": "1030"
+      },
+      {
+        "chunk": "c11",
+        "item": "1049"
+      },
+      {
+        "chunk": "c12",
+        "item": "1068"
+      },
+      {
+        "chunk": "c12",
+        "item": "1088"
+      },
+      {
+        "chunk": "c12",
+        "item": "1106"
+      },
+      {
+        "chunk": "c12",
+        "item": "1126"
+      },
+      {
+        "chunk": "c12",
+        "item": "1145"
+      },
+      {
+        "chunk": "c12",
+        "item": "1164"
+      }
+    ],
+    "D": [
+      {
+        "chunk": "c01",
+        "item": "b12"
+      },
+      {
+        "chunk": "c01",
+        "item": "b60"
+      },
+      {
+        "chunk": "c02",
+        "item": "b107"
+      },
+      {
+        "chunk": "c02",
+        "item": "b136"
+      },
+      {
+        "chunk": "c03",
+        "item": "b200"
+      },
+      {
+        "chunk": "c03",
+        "item": "b251"
+      },
+      {
+        "chunk": "c04",
+        "item": "b347"
+      },
+      {
+        "chunk": "c04",
+        "item": "b354"
+      },
+      {
+        "chunk": "c05",
+        "item": "b386"
+      },
+      {
+        "chunk": "c05",
+        "item": "b427"
+      },
+      {
+        "chunk": "c06",
+        "item": "b458"
+      },
+      {
+        "chunk": "c06",
+        "item": "b503"
+      },
+      {
+        "chunk": "c06",
+        "item": "b525"
+      },
+      {
+        "chunk": "c07",
+        "item": "b572"
+      },
+      {
+        "chunk": "c07",
+        "item": "b608"
+      },
+      {
+        "chunk": "c08",
+        "item": "b657"
+      },
+      {
+        "chunk": "c08",
+        "item": "b697"
+      },
+      {
+        "chunk": "c08",
+        "item": "b725"
+      },
+      {
+        "chunk": "c09",
+        "item": "b760"
+      },
+      {
+        "chunk": "c09",
+        "item": "b801"
+      },
+      {
+        "chunk": "c10",
+        "item": "b862"
+      },
+      {
+        "chunk": "c10",
+        "item": "b929"
+      },
+      {
+        "chunk": "c11",
+        "item": "b960"
+      },
+      {
+        "chunk": "c11",
+        "item": "b1004"
+      },
+      {
+        "chunk": "c11",
+        "item": "b1033"
+      },
+      {
+        "chunk": "c12",
+        "item": "b1072"
+      },
+      {
+        "chunk": "c12",
+        "item": "b1101"
+      },
+      {
+        "chunk": "c12",
+        "item": "b1135"
+      }
+    ],
+    "E": [
+      {
+        "chunk": "all",
+        "item": "sec14"
+      },
+      {
+        "chunk": "all",
+        "item": "sec34"
+      },
+      {
+        "chunk": "all",
+        "item": "sec53"
+      },
+      {
+        "chunk": "all",
+        "item": "sec73"
+      },
+      {
+        "chunk": "all",
+        "item": "legend-9"
+      },
+      {
+        "chunk": "all",
+        "item": "legend-27"
+      },
+      {
+        "chunk": "all",
+        "item": "legend-44"
+      },
+      {
+        "chunk": "all",
+        "item": "legend-64"
+      },
+      {
+        "chunk": "all",
+        "item": "legend-83"
+      },
+      {
+        "chunk": "all",
+        "item": "surah-10"
+      },
+      {
+        "chunk": "all",
+        "item": "surah-29"
+      },
+      {
+        "chunk": "all",
+        "item": "surah-48"
+      },
+      {
+        "chunk": "all",
+        "item": "surah-67"
+      },
+      {
+        "chunk": "all",
+        "item": "surah-86"
+      },
+      {
+        "chunk": "all",
+        "item": "surah-105"
+      },
+      {
+        "chunk": "all",
+        "item": "ui-src/MiniPlayer.tsx"
+      },
+      {
+        "chunk": "all",
+        "item": "ui-src/player.ts"
+      }
+    ]
+  },
+  "parts": {
+    "A": [
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/A_part1.md"
+    ],
+    "B": [
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/B_part1.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/B_part2.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/B_part3.md"
+    ],
+    "C": [
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/C_part1.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/C_part2.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/C_part3.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/C_part4.md"
+    ],
+    "F": [
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/F_part1.md"
+    ],
+    "D": [
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/D_part1.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/D_part2.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/D_part3.md",
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/D_part4.md"
+    ],
+    "E": [
+      "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/audit/E_part1.md"
+    ]
+  }
+}

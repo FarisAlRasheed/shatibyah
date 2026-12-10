@@ -1,0 +1,10 @@
+189:G0 ✓ (real)
+203:G0 ✓ (real)
+203:G2 ✓ (real)
+205:G0 ✓ (real)
+217:G2 ✓ (real)
+217:G5 ✓ (real)
+218:G3 ✓ (real)
+218:G4 ✓ (real)
+221:G0 ✓ (real)
+reached 9 of 9

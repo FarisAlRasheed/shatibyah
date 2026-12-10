@@ -1,0 +1,2321 @@
+{
+  "summary": {
+    "B": {
+      "agreed": 0,
+      "disagreed": 28
+    },
+    "C": {
+      "agreed": 149,
+      "disagreed": 250
+    }
+  },
+  "agreed": {
+    "B": [],
+    "C": [
+      "147:G2",
+      "166:G1",
+      "198:G0",
+      "217:G1",
+      "218:G2",
+      "222:G1",
+      "228:G1",
+      "229:G1",
+      "295:G0",
+      "317:G1",
+      "319:G4",
+      "320:G0",
+      "331:G0",
+      "381:G0",
+      "386:G3",
+      "392:G3",
+      "398:G3",
+      "401:G4",
+      "404:G4",
+      "409:G4",
+      "412:G2",
+      "417:G1",
+      "418:G3",
+      "418:G4",
+      "431:G0",
+      "431:G1",
+      "432:G2",
+      "433:G0",
+      "434:G1",
+      "437:G6",
+      "438:G0",
+      "453:G0",
+      "456:G0",
+      "459:G1",
+      "460:G0",
+      "460:G1",
+      "462:G0",
+      "467:G0",
+      "468:G0",
+      "485:G1",
+      "487:G4",
+      "488:G0",
+      "489:G2",
+      "496:G6",
+      "503:G1",
+      "518:G0",
+      "520:G2",
+      "524:G0",
+      "524:G1",
+      "524:G3",
+      "525:G0",
+      "526:G2",
+      "534:G0",
+      "536:G0",
+      "538:G0",
+      "546:G0",
+      "548:G0",
+      "550:G1",
+      "550:G4",
+      "551:G0",
+      "564:G3",
+      "570:G1",
+      "572:G0",
+      "574:G2",
+      "577:G2",
+      "579:G0",
+      "580:G0",
+      "582:G2",
+      "582:G3",
+      "591:G0",
+      "595:G0",
+      "596:G0",
+      "596:G2",
+      "598:G0",
+      "599:G2",
+      "601:G0",
+      "609:G0",
+      "613:G0",
+      "613:G1",
+      "614:G0",
+      "616:G0",
+      "617:G0",
+      "617:G4",
+      "628:G0",
+      "629:G4",
+      "629:G5",
+      "682:G0",
+      "685:G4",
+      "687:G0",
+      "694:G0",
+      "695:G4",
+      "700:G0",
+      "700:G1",
+      "701:G0",
+      "701:G1",
+      "708:G2",
+      "708:G3",
+      "738:G4",
+      "738:G5",
+      "740:G6",
+      "743:G1",
+      "754:G3",
+      "772:G0",
+      "773:G0",
+      "778:G0",
+      "778:G2",
+      "779:G0",
+      "782:G0",
+      "783:G2",
+      "785:G2",
+      "797:G2",
+      "800:G3",
+      "807:G2",
+      "812:G2",
+      "820:G2",
+      "825:G4",
+      "825:G5",
+      "838:G0",
+      "848:G0",
+      "849:G0",
+      "853:G0",
+      "853:G2",
+      "859:G2",
+      "861:G1",
+      "871:G1",
+      "872:G0",
+      "874:G0",
+      "886:G2",
+      "889:G1",
+      "895:G0",
+      "901:G0",
+      "902:G0",
+      "903:G0",
+      "909:G0",
+      "914:G0",
+      "928:G3",
+      "930:G0",
+      "931:G3",
+      "933:G0",
+      "937:G1",
+      "942:G0",
+      "942:G3",
+      "943:G3",
+      "1002:G4",
+      "1019:G2",
+      "975:G4",
+      "1114:G0",
+      "1116:G2",
+      "1116:G3"
+    ]
+  },
+  "slices": [
+    {
+      "id": "B_tb01",
+      "track": "B",
+      "count": 8,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/B_tb01.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/B_tb01",
+      "pages": [
+        "content-review/_ref/pages/p020.png",
+        "content-review/_ref/pages/p021.png",
+        "content-review/_ref/pages/p028.png",
+        "content-review/_ref/pages/p035.png"
+      ],
+      "keys": [
+        {
+          "key": "35:R0",
+          "chunk": "c01",
+          "verse": 35,
+          "item": "R0"
+        },
+        {
+          "key": "40:R2",
+          "chunk": "c01",
+          "verse": 40,
+          "item": "R2"
+        },
+        {
+          "key": "40:R3",
+          "chunk": "c01",
+          "verse": 40,
+          "item": "R3"
+        },
+        {
+          "key": "legend:دوري",
+          "chunk": "c01",
+          "verse": "-",
+          "item": "دوري"
+        },
+        {
+          "key": "102:R0",
+          "chunk": "c02",
+          "verse": 102,
+          "item": "R0"
+        },
+        {
+          "key": "102:R1",
+          "chunk": "c02",
+          "verse": 102,
+          "item": "R1"
+        },
+        {
+          "key": "102:R2",
+          "chunk": "c02",
+          "verse": 102,
+          "item": "R2"
+        },
+        {
+          "key": "165:R0",
+          "chunk": "c02",
+          "verse": 165,
+          "item": "R0"
+        }
+      ]
+    },
+    {
+      "id": "B_tb02",
+      "track": "B",
+      "count": 7,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/B_tb02.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/B_tb02",
+      "pages": [
+        "content-review/_ref/pages/p027.png",
+        "content-review/_ref/pages/p039.png",
+        "content-review/_ref/pages/p058.png",
+        "content-review/_ref/pages/p061.png",
+        "content-review/_ref/pages/p062.png"
+      ],
+      "keys": [
+        {
+          "key": "99:R0",
+          "chunk": "c02",
+          "verse": 99,
+          "item": "R0"
+        },
+        {
+          "key": "99:R1",
+          "chunk": "c02",
+          "verse": 99,
+          "item": "R1"
+        },
+        {
+          "key": "187:R3",
+          "chunk": "c03",
+          "verse": 187,
+          "item": "R3"
+        },
+        {
+          "key": "legend:دمشقي",
+          "chunk": "c03",
+          "verse": "-",
+          "item": "دمشقي"
+        },
+        {
+          "key": "305:R2",
+          "chunk": "c04",
+          "verse": 305,
+          "item": "R2"
+        },
+        {
+          "key": "330:R2",
+          "chunk": "c04",
+          "verse": 330,
+          "item": "R2"
+        },
+        {
+          "key": "340:b:missing-span:-",
+          "chunk": "c04",
+          "verse": 340,
+          "item": "b"
+        }
+      ]
+    },
+    {
+      "id": "B_tb03",
+      "track": "B",
+      "count": 11,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/B_tb03.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/B_tb03",
+      "pages": [
+        "content-review/_ref/pages/p069.png",
+        "content-review/_ref/pages/p070.png",
+        "content-review/_ref/pages/p080.png",
+        "content-review/_ref/pages/p096.png",
+        "content-review/_ref/pages/p116.png",
+        "content-review/_ref/pages/p129.png",
+        "content-review/_ref/pages/p157.png",
+        "content-review/_ref/pages/p161.png"
+      ],
+      "keys": [
+        {
+          "key": "385:R5",
+          "chunk": "c05",
+          "verse": 385,
+          "item": "R5"
+        },
+        {
+          "key": "392:R5",
+          "chunk": "c05",
+          "verse": 392,
+          "item": "R5"
+        },
+        {
+          "key": "392:b:missing-span:-",
+          "chunk": "c05",
+          "verse": 392,
+          "item": "b"
+        },
+        {
+          "key": "480:R1",
+          "chunk": "c06",
+          "verse": 480,
+          "item": "R1"
+        },
+        {
+          "key": "621:R2",
+          "chunk": "c07",
+          "verse": 621,
+          "item": "R2"
+        },
+        {
+          "key": "777:R4",
+          "chunk": "c09",
+          "verse": 777,
+          "item": "R4"
+        },
+        {
+          "key": "777:b:missing-span:-",
+          "chunk": "c09",
+          "verse": 777,
+          "item": "b"
+        },
+        {
+          "key": "863:R1",
+          "chunk": "c10",
+          "verse": 863,
+          "item": "R1"
+        },
+        {
+          "key": "1046:R4",
+          "chunk": "c11",
+          "verse": 1046,
+          "item": "R4"
+        },
+        {
+          "key": "1067:R5",
+          "chunk": "c12",
+          "verse": 1067,
+          "item": "R5"
+        },
+        {
+          "key": "1068:R2",
+          "chunk": "c12",
+          "verse": 1068,
+          "item": "R2"
+        }
+      ]
+    },
+    {
+      "id": "B_tb04",
+      "track": "B",
+      "count": 2,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/B_tb04.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/B_tb04",
+      "pages": [
+        "content-review/_ref/pages/p164.png"
+      ],
+      "keys": [
+        {
+          "key": "1087:R1",
+          "chunk": "c12",
+          "verse": 1087,
+          "item": "R1"
+        },
+        {
+          "key": "1089:R4",
+          "chunk": "c12",
+          "verse": 1089,
+          "item": "R4"
+        }
+      ]
+    },
+    {
+      "id": "C_tb01",
+      "track": "C",
+      "count": 7,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb01.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb01",
+      "pages": [
+        "content-review/_ref/pages/p029.png",
+        "content-review/_ref/pages/p031.png",
+        "content-review/_ref/pages/p033.png",
+        "content-review/_ref/pages/p034.png"
+      ],
+      "keys": [
+        {
+          "key": "108:G3",
+          "chunk": "c02",
+          "verse": 108,
+          "item": "G3"
+        },
+        {
+          "key": "115:G1",
+          "chunk": "c02",
+          "verse": 115,
+          "item": "G1"
+        },
+        {
+          "key": "129:G0",
+          "chunk": "c02",
+          "verse": 129,
+          "item": "G0"
+        },
+        {
+          "key": "142:G1",
+          "chunk": "c02",
+          "verse": 142,
+          "item": "G1"
+        },
+        {
+          "key": "148:G0",
+          "chunk": "c02",
+          "verse": 148,
+          "item": "G0"
+        },
+        {
+          "key": "151:G1",
+          "chunk": "c02",
+          "verse": 151,
+          "item": "G1"
+        },
+        {
+          "key": "153:G0",
+          "chunk": "c02",
+          "verse": 153,
+          "item": "G0"
+        }
+      ]
+    },
+    {
+      "id": "C_tb02",
+      "track": "C",
+      "count": 7,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb02.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb02",
+      "pages": [
+        "content-review/_ref/pages/p034.png",
+        "content-review/_ref/pages/p035.png"
+      ],
+      "keys": [
+        {
+          "key": "153:G1",
+          "chunk": "c02",
+          "verse": 153,
+          "item": "G1"
+        },
+        {
+          "key": "154:G1",
+          "chunk": "c02",
+          "verse": 154,
+          "item": "G1"
+        },
+        {
+          "key": "157:G3",
+          "chunk": "c02",
+          "verse": 157,
+          "item": "G3"
+        },
+        {
+          "key": "157:G4",
+          "chunk": "c02",
+          "verse": 157,
+          "item": "G4"
+        },
+        {
+          "key": "157:G5",
+          "chunk": "c02",
+          "verse": 157,
+          "item": "G5"
+        },
+        {
+          "key": "161:G1",
+          "chunk": "c02",
+          "verse": 161,
+          "item": "G1"
+        },
+        {
+          "key": "162:G1",
+          "chunk": "c02",
+          "verse": 162,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb03",
+      "track": "C",
+      "count": 6,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb03.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb03",
+      "pages": [
+        "content-review/_ref/pages/p037.png"
+      ],
+      "keys": [
+        {
+          "key": "170:G1",
+          "chunk": "c02",
+          "verse": 170,
+          "item": "G1"
+        },
+        {
+          "key": "170:G2",
+          "chunk": "c02",
+          "verse": 170,
+          "item": "G2"
+        },
+        {
+          "key": "170:G5",
+          "chunk": "c02",
+          "verse": 170,
+          "item": "G5"
+        },
+        {
+          "key": "170:G6",
+          "chunk": "c02",
+          "verse": 170,
+          "item": "G6"
+        },
+        {
+          "key": "172:G0",
+          "chunk": "c02",
+          "verse": 172,
+          "item": "G0"
+        },
+        {
+          "key": "172:G1",
+          "chunk": "c02",
+          "verse": 172,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb04",
+      "track": "C",
+      "count": 7,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb04.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb04",
+      "pages": [
+        "content-review/_ref/pages/p037.png",
+        "content-review/_ref/pages/p039.png"
+      ],
+      "keys": [
+        {
+          "key": "172:G2",
+          "chunk": "c02",
+          "verse": 172,
+          "item": "G2"
+        },
+        {
+          "key": "172:G3",
+          "chunk": "c02",
+          "verse": 172,
+          "item": "G3"
+        },
+        {
+          "key": "172:G5",
+          "chunk": "c02",
+          "verse": 172,
+          "item": "G5"
+        },
+        {
+          "key": "174:G0",
+          "chunk": "c02",
+          "verse": 174,
+          "item": "G0"
+        },
+        {
+          "key": "185:G1",
+          "chunk": "c03",
+          "verse": 185,
+          "item": "G1"
+        },
+        {
+          "key": "185:G2",
+          "chunk": "c03",
+          "verse": 185,
+          "item": "G2"
+        },
+        {
+          "key": "188:G1",
+          "chunk": "c03",
+          "verse": 188,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb05",
+      "track": "C",
+      "count": 9,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb05.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb05",
+      "pages": [
+        "content-review/_ref/pages/p039.png",
+        "content-review/_ref/pages/p041.png",
+        "content-review/_ref/pages/p043.png"
+      ],
+      "keys": [
+        {
+          "key": "189:G0",
+          "chunk": "c03",
+          "verse": 189,
+          "item": "G0"
+        },
+        {
+          "key": "203:G0",
+          "chunk": "c03",
+          "verse": 203,
+          "item": "G0"
+        },
+        {
+          "key": "203:G2",
+          "chunk": "c03",
+          "verse": 203,
+          "item": "G2"
+        },
+        {
+          "key": "205:G0",
+          "chunk": "c03",
+          "verse": 205,
+          "item": "G0"
+        },
+        {
+          "key": "217:G2",
+          "chunk": "c03",
+          "verse": 217,
+          "item": "G2"
+        },
+        {
+          "key": "217:G5",
+          "chunk": "c03",
+          "verse": 217,
+          "item": "G5"
+        },
+        {
+          "key": "218:G3",
+          "chunk": "c03",
+          "verse": 218,
+          "item": "G3"
+        },
+        {
+          "key": "218:G4",
+          "chunk": "c03",
+          "verse": 218,
+          "item": "G4"
+        },
+        {
+          "key": "221:G0",
+          "chunk": "c03",
+          "verse": 221,
+          "item": "G0"
+        }
+      ]
+    },
+    {
+      "id": "C_tb06",
+      "track": "C",
+      "count": 7,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb06.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb06",
+      "pages": [
+        "content-review/_ref/pages/p045.png",
+        "content-review/_ref/pages/p047.png",
+        "content-review/_ref/pages/p053.png",
+        "content-review/_ref/pages/p055.png"
+      ],
+      "keys": [
+        {
+          "key": "234:G2",
+          "chunk": "c03",
+          "verse": 234,
+          "item": "G2"
+        },
+        {
+          "key": "244:G1",
+          "chunk": "c03",
+          "verse": 244,
+          "item": "G1"
+        },
+        {
+          "key": "272:G0",
+          "chunk": "c03",
+          "verse": 272,
+          "item": "G0"
+        },
+        {
+          "key": "273:G3",
+          "chunk": "c03",
+          "verse": 273,
+          "item": "G3"
+        },
+        {
+          "key": "278:G0",
+          "chunk": "c04",
+          "verse": 278,
+          "item": "G0"
+        },
+        {
+          "key": "278:G1",
+          "chunk": "c04",
+          "verse": 278,
+          "item": "G1"
+        },
+        {
+          "key": "279:G4",
+          "chunk": "c04",
+          "verse": 279,
+          "item": "G4"
+        }
+      ]
+    },
+    {
+      "id": "C_tb07",
+      "track": "C",
+      "count": 9,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb07.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb07",
+      "pages": [
+        "content-review/_ref/pages/p055.png",
+        "content-review/_ref/pages/p057.png"
+      ],
+      "keys": [
+        {
+          "key": "282:G2",
+          "chunk": "c04",
+          "verse": 282,
+          "item": "G2"
+        },
+        {
+          "key": "282:G3",
+          "chunk": "c04",
+          "verse": 282,
+          "item": "G3"
+        },
+        {
+          "key": "285:G1",
+          "chunk": "c04",
+          "verse": 285,
+          "item": "G1"
+        },
+        {
+          "key": "293:G0",
+          "chunk": "c04",
+          "verse": 293,
+          "item": "G0"
+        },
+        {
+          "key": "293:G1",
+          "chunk": "c04",
+          "verse": 293,
+          "item": "G1"
+        },
+        {
+          "key": "293:G3",
+          "chunk": "c04",
+          "verse": 293,
+          "item": "G3"
+        },
+        {
+          "key": "296:G0",
+          "chunk": "c04",
+          "verse": 296,
+          "item": "G0"
+        },
+        {
+          "key": "296:G1",
+          "chunk": "c04",
+          "verse": 296,
+          "item": "G1"
+        },
+        {
+          "key": "296:G2",
+          "chunk": "c04",
+          "verse": 296,
+          "item": "G2"
+        }
+      ]
+    },
+    {
+      "id": "C_tb08",
+      "track": "C",
+      "count": 8,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb08.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb08",
+      "pages": [
+        "content-review/_ref/pages/p057.png",
+        "content-review/_ref/pages/p058.png",
+        "content-review/_ref/pages/p059.png",
+        "content-review/_ref/pages/p060.png"
+      ],
+      "keys": [
+        {
+          "key": "297:G1",
+          "chunk": "c04",
+          "verse": 297,
+          "item": "G1"
+        },
+        {
+          "key": "299:G1",
+          "chunk": "c04",
+          "verse": 299,
+          "item": "G1"
+        },
+        {
+          "key": "304:G0",
+          "chunk": "c04",
+          "verse": 304,
+          "item": "G0"
+        },
+        {
+          "key": "314:G1",
+          "chunk": "c04",
+          "verse": 314,
+          "item": "G1"
+        },
+        {
+          "key": "314:G2",
+          "chunk": "c04",
+          "verse": 314,
+          "item": "G2"
+        },
+        {
+          "key": "318:G2",
+          "chunk": "c04",
+          "verse": 318,
+          "item": "G2"
+        },
+        {
+          "key": "322:G1",
+          "chunk": "c04",
+          "verse": 322,
+          "item": "G1"
+        },
+        {
+          "key": "322:G4",
+          "chunk": "c04",
+          "verse": 322,
+          "item": "G4"
+        }
+      ]
+    },
+    {
+      "id": "C_tb09",
+      "track": "C",
+      "count": 8,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb09.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb09",
+      "pages": [
+        "content-review/_ref/pages/p060.png",
+        "content-review/_ref/pages/p061.png",
+        "content-review/_ref/pages/p062.png"
+      ],
+      "keys": [
+        {
+          "key": "323:G0",
+          "chunk": "c04",
+          "verse": 323,
+          "item": "G0"
+        },
+        {
+          "key": "325:G2",
+          "chunk": "c04",
+          "verse": 325,
+          "item": "G2"
+        },
+        {
+          "key": "328:G2",
+          "chunk": "c04",
+          "verse": 328,
+          "item": "G2"
+        },
+        {
+          "key": "328:G3",
+          "chunk": "c04",
+          "verse": 328,
+          "item": "G3"
+        },
+        {
+          "key": "329:G0",
+          "chunk": "c04",
+          "verse": 329,
+          "item": "G0"
+        },
+        {
+          "key": "329:G3",
+          "chunk": "c04",
+          "verse": 329,
+          "item": "G3"
+        },
+        {
+          "key": "333:G1",
+          "chunk": "c04",
+          "verse": 333,
+          "item": "G1"
+        },
+        {
+          "key": "340:G1",
+          "chunk": "c04",
+          "verse": 340,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb10",
+      "track": "C",
+      "count": 8,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb10.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb10",
+      "pages": [
+        "content-review/_ref/pages/p065.png",
+        "content-review/_ref/pages/p068.png",
+        "content-review/_ref/pages/p069.png",
+        "content-review/_ref/pages/p070.png"
+      ],
+      "keys": [
+        {
+          "key": "360:G2",
+          "chunk": "c04",
+          "verse": 360,
+          "item": "G2"
+        },
+        {
+          "key": "361:G0",
+          "chunk": "c04",
+          "verse": 361,
+          "item": "G0"
+        },
+        {
+          "key": "381:G1",
+          "chunk": "c05",
+          "verse": 381,
+          "item": "G1"
+        },
+        {
+          "key": "385:G0",
+          "chunk": "c05",
+          "verse": 385,
+          "item": "G0"
+        },
+        {
+          "key": "385:G3",
+          "chunk": "c05",
+          "verse": 385,
+          "item": "G3"
+        },
+        {
+          "key": "386:G0",
+          "chunk": "c05",
+          "verse": 386,
+          "item": "G0"
+        },
+        {
+          "key": "391:G0",
+          "chunk": "c05",
+          "verse": 391,
+          "item": "G0"
+        },
+        {
+          "key": "391:G4",
+          "chunk": "c05",
+          "verse": 391,
+          "item": "G4"
+        }
+      ]
+    },
+    {
+      "id": "C_tb11",
+      "track": "C",
+      "count": 8,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb11.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb11",
+      "pages": [
+        "content-review/_ref/pages/p070.png",
+        "content-review/_ref/pages/p071.png"
+      ],
+      "keys": [
+        {
+          "key": "394:G0",
+          "chunk": "c05",
+          "verse": 394,
+          "item": "G0"
+        },
+        {
+          "key": "394:G1",
+          "chunk": "c05",
+          "verse": 394,
+          "item": "G1"
+        },
+        {
+          "key": "394:G2",
+          "chunk": "c05",
+          "verse": 394,
+          "item": "G2"
+        },
+        {
+          "key": "394:G4",
+          "chunk": "c05",
+          "verse": 394,
+          "item": "G4"
+        },
+        {
+          "key": "395:G0",
+          "chunk": "c05",
+          "verse": 395,
+          "item": "G0"
+        },
+        {
+          "key": "395:G4",
+          "chunk": "c05",
+          "verse": 395,
+          "item": "G4"
+        },
+        {
+          "key": "396:G1",
+          "chunk": "c05",
+          "verse": 396,
+          "item": "G1"
+        },
+        {
+          "key": "396:G2",
+          "chunk": "c05",
+          "verse": 396,
+          "item": "G2"
+        }
+      ]
+    },
+    {
+      "id": "C_tb12",
+      "track": "C",
+      "count": 7,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb12.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb12",
+      "pages": [
+        "content-review/_ref/pages/p071.png",
+        "content-review/_ref/pages/p072.png"
+      ],
+      "keys": [
+        {
+          "key": "398:G10",
+          "chunk": "c05",
+          "verse": 398,
+          "item": "G10"
+        },
+        {
+          "key": "398:G8",
+          "chunk": "c05",
+          "verse": 398,
+          "item": "G8"
+        },
+        {
+          "key": "398:b:missing-span:-",
+          "chunk": "c05",
+          "verse": 398,
+          "item": "b"
+        },
+        {
+          "key": "401:G0",
+          "chunk": "c05",
+          "verse": 401,
+          "item": "G0"
+        },
+        {
+          "key": "401:G2",
+          "chunk": "c05",
+          "verse": 401,
+          "item": "G2"
+        },
+        {
+          "key": "405:G0",
+          "chunk": "c05",
+          "verse": 405,
+          "item": "G0"
+        },
+        {
+          "key": "408:G0",
+          "chunk": "c05",
+          "verse": 408,
+          "item": "G0"
+        }
+      ]
+    },
+    {
+      "id": "C_tb13",
+      "track": "C",
+      "count": 8,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb13.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb13",
+      "pages": [
+        "content-review/_ref/pages/p072.png",
+        "content-review/_ref/pages/p073.png",
+        "content-review/_ref/pages/p074.png",
+        "content-review/_ref/pages/p075.png"
+      ],
+      "keys": [
+        {
+          "key": "409:G0",
+          "chunk": "c05",
+          "verse": 409,
+          "item": "G0"
+        },
+        {
+          "key": "411:G1",
+          "chunk": "c05",
+          "verse": 411,
+          "item": "G1"
+        },
+        {
+          "key": "414:G3",
+          "chunk": "c05",
+          "verse": 414,
+          "item": "G3"
+        },
+        {
+          "key": "417:G2",
+          "chunk": "c05",
+          "verse": 417,
+          "item": "G2"
+        },
+        {
+          "key": "423:G0",
+          "chunk": "c05",
+          "verse": 423,
+          "item": "G0"
+        },
+        {
+          "key": "430:G4",
+          "chunk": "c05",
+          "verse": 430,
+          "item": "G4"
+        },
+        {
+          "key": "433:G6",
+          "chunk": "c05",
+          "verse": 433,
+          "item": "G6"
+        },
+        {
+          "key": "435:G3",
+          "chunk": "c05",
+          "verse": 435,
+          "item": "G3"
+        }
+      ]
+    },
+    {
+      "id": "C_tb14",
+      "track": "C",
+      "count": 9,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb14.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb14",
+      "pages": [
+        "content-review/_ref/pages/p075.png",
+        "content-review/_ref/pages/p076.png",
+        "content-review/_ref/pages/p078.png",
+        "content-review/_ref/pages/p079.png"
+      ],
+      "keys": [
+        {
+          "key": "437:G3",
+          "chunk": "c05",
+          "verse": 437,
+          "item": "G3"
+        },
+        {
+          "key": "438:G2",
+          "chunk": "c05",
+          "verse": 438,
+          "item": "G2"
+        },
+        {
+          "key": "438:G4",
+          "chunk": "c05",
+          "verse": 438,
+          "item": "G4"
+        },
+        {
+          "key": "438:G5",
+          "chunk": "c05",
+          "verse": 438,
+          "item": "G5"
+        },
+        {
+          "key": "439:G2",
+          "chunk": "c05",
+          "verse": 439,
+          "item": "G2"
+        },
+        {
+          "key": "453:G3",
+          "chunk": "c06",
+          "verse": 453,
+          "item": "G3"
+        },
+        {
+          "key": "458:G1",
+          "chunk": "c06",
+          "verse": 458,
+          "item": "G1"
+        },
+        {
+          "key": "458:G2",
+          "chunk": "c06",
+          "verse": 458,
+          "item": "G2"
+        },
+        {
+          "key": "466:G3",
+          "chunk": "c06",
+          "verse": 466,
+          "item": "G3"
+        }
+      ]
+    },
+    {
+      "id": "C_tb15",
+      "track": "C",
+      "count": 10,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb15.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb15",
+      "pages": [
+        "content-review/_ref/pages/p079.png",
+        "content-review/_ref/pages/p080.png",
+        "content-review/_ref/pages/p081.png",
+        "content-review/_ref/pages/p082.png",
+        "content-review/_ref/pages/p083.png"
+      ],
+      "keys": [
+        {
+          "key": "468:G1",
+          "chunk": "c06",
+          "verse": 468,
+          "item": "G1"
+        },
+        {
+          "key": "476:G0",
+          "chunk": "c06",
+          "verse": 476,
+          "item": "G0"
+        },
+        {
+          "key": "476:G1",
+          "chunk": "c06",
+          "verse": 476,
+          "item": "G1"
+        },
+        {
+          "key": "485:G0",
+          "chunk": "c06",
+          "verse": 485,
+          "item": "G0"
+        },
+        {
+          "key": "486:G2",
+          "chunk": "c06",
+          "verse": 486,
+          "item": "G2"
+        },
+        {
+          "key": "490:G1",
+          "chunk": "c06",
+          "verse": 490,
+          "item": "G1"
+        },
+        {
+          "key": "497:G0",
+          "chunk": "c06",
+          "verse": 497,
+          "item": "G0"
+        },
+        {
+          "key": "497:G1",
+          "chunk": "c06",
+          "verse": 497,
+          "item": "G1"
+        },
+        {
+          "key": "503:G0",
+          "chunk": "c06",
+          "verse": 503,
+          "item": "G0"
+        },
+        {
+          "key": "504:G1",
+          "chunk": "c06",
+          "verse": 504,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb16",
+      "track": "C",
+      "count": 11,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb16.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb16",
+      "pages": [
+        "content-review/_ref/pages/p083.png",
+        "content-review/_ref/pages/p084.png",
+        "content-review/_ref/pages/p085.png",
+        "content-review/_ref/pages/p086.png"
+      ],
+      "keys": [
+        {
+          "key": "507:G0",
+          "chunk": "c06",
+          "verse": 507,
+          "item": "G0"
+        },
+        {
+          "key": "507:G1",
+          "chunk": "c06",
+          "verse": 507,
+          "item": "G1"
+        },
+        {
+          "key": "512:G1",
+          "chunk": "c06",
+          "verse": 512,
+          "item": "G1"
+        },
+        {
+          "key": "516:G0",
+          "chunk": "c06",
+          "verse": 516,
+          "item": "G0"
+        },
+        {
+          "key": "517:G3",
+          "chunk": "c06",
+          "verse": 517,
+          "item": "G3"
+        },
+        {
+          "key": "529:G1",
+          "chunk": "c06",
+          "verse": 529,
+          "item": "G1"
+        },
+        {
+          "key": "529:G2",
+          "chunk": "c06",
+          "verse": 529,
+          "item": "G2"
+        },
+        {
+          "key": "530:G2",
+          "chunk": "c06",
+          "verse": 530,
+          "item": "G2"
+        },
+        {
+          "key": "532:G0",
+          "chunk": "c06",
+          "verse": 532,
+          "item": "G0"
+        },
+        {
+          "key": "532:G1",
+          "chunk": "c06",
+          "verse": 532,
+          "item": "G1"
+        },
+        {
+          "key": "533:G1",
+          "chunk": "c06",
+          "verse": 533,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb17",
+      "track": "C",
+      "count": 10,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb17.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb17",
+      "pages": [
+        "content-review/_ref/pages/p086.png",
+        "content-review/_ref/pages/p087.png",
+        "content-review/_ref/pages/p088.png",
+        "content-review/_ref/pages/p090.png",
+        "content-review/_ref/pages/p091.png"
+      ],
+      "keys": [
+        {
+          "key": "533:G2",
+          "chunk": "c06",
+          "verse": 533,
+          "item": "G2"
+        },
+        {
+          "key": "535:G1",
+          "chunk": "c06",
+          "verse": 535,
+          "item": "G1"
+        },
+        {
+          "key": "535:G2",
+          "chunk": "c06",
+          "verse": 535,
+          "item": "G2"
+        },
+        {
+          "key": "542:G0",
+          "chunk": "c06",
+          "verse": 542,
+          "item": "G0"
+        },
+        {
+          "key": "544:G1",
+          "chunk": "c06",
+          "verse": 544,
+          "item": "G1"
+        },
+        {
+          "key": "549:G1",
+          "chunk": "c07",
+          "verse": 549,
+          "item": "G1"
+        },
+        {
+          "key": "565:G2",
+          "chunk": "c07",
+          "verse": 565,
+          "item": "G2"
+        },
+        {
+          "key": "568:G1",
+          "chunk": "c07",
+          "verse": 568,
+          "item": "G1"
+        },
+        {
+          "key": "572:G3",
+          "chunk": "c07",
+          "verse": 572,
+          "item": "G3"
+        },
+        {
+          "key": "583:G2",
+          "chunk": "c07",
+          "verse": 583,
+          "item": "G2"
+        }
+      ]
+    },
+    {
+      "id": "C_tb18",
+      "track": "C",
+      "count": 8,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb18.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb18",
+      "pages": [
+        "content-review/_ref/pages/p092.png",
+        "content-review/_ref/pages/p093.png",
+        "content-review/_ref/pages/p094.png",
+        "content-review/_ref/pages/p095.png",
+        "content-review/_ref/pages/p098.png",
+        "content-review/_ref/pages/p100.png"
+      ],
+      "keys": [
+        {
+          "key": "586:G1",
+          "chunk": "c07",
+          "verse": 586,
+          "item": "G1"
+        },
+        {
+          "key": "594:G0",
+          "chunk": "c07",
+          "verse": 594,
+          "item": "G0"
+        },
+        {
+          "key": "598:G2",
+          "chunk": "c07",
+          "verse": 598,
+          "item": "G2"
+        },
+        {
+          "key": "603:G0",
+          "chunk": "c07",
+          "verse": 603,
+          "item": "G0"
+        },
+        {
+          "key": "606:G3",
+          "chunk": "c07",
+          "verse": 606,
+          "item": "G3"
+        },
+        {
+          "key": "611:G4",
+          "chunk": "c07",
+          "verse": 611,
+          "item": "G4"
+        },
+        {
+          "key": "636:G2",
+          "chunk": "c08",
+          "verse": 636,
+          "item": "G2"
+        },
+        {
+          "key": "656:G1",
+          "chunk": "c08",
+          "verse": 656,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb19",
+      "track": "C",
+      "count": 10,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb19.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb19",
+      "pages": [
+        "content-review/_ref/pages/p100.png",
+        "content-review/_ref/pages/p101.png",
+        "content-review/_ref/pages/p104.png",
+        "content-review/_ref/pages/p105.png",
+        "content-review/_ref/pages/p106.png"
+      ],
+      "keys": [
+        {
+          "key": "657:G0",
+          "chunk": "c08",
+          "verse": 657,
+          "item": "G0"
+        },
+        {
+          "key": "659:G0",
+          "chunk": "c08",
+          "verse": 659,
+          "item": "G0"
+        },
+        {
+          "key": "661:G0",
+          "chunk": "c08",
+          "verse": 661,
+          "item": "G0"
+        },
+        {
+          "key": "668:G2",
+          "chunk": "c08",
+          "verse": 668,
+          "item": "G2"
+        },
+        {
+          "key": "686:G0",
+          "chunk": "c08",
+          "verse": 686,
+          "item": "G0"
+        },
+        {
+          "key": "687:G2",
+          "chunk": "c08",
+          "verse": 687,
+          "item": "G2"
+        },
+        {
+          "key": "692:G5",
+          "chunk": "c08",
+          "verse": 692,
+          "item": "G5"
+        },
+        {
+          "key": "696:G2",
+          "chunk": "c08",
+          "verse": 696,
+          "item": "G2"
+        },
+        {
+          "key": "698:G3",
+          "chunk": "c08",
+          "verse": 698,
+          "item": "G3"
+        },
+        {
+          "key": "706:G0",
+          "chunk": "c08",
+          "verse": 706,
+          "item": "G0"
+        }
+      ]
+    },
+    {
+      "id": "C_tb20",
+      "track": "C",
+      "count": 10,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb20.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb20",
+      "pages": [
+        "content-review/_ref/pages/p106.png",
+        "content-review/_ref/pages/p107.png",
+        "content-review/_ref/pages/p108.png",
+        "content-review/_ref/pages/p109.png",
+        "content-review/_ref/pages/p111.png"
+      ],
+      "keys": [
+        {
+          "key": "708:G0",
+          "chunk": "c08",
+          "verse": 708,
+          "item": "G0"
+        },
+        {
+          "key": "713:G1",
+          "chunk": "c08",
+          "verse": 713,
+          "item": "G1"
+        },
+        {
+          "key": "713:G2",
+          "chunk": "c08",
+          "verse": 713,
+          "item": "G2"
+        },
+        {
+          "key": "713:G4",
+          "chunk": "c08",
+          "verse": 713,
+          "item": "G4"
+        },
+        {
+          "key": "720:G0",
+          "chunk": "c08",
+          "verse": 720,
+          "item": "G0"
+        },
+        {
+          "key": "721:G4",
+          "chunk": "c08",
+          "verse": 721,
+          "item": "G4"
+        },
+        {
+          "key": "722:G3",
+          "chunk": "c08",
+          "verse": 722,
+          "item": "G3"
+        },
+        {
+          "key": "723:G3",
+          "chunk": "c08",
+          "verse": 723,
+          "item": "G3"
+        },
+        {
+          "key": "724:G0",
+          "chunk": "c08",
+          "verse": 724,
+          "item": "G0"
+        },
+        {
+          "key": "737:G5",
+          "chunk": "c08",
+          "verse": 737,
+          "item": "G5"
+        }
+      ]
+    },
+    {
+      "id": "C_tb21",
+      "track": "C",
+      "count": 11,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb21.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb21",
+      "pages": [
+        "content-review/_ref/pages/p112.png",
+        "content-review/_ref/pages/p113.png",
+        "content-review/_ref/pages/p114.png"
+      ],
+      "keys": [
+        {
+          "key": "740:G2",
+          "chunk": "c09",
+          "verse": 740,
+          "item": "G2"
+        },
+        {
+          "key": "742:G5",
+          "chunk": "c09",
+          "verse": 742,
+          "item": "G5"
+        },
+        {
+          "key": "745:G0",
+          "chunk": "c09",
+          "verse": 745,
+          "item": "G0"
+        },
+        {
+          "key": "750:G0",
+          "chunk": "c09",
+          "verse": 750,
+          "item": "G0"
+        },
+        {
+          "key": "753:G4",
+          "chunk": "c09",
+          "verse": 753,
+          "item": "G4"
+        },
+        {
+          "key": "756:G0",
+          "chunk": "c09",
+          "verse": 756,
+          "item": "G0"
+        },
+        {
+          "key": "757:G1",
+          "chunk": "c09",
+          "verse": 757,
+          "item": "G1"
+        },
+        {
+          "key": "757:G2",
+          "chunk": "c09",
+          "verse": 757,
+          "item": "G2"
+        },
+        {
+          "key": "760:G0",
+          "chunk": "c09",
+          "verse": 760,
+          "item": "G0"
+        },
+        {
+          "key": "761:G0",
+          "chunk": "c09",
+          "verse": 761,
+          "item": "G0"
+        },
+        {
+          "key": "762:G0",
+          "chunk": "c09",
+          "verse": 762,
+          "item": "G0"
+        }
+      ]
+    },
+    {
+      "id": "C_tb22",
+      "track": "C",
+      "count": 10,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb22.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb22",
+      "pages": [
+        "content-review/_ref/pages/p115.png",
+        "content-review/_ref/pages/p117.png",
+        "content-review/_ref/pages/p118.png"
+      ],
+      "keys": [
+        {
+          "key": "764:G0",
+          "chunk": "c09",
+          "verse": 764,
+          "item": "G0"
+        },
+        {
+          "key": "767:G0",
+          "chunk": "c09",
+          "verse": 767,
+          "item": "G0"
+        },
+        {
+          "key": "769:G0",
+          "chunk": "c09",
+          "verse": 769,
+          "item": "G0"
+        },
+        {
+          "key": "770:G1",
+          "chunk": "c09",
+          "verse": 770,
+          "item": "G1"
+        },
+        {
+          "key": "782:G3",
+          "chunk": "c09",
+          "verse": 782,
+          "item": "G3"
+        },
+        {
+          "key": "782:G4",
+          "chunk": "c09",
+          "verse": 782,
+          "item": "G4"
+        },
+        {
+          "key": "783:G0",
+          "chunk": "c09",
+          "verse": 783,
+          "item": "G0"
+        },
+        {
+          "key": "794:G0",
+          "chunk": "c09",
+          "verse": 794,
+          "item": "G0"
+        },
+        {
+          "key": "794:G2",
+          "chunk": "c09",
+          "verse": 794,
+          "item": "G2"
+        },
+        {
+          "key": "794:G5",
+          "chunk": "c09",
+          "verse": 794,
+          "item": "G5"
+        }
+      ]
+    },
+    {
+      "id": "C_tb23",
+      "track": "C",
+      "count": 12,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb23.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb23",
+      "pages": [
+        "content-review/_ref/pages/p118.png",
+        "content-review/_ref/pages/p120.png",
+        "content-review/_ref/pages/p121.png",
+        "content-review/_ref/pages/p122.png",
+        "content-review/_ref/pages/p123.png"
+      ],
+      "keys": [
+        {
+          "key": "794:G6",
+          "chunk": "c09",
+          "verse": 794,
+          "item": "G6"
+        },
+        {
+          "key": "797:G3",
+          "chunk": "c09",
+          "verse": 797,
+          "item": "G3"
+        },
+        {
+          "key": "804:G1",
+          "chunk": "c09",
+          "verse": 804,
+          "item": "G1"
+        },
+        {
+          "key": "804:G2",
+          "chunk": "c09",
+          "verse": 804,
+          "item": "G2"
+        },
+        {
+          "key": "807:G0",
+          "chunk": "c09",
+          "verse": 807,
+          "item": "G0"
+        },
+        {
+          "key": "810:G3",
+          "chunk": "c09",
+          "verse": 810,
+          "item": "G3"
+        },
+        {
+          "key": "813:G2",
+          "chunk": "c09",
+          "verse": 813,
+          "item": "G2"
+        },
+        {
+          "key": "813:G3",
+          "chunk": "c09",
+          "verse": 813,
+          "item": "G3"
+        },
+        {
+          "key": "815:G2",
+          "chunk": "c09",
+          "verse": 815,
+          "item": "G2"
+        },
+        {
+          "key": "818:G0",
+          "chunk": "c09",
+          "verse": 818,
+          "item": "G0"
+        },
+        {
+          "key": "822:G0",
+          "chunk": "c09",
+          "verse": 822,
+          "item": "G0"
+        },
+        {
+          "key": "822:G2",
+          "chunk": "c09",
+          "verse": 822,
+          "item": "G2"
+        }
+      ]
+    },
+    {
+      "id": "C_tb24",
+      "track": "C",
+      "count": 12,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb24.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb24",
+      "pages": [
+        "content-review/_ref/pages/p123.png",
+        "content-review/_ref/pages/p124.png",
+        "content-review/_ref/pages/p127.png",
+        "content-review/_ref/pages/p129.png",
+        "content-review/_ref/pages/p132.png",
+        "content-review/_ref/pages/p133.png",
+        "content-review/_ref/pages/p134.png"
+      ],
+      "keys": [
+        {
+          "key": "823:G2",
+          "chunk": "c09",
+          "verse": 823,
+          "item": "G2"
+        },
+        {
+          "key": "827:G4",
+          "chunk": "c09",
+          "verse": 827,
+          "item": "G4"
+        },
+        {
+          "key": "851:G3",
+          "chunk": "c10",
+          "verse": 851,
+          "item": "G3"
+        },
+        {
+          "key": "852:G0",
+          "chunk": "c10",
+          "verse": 852,
+          "item": "G0"
+        },
+        {
+          "key": "855:G3",
+          "chunk": "c10",
+          "verse": 855,
+          "item": "G3"
+        },
+        {
+          "key": "867:G0",
+          "chunk": "c10",
+          "verse": 867,
+          "item": "G0"
+        },
+        {
+          "key": "868:G3",
+          "chunk": "c10",
+          "verse": 868,
+          "item": "G3"
+        },
+        {
+          "key": "886:G3",
+          "chunk": "c10",
+          "verse": 886,
+          "item": "G3"
+        },
+        {
+          "key": "886:G4",
+          "chunk": "c10",
+          "verse": 886,
+          "item": "G4"
+        },
+        {
+          "key": "891:G1",
+          "chunk": "c10",
+          "verse": 891,
+          "item": "G1"
+        },
+        {
+          "key": "897:G2",
+          "chunk": "c10",
+          "verse": 897,
+          "item": "G2"
+        },
+        {
+          "key": "899:G2",
+          "chunk": "c10",
+          "verse": 899,
+          "item": "G2"
+        }
+      ]
+    },
+    {
+      "id": "C_tb25",
+      "track": "C",
+      "count": 11,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb25.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb25",
+      "pages": [
+        "content-review/_ref/pages/p136.png",
+        "content-review/_ref/pages/p138.png",
+        "content-review/_ref/pages/p139.png",
+        "content-review/_ref/pages/p140.png",
+        "content-review/_ref/pages/p150.png",
+        "content-review/_ref/pages/p151.png",
+        "content-review/_ref/pages/p152.png",
+        "content-review/_ref/pages/p154.png",
+        "content-review/_ref/pages/p155.png",
+        "content-review/_ref/pages/p157.png"
+      ],
+      "keys": [
+        {
+          "key": "910:G2",
+          "chunk": "c10",
+          "verse": 910,
+          "item": "G2"
+        },
+        {
+          "key": "923:G0",
+          "chunk": "c10",
+          "verse": 923,
+          "item": "G0"
+        },
+        {
+          "key": "927:G3",
+          "chunk": "c10",
+          "verse": 927,
+          "item": "G3"
+        },
+        {
+          "key": "939:G1",
+          "chunk": "c10",
+          "verse": 939,
+          "item": "G1"
+        },
+        {
+          "key": "1002:G0",
+          "chunk": "c11",
+          "verse": 1002,
+          "item": "G0"
+        },
+        {
+          "key": "1009:G3",
+          "chunk": "c11",
+          "verse": 1009,
+          "item": "G3"
+        },
+        {
+          "key": "1013:G0",
+          "chunk": "c11",
+          "verse": 1013,
+          "item": "G0"
+        },
+        {
+          "key": "1018:G2",
+          "chunk": "c11",
+          "verse": 1018,
+          "item": "G2"
+        },
+        {
+          "key": "1019:G3",
+          "chunk": "c11",
+          "verse": 1019,
+          "item": "G3"
+        },
+        {
+          "key": "1029:G1",
+          "chunk": "c11",
+          "verse": 1029,
+          "item": "G1"
+        },
+        {
+          "key": "1040:G2",
+          "chunk": "c11",
+          "verse": 1040,
+          "item": "G2"
+        }
+      ]
+    },
+    {
+      "id": "C_tb26",
+      "track": "C",
+      "count": 11,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb26.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb26",
+      "pages": [
+        "content-review/_ref/pages/p142.png",
+        "content-review/_ref/pages/p143.png",
+        "content-review/_ref/pages/p144.png",
+        "content-review/_ref/pages/p145.png",
+        "content-review/_ref/pages/p146.png",
+        "content-review/_ref/pages/p157.png"
+      ],
+      "keys": [
+        {
+          "key": "1040:G6",
+          "chunk": "c11",
+          "verse": 1040,
+          "item": "G6"
+        },
+        {
+          "key": "949:G2",
+          "chunk": "c11",
+          "verse": 949,
+          "item": "G2"
+        },
+        {
+          "key": "952:G2",
+          "chunk": "c11",
+          "verse": 952,
+          "item": "G2"
+        },
+        {
+          "key": "955:G2",
+          "chunk": "c11",
+          "verse": 955,
+          "item": "G2"
+        },
+        {
+          "key": "956:G0",
+          "chunk": "c11",
+          "verse": 956,
+          "item": "G0"
+        },
+        {
+          "key": "956:G1",
+          "chunk": "c11",
+          "verse": 956,
+          "item": "G1"
+        },
+        {
+          "key": "963:G2",
+          "chunk": "c11",
+          "verse": 963,
+          "item": "G2"
+        },
+        {
+          "key": "969:G3",
+          "chunk": "c11",
+          "verse": 969,
+          "item": "G3"
+        },
+        {
+          "key": "971:G0",
+          "chunk": "c11",
+          "verse": 971,
+          "item": "G0"
+        },
+        {
+          "key": "972:G4",
+          "chunk": "c11",
+          "verse": 972,
+          "item": "G4"
+        },
+        {
+          "key": "979:G1",
+          "chunk": "c11",
+          "verse": 979,
+          "item": "G1"
+        }
+      ]
+    },
+    {
+      "id": "C_tb27",
+      "track": "C",
+      "count": 10,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb27.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb27",
+      "pages": [
+        "content-review/_ref/pages/p146.png",
+        "content-review/_ref/pages/p147.png",
+        "content-review/_ref/pages/p148.png",
+        "content-review/_ref/pages/p149.png",
+        "content-review/_ref/pages/p160.png",
+        "content-review/_ref/pages/p162.png"
+      ],
+      "keys": [
+        {
+          "key": "982:G2",
+          "chunk": "c11",
+          "verse": 982,
+          "item": "G2"
+        },
+        {
+          "key": "984:G0",
+          "chunk": "c11",
+          "verse": 984,
+          "item": "G0"
+        },
+        {
+          "key": "985:G0",
+          "chunk": "c11",
+          "verse": 985,
+          "item": "G0"
+        },
+        {
+          "key": "992:G0",
+          "chunk": "c11",
+          "verse": 992,
+          "item": "G0"
+        },
+        {
+          "key": "994:G5",
+          "chunk": "c11",
+          "verse": 994,
+          "item": "G5"
+        },
+        {
+          "key": "997:G0",
+          "chunk": "c11",
+          "verse": 997,
+          "item": "G0"
+        },
+        {
+          "key": "1062:G3",
+          "chunk": "c12",
+          "verse": 1062,
+          "item": "G3"
+        },
+        {
+          "key": "1062:G4",
+          "chunk": "c12",
+          "verse": 1062,
+          "item": "G4"
+        },
+        {
+          "key": "1077:G1",
+          "chunk": "c12",
+          "verse": 1077,
+          "item": "G1"
+        },
+        {
+          "key": "1077:G2",
+          "chunk": "c12",
+          "verse": 1077,
+          "item": "G2"
+        }
+      ]
+    },
+    {
+      "id": "C_tb28",
+      "track": "C",
+      "count": 6,
+      "pack_path": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/tiebreak/C_tb28.md",
+      "out_dir": "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/tiebreak/C_tb28",
+      "pages": [
+        "content-review/_ref/pages/p163.png",
+        "content-review/_ref/pages/p165.png",
+        "content-review/_ref/pages/p167.png",
+        "content-review/_ref/pages/p168.png"
+      ],
+      "keys": [
+        {
+          "key": "1080:G0",
+          "chunk": "c12",
+          "verse": 1080,
+          "item": "G0"
+        },
+        {
+          "key": "1084:G3",
+          "chunk": "c12",
+          "verse": 1084,
+          "item": "G3"
+        },
+        {
+          "key": "1092:G2",
+          "chunk": "c12",
+          "verse": 1092,
+          "item": "G2"
+        },
+        {
+          "key": "1092:G3",
+          "chunk": "c12",
+          "verse": 1092,
+          "item": "G3"
+        },
+        {
+          "key": "1108:G5",
+          "chunk": "c12",
+          "verse": 1108,
+          "item": "G5"
+        },
+        {
+          "key": "1119:G0",
+          "chunk": "c12",
+          "verse": 1119,
+          "item": "G0"
+        }
+      ]
+    }
+  ]
+}

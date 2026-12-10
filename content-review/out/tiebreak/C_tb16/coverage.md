@@ -1,0 +1,12 @@
+507:G0 ✓ (real)
+507:G1 ✓ (real)
+512:G1 ✓ (real)
+516:G0 ✓ (real)
+517:G3 ✓ (real)
+529:G1 ✓ (real)
+529:G2 ✓ (real)
+530:G2 ✓ (real)
+532:G0 ✓ (real)
+532:G1 ✓ (real)
+533:G1 ✓ (real)
+reached 11 of 11

@@ -69,11 +69,22 @@ Compare the app text in `pack/A/{cid}.md` letter by letter and mark by mark agai
 """
 
 
+def get_pack_parts():
+    p = REF_DIR / 'pack_parts.json'
+    if p.exists():
+        return json.loads(p.read_text(encoding='utf-8'))
+    return {'B': {}, 'C': {}, 'F': {}}
+
+
 def make_prompt_b(ch, run):
     cid, v0, v1 = ch['id'], ch['start'], ch['end']
     out_dir = f"{OUT_ROOT}/B/{cid}/{run}"
     pages = [f"{REF_DIR}/pages/p{p:03d}.png" for p in ch['pdfPages']]
-    pages_str = '\n'.join(f"- `{p}`" for p in pages)
+    mid_pg = (len(pages) + 1) // 2
+    pages_1 = '\n'.join(f"- `{p}`" for p in pages[:mid_pg])
+    pages_2 = '\n'.join(f"- `{p}`" for p in pages[mid_pg:])
+    parts = get_pack_parts().get('B', {}).get(cid) or [f"{PACK_DIR}/B/{cid}.md"]
+    parts_str = '\n'.join(f"- `{p}`" for p in parts)
     pre = COMMON_PREAMBLE.format(out_dir=out_dir, track='B', chunk=cid, run=run)
     return f"""{pre}
 
@@ -81,23 +92,33 @@ def make_prompt_b(ch, run):
 
 **INDEPENDENCE RULE:** Do NOT read anything inside `content-review/out/`. Your review must be 100% independent.
 
-## Files to Read
-1. Legend & poem rules (verses 45–66): `{PACK_DIR}/legend.md`
-2. Pack file: `{PACK_DIR}/B/{cid}.md`
-3. الوافي explanation for these verses: `{PACK_DIR}/D/{cid}.md`
-4. Weak spots to double-check: `{PACK_DIR}/weak-spots/{cid}.md`
-5. **ALL PDF page images for this chunk** (call `read_file` on EVERY image below in batches of 4–5 pages):
-{pages_str}
+## Files to Read (Batched for Token Efficiency — DO NOT read `pack/D/{cid}.md`)
+Per-verse **Wafi Compact** commentary is ALREADY embedded inside every verse block of the pack parts below!
+1. Self-contained Pack parts (`<40 KB` each — read ALL in Turn 1):
+{parts_str}
+2. Legend & poem rules: `{PACK_DIR}/legend.md` (only 34 KB — read in Turn 1)
+3. Weak spots to double-check: `{PACK_DIR}/weak-spots/{cid}.md` (read in Turn 1)
+4. Only if cross-verse context is needed: `{PACK_DIR}/wafi-compact/{cid}.md`
+5. **ALL PDF page images for this chunk** (batch Turn 1 first half, Turn 2 second half):
+### Turn 1 PDF pages:
+{pages_1}
+### Turn 2 PDF pages:
+{pages_2}
+
+## Turn Budget Strategy
+- **Turn 1:** Call `read_file` in parallel on ALL pack part file(s), `legend.md`, `weak-spots/{cid}.md`, and ALL Turn 1 PDF pages.
+- **Turn 2:** Call `read_file` in parallel on ALL Turn 2 PDF pages (if any).
+- **Turn 3:** Carefully check every verse `{v0}`–`{v1}` and every `R<i>` span, write `{out_dir}/findings.jsonl` and `{out_dir}/coverage.md`, then call `finish`.
 
 ## Track B Checklist (per verse {v0}..{v1}, per red span `R<i>`)
 The system: single letters `أبج دهز حطي كلم نصع فضق رست` stand for the 7 readers and their 14 transmitters in order. `ث خ ذ ظ غ ش` are group letters. Code words are `صحبة، صحاب، عم، سما، حق، نفر، حرمي، حصن`. A رمز is the first letter of its word and normally comes after the word being read (v. 46); v. 56 and v. 64 allow a code word before or after. Explicit names are also red.
 1. `missing-span` / `extra-span`: red ink on the PDF page with no `R<i>` span, or an `R<i>` span where the PDF page shows black/green ink (ignore section headings).
 2. `span-extent`: `R<i>` covers the EXACT red characters in the PDF (flag if a single-letter code covers `لَا` or `دَلَا`, starts/ends mid-word like `جَادَ`→`دَ` or `عَ` in `وَعَلَا`, omits part of a red name, or includes black letters).
 3. `wrong-label`: `codes[c].label` (and `note`) is the right reader or group for the red text.
-4. `not-a-code`: verify this really is a رمز here using الوافي (`pack/D/{cid}.md`). If الوافي says the letter points to someone else or is not a code, report it and quote الوافي.
-5. `legend`: if any entry in `codes` (`pack/legend.md`) has a wrong label, note, or group membership, report it once with id `B-legend-<key>`.
+4. `not-a-code`: verify this really is a رمز here using the embedded **Wafi Compact** (or `wafi-compact/{cid}.md`). If الوافي says the letter points to someone else or is not a code, report it and quote الوافي.
+5. `legend`: if any entry in `codes` (`pack/legend.md`) has a wrong label, note, or group membership, report it once with `"id": "B-legend-<key>"` and `"verse": "-"` (NEVER `null`!).
 - Allowed categories: `missing-span`, `extra-span`, `span-extent`, `wrong-label`, `not-a-code`, `legend`.
-- Notice in `findings.jsonl`: set `"item": "R<i>"` for span `R<i>` (the exact 0-based index printed in `pack/B/{cid}.md`), or `"-"` for `missing-span`, or `"<key>"` for `legend`.
+- Notice in `findings.jsonl`: set `"item": "R<i>"` for span `R<i>` (the exact 0-based index printed in the pack), or `"-"` for `missing-span`, or `"<key>"` for `legend` (with `"verse": "-"`).
 
 ## Coverage & Return
 - Write `{out_dir}/findings.jsonl` and `{out_dir}/coverage.md` (lines `{v0} ✓` or `{v0} ✗ <count>` ... through `{v1}`, final line `reached <last> of {v1}`).
@@ -109,7 +130,11 @@ def make_prompt_c(ch, run):
     cid, v0, v1 = ch['id'], ch['start'], ch['end']
     out_dir = f"{OUT_ROOT}/C/{cid}/{run}"
     pages = [f"{REF_DIR}/pages/p{p:03d}.png" for p in ch['pdfPages']]
-    pages_str = '\n'.join(f"- `{p}`" for p in pages)
+    mid_pg = (len(pages) + 1) // 2
+    pages_1 = '\n'.join(f"- `{p}`" for p in pages[:mid_pg])
+    pages_2 = '\n'.join(f"- `{p}`" for p in pages[mid_pg:])
+    parts = get_pack_parts().get('C', {}).get(cid) or [f"{PACK_DIR}/C/{cid}.md"]
+    parts_str = '\n'.join(f"- `{p}`" for p in parts)
     pre = COMMON_PREAMBLE.format(out_dir=out_dir, track='C', chunk=cid, run=run)
     return f"""{pre}
 
@@ -117,25 +142,34 @@ def make_prompt_c(ch, run):
 
 **INDEPENDENCE RULE:** Do NOT read anything inside `content-review/out/`. Your review must be 100% independent.
 
-## Files to Read
-1. Pack file (includes inline spans, `x`, `note`, `w`, and full Uthmani text of every `q` ayah): `{PACK_DIR}/C/{cid}.md`
-2. الوافي explanation for these verses: `{PACK_DIR}/D/{cid}.md`
-3. Weak spots to double-check: `{PACK_DIR}/weak-spots/{cid}.md`
-4. Full Qur'an reference files for checking alternate/missing places (`grep`/`python3` read-only): `{REF_DIR}/quran-uthmani.txt` and `{REF_DIR}/quran-simple-clean.txt`
-5. **ALL PDF page images for this chunk** (call `read_file` on EVERY image below in batches of 4–5 pages):
-{pages_str}
+## Files to Read (Batched for Token Efficiency — DO NOT read `pack/D/{cid}.md`)
+Both **Wafi Compact** commentary and **Simple-clean Mushaf precheck** counts are ALREADY embedded under each verse and `G<i>` span in the pack parts below!
+1. Self-contained Pack parts (`<40 KB` each — read ALL in Turn 1):
+{parts_str}
+2. Weak spots to double-check: `{PACK_DIR}/weak-spots/{cid}.md` (read in Turn 1)
+3. Full Qur'an reference files ONLY when resolving an ambiguous/missing/general place (`rg` / `python3` read-only): `{REF_DIR}/quran-uthmani.txt` and `{REF_DIR}/quran-simple-clean.txt`
+4. **ALL PDF page images for this chunk** (batch Turn 1 first half, Turn 2 second half):
+### Turn 1 PDF pages:
+{pages_1}
+### Turn 2 PDF pages:
+{pages_2}
+
+## Turn Budget Strategy
+- **Turn 1:** Call `read_file` in parallel on ALL pack part file(s), `weak-spots/{cid}.md`, and ALL Turn 1 PDF pages.
+- **Turn 2:** Call `read_file` in parallel on ALL Turn 2 PDF pages (if any). (If a doubtful case needs extra ayah lookups in `quran-uthmani.txt` / `quran-simple-clean.txt`, run one concise read-only `grep`/`python3` command alongside Turn 2 or 3.)
+- **Turn 3:** Carefully verify every verse `{v0}`–`{v1}` and every `G<i>` span, write `{out_dir}/findings.jsonl` and `{out_dir}/coverage.md`, then call `finish`.
 
 ## Track C Checklist (per verse {v0}..{v1}, per green span `G<i>`)
 1. `missing-span` / `extra-span` / `span-extent`: check green ink on the PDF page image (`pNNN.png`). Flag green ink with no span, a span with no green ink (e.g. a red/black code word accidentally green), or wrong extent (e.g. truncated before trailing `ۦ`/`ۥ`/`ا`/`ى`/`هِ`, missing leading `أ`, or pointing to the wrong word in the half).
 2. `wrong-ayah` / `wrong-surah`: check that the Mushaf text of `q[0]` actually contains the word (matching on the word/root/reading, not Hafs spelling).
-3. `ambiguous-ayah` / `wrong-surah`: inside فرش الحروف each section is about specific surah(s), so `q[0]` must normally be in that surah. If the word occurs multiple times in the surah or Qur'an, check الوافي (`pack/D/{cid}.md`) to verify `q[0]` is the exact place the poem and الوافي mean! Quote الوافي when you disagree.
+3. `ambiguous-ayah` / `wrong-surah`: inside فرش الحروف each section is about specific surah(s), so `q[0]` must normally be in that surah. If the word occurs multiple times in the surah or Qur'an (use `Simple-clean precheck` + `Wafi Compact`), verify `q[0]` is the exact place the poem and الوافي mean! Quote الوافي when you disagree.
 4. `wrong-note` / `missing-places`:
-   - `حيث وقع` must be present ONLY when the ruling covers every occurrence in the Qur'an, and then `q[0]` must be the FIRST occurrence in the Mushaf! Search `quran-simple-clean.txt` when checking if a ruling is general or restricted, and report missing or wrong `حيث وقع` notes.
+   - `حيث وقع` must be present ONLY when the ruling covers every occurrence in the Qur'an, and then `q[0]` must be the FIRST occurrence in the Mushaf! Use `Simple-clean precheck` (`q0==first_exact` / `q0==first_norm`) + Wafi + `quran-simple-clean.txt` when checking if a ruling is general or restricted, and report missing or wrong `حيث وقع` notes.
    - For «معا», «الموضعان», «الثلاثة», «كلاهما», «الأربعة», etc., verify ALL intended places are listed in `q` (report `missing-places` if `q` only lists 1 of 2+ places!).
    - Also check if `G<i>` is a letter/bab mark (`q: []`, `note: حرف من حروف الباب، لا كلمة قرآنية`) vs a real Qur'an word.
 5. `wrong-join`: where `w` is set (or missing on a word split across halves or spans), verify the joined word `w` is accurate.
 - Allowed categories: `missing-span`, `extra-span`, `span-extent`, `wrong-ayah`, `wrong-surah`, `ambiguous-ayah`, `wrong-note`, `missing-places`, `wrong-join`.
-- Set `"item": "G<i>"` using the exact 0-based index printed in `pack/C/{cid}.md` (or `"-"` for `missing-span`).
+- Set `"item": "G<i>"` using the exact 0-based index printed in the pack (or `"-"` for `missing-span`).
 
 ## Coverage & Return
 - Write `{out_dir}/findings.jsonl` and `{out_dir}/coverage.md` (lines `{v0} ✓` or `{v0} ✗ <count>` ... through `{v1}`, final line `reached <last> of {v1}`).
@@ -205,31 +239,40 @@ def make_prompt_e():
 def make_prompt_f(ch):
     cid, v0, v1 = ch['id'], ch['start'], ch['end']
     out_dir = f"{OUT_ROOT}/F/{cid}/run1"
+    parts = get_pack_parts().get('F', {}).get(cid) or [f"{PACK_DIR}/F/{cid}.md"]
+    parts_str = '\n'.join(f"- `{p}`" for p in parts)
+    clip_batches = []
+    vs = list(range(v0, v1 + 1))
+    for i in range(0, len(vs), 20):
+        batch = vs[i:i + 20]
+        clip_batches.append(f"- Batch {i // 20 + 1}: `clips/v{batch[0]:04d}.mp3` .. `clips/v{batch[-1]:04d}.mp3` ({len(batch)} clips)")
+    batches_str = '\n'.join(clip_batches)
     pre = COMMON_PREAMBLE.format(out_dir=out_dir, track='F', chunk=cid, run='run1')
     return f"""{pre}
 
 # YOUR TASK: Track F (Audio Timing Review) — Chunk `{cid}` (Verses {v0}–{v1}, Files: {', '.join(ch['audioFiles'])})
 
 ## Files to Read & Listen To
-1. Pack file (timings, durations, confidence, pause flags, nearby pauses, clip paths, verse texts): `{PACK_DIR}/F/{cid}.md`
-2. Weak spots for this chunk: `{PACK_DIR}/weak-spots/{cid}.md`
-3. Per-verse MP3 clips: `{REF_DIR}/clips/vNNNN.mp3` (for every verse `{v0:04d}`..`{v1:04d}` in this chunk!).
-4. Full section audio files (if you need context around a boundary): `/Users/faris/Documents/WebProjects/shatibiahReader/data/reciters/mahmud-haleem/audio/<file>.mp3`.
+1. Self-contained Pack parts (`<39 KB` each — read ALL in Turn 1, includes timings, pause flags, nearby pauses, verse texts, AND `Clip Acoustic Boundary Diagnostics` with `HeadSil(ms)`, `TailSil(ms)`, `Edge/Med dB`, `InternalPauses`, and `AutoFlag` like `HOT_START`/`HOT_END`/`NO_MID_PAUSE`/`LONG_PAUSE`):
+{parts_str}
+2. Weak spots for this chunk (read in Turn 1): `{PACK_DIR}/weak-spots/{cid}.md`
+3. Per-verse MP3 clips: `{REF_DIR}/clips/vNNNN.mp3` for EVERY verse `{v0}`..`{v1}`.
+4. Full section audio files (only if you need context around an error): `/Users/faris/Documents/WebProjects/shatibiahReader/data/reciters/mahmud-haleem/audio/<file>.mp3`.
 
-## How to Review Audio Thoroughly Without Running Out of Context
-- You CAN listen to audio files directly using `read_file` on `.mp3` paths!
-- In `pack/F/{cid}.md`, inspect every verse row's `dur`, `conf`, `Pause Flags`, and `Nearby Pauses`.
-- Call `read_file` on the per-verse clips `content-review/_ref/clips/vNNNN.mp3` in batches of 6–8 clips per turn to listen directly and verify:
-  1. Does the clip contain **exact verse `n`**, both halves (`a` and `b`), from its first word to its last word?
+## How to Review Audio Thoroughly & Efficiently (~5–7 Turns Total)
+- **Turn 1:** Call `read_file` in parallel on ALL pack part file(s) above + `weak-spots/{cid}.md`. Note every verse with `AutoFlag != clean`, `confidence < 0.9`, or `Pause Flags != ok`.
+- **Turns 2–N:** You CAN listen to `.mp3` clips directly via `read_file`! Call `read_file` on `{REF_DIR}/clips/vNNNN.mp3` in **parallel batches of 20 clips per turn** covering EVERY verse `{v0}`..`{v1}`:
+{batches_str}
+- For EVERY clip, verify while listening:
+  1. Does the clip contain **exact verse `n`**, both halves (`a` and `b`), from first word to last word?
   2. Does it cut off any syllable/word at the start (`cut-start`) or end (`cut-end`)?
   3. Does it bleed into the previous verse (`bleed-prev`), next verse (`bleed-next`), or include the spoken section title (`includes-title`)?
   4. Is any verse missing (`missing-audio`) or pointing to a wrong take (`wrong-verse`)?
-- Give extra care to every verse with `confidence < 0.9` or `Pause Flags != ok`, AND listen to ALL clips in your chunk (`{v0}`..`{v1}`) in batches! If you approach your context/turn budget before finishing `{v1}`, stop cleanly at a verse boundary, save all findings so far to `findings.jsonl`, and write `reached <last_checked> of {v1}` in `coverage.md` so the orchestrator can dispatch the rest.
-- Whenever you report a timing error, use the `Nearby Pauses (±3s)` in `pack/F/{cid}.md` (and/or listening to adjacent clips or the section `.mp3`) to propose exact timestamps: e.g. `"proposed": "start 123.4, end 131.0"`.
+- Whenever you report a timing error, use the `Nearby Pauses (±3s)` (and acoustic head/tail silence ms) in `pack/F/{cid}_part*.md` to propose exact timestamps: e.g. `"proposed": "start 123.4, end 131.0"`.
 - Allowed categories: `wrong-verse`, `cut-start`, `cut-end`, `bleed-prev`, `bleed-next`, `includes-title`, `missing-audio`.
 
 ## Coverage & Return
-- Write `{out_dir}/findings.jsonl` and `{out_dir}/coverage.md` (lines `{v0} ✓` or `{v0} ✗ <count>` ... up to the last verse you actually listened to and checked, ending with `reached <last_checked> of {v1}`).
+- Write `{out_dir}/findings.jsonl` and `{out_dir}/coverage.md` (lines `{v0} ✓` or `{v0} ✗ <count>` ... through `{v1}`, final line `reached <last_checked> of {v1}`).
 - Never mark a verse `✓` unless you actually listened to its clip!
 - Call `finish` with a concise summary string.
 """

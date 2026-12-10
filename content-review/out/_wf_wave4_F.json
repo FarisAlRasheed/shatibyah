@@ -1,0 +1,74 @@
+[
+  {
+    "key": "F-c01-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Reviewed all 94 audio clips (verses 1–94, s5.mp3) in Track F chunk c01. Listened to every clip v0001.mp3–v0094.mp3, including low-confidence verses 70 (0.65), 77 (0.89), and 94 (0.88). All 94 clips accurately contain both halves of the exact verse with no cut-start, cut-end, bleed-prev, bleed-next, includes-title, missing-audio, or wrong-verse issues. Wrote 0 findings to findings.jsonl and marked 1–94 ✓ (reached 94 of 94) in coverage.md."
+  },
+  {
+    "key": "F-c02-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Track F review for chunk c02 (verses 95–182 across s6–s12) complete: listened to all 88 per-verse clips (v0095.mp3–v0182.mp3) and verified s11.mp3 context around 161–162; 0 timing findings. Wrote empty findings.jsonl and full coverage.md (reached 182 of 182)."
+  },
+  {
+    "key": "F-c03-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Track F review for chunk c03 (verses 183–276 across s13–s23) completed. All 94 per-verse clips (v0183.mp3 through v0276.mp3) were listened to and verified against the poem text: 0 timing findings (no cut-start, cut-end, bleed, missing-audio, wrong-verse, or includes-title issues). Wrote findings.jsonl (0 findings) and coverage.md (reached 276 of 276) to content-review/out/F/c03/run1/."
+  },
+  {
+    "key": "F-c04-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Reviewed all 88 audio clips in Track F chunk c04 (verses 277–364 across audio files s24–s29). Listened to every clip v0277.mp3 through v0364.mp3 directly and verified each contains the exact verse from first word to last word across both halves with no cut-offs, bleeds, section titles, or wrong/missing takes. 0 findings recorded; wrote empty findings.jsonl and complete coverage.md (reached 364 of 364) in content-review/out/F/c04/run1/."
+  },
+  {
+    "key": "F-c05-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Track F review for chunk c05 (verses 365–444 across s30, s31, s32, s33) is complete. Listened to all 80 per-verse MP3 clips (`v0365.mp3`–`v0444.mp3`): every clip contains the exact verse (both halves) cleanly from start to finish with no cutoffs, bleeds, section-title inclusions, or wrong takes (0 findings). Wrote `findings.jsonl` and `coverage.md` (`reached 444 of 444`) in `content-review/out/F/c05/run1/`."
+  },
+  {
+    "key": "F-c06-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Reviewed all 101 audio clips (verses 445–545 in s35) for Track F chunk c06. Found 3 timing issues (verse 445 includes-title; verse 475 cut-end; verse 476 bleed-prev) and verified all remaining 98 clips are clean. Wrote findings.jsonl and coverage.md (reached 545 of 545) to content-review/out/F/c06/run1/."
+  },
+  {
+    "key": "F-c07-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Track F audio timing review for chunk c07 (verses 546–631 across s36, s37, s38) complete: listened to all 86 clips (v0546.mp3–v0631.mp3), found 2 timing errors at the s38 boundary between verses 625 and 626 (625 bleed-next into «وَكَفَّٰرَةࣱ» and 626 cut-start missing «وَكَـ»), and wrote findings.jsonl and coverage.md (reached 631 of 631) in content-review/out/F/c07/run1/."
+  },
+  {
+    "key": "F-c08-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Reviewed all 106 audio clips (verses 632–737) in Track F chunk c08 across s39–s42. Found 2 timing boundary errors at the v651/v652 transition in s39: verse 651 (bleed-next, medium) includes the opening syllable «وَسَـ» of verse 652 after the 167.28–167.94s pause (proposed end 167.40s), and verse 652 (cut-start, high) starts at 168.36s after «وَسَـ» (proposed start 167.82s). All other 104 clips are clean. Wrote findings.jsonl and coverage.md to content-review/out/F/c08/run1/."
+  },
+  {
+    "key": "F-c09-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track F audio timing review for chunk c09 (verses 738–829 across s43–s50). Listened to all 92 per-verse MP3 clips and found 3 timing issues (verses 790 cut-end, 791 bleed-prev, 829 includes-title). Wrote findings.jsonl and coverage.md to content-review/out/F/c09/run1/."
+  },
+  {
+    "key": "F-c10-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track F audio timing review for chunk c10 (verses 830–944 across s51–s60, 115 clips). Listened to all 115 per-verse MP3 clips (v0830.mp3–v0944.mp3); all 115 clips match their exact verses cleanly with both halves complete and no cut-start, cut-end, bleed, or section-title issues (0 findings). Wrote findings.jsonl and coverage.md to content-review/out/F/c10/run1/."
+  },
+  {
+    "key": "F-c11-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track F audio timing review for chunk c11 (verses 945–1058, 114 clips across s61–s74). Found 5 timing issues: v952 (includes-title), v968 (cut-end at «الظَّاءُ خُـ»), v969 (bleed-prev «ـفِّفَ نَوْفَلَا» from v968), v1014 (includes-title «سُورَةُ فُصِّلَتْ» at end), and v1038 (includes-title «الرَّحْمَٰنِ عَزَّ وَجَلَّ» at start). Wrote findings.jsonl and coverage.md (reached 1058 of 1058)."
+  },
+  {
+    "key": "F-c12-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track F (Audio Timing Review) for chunk c12 (verses 1059–1173, 115 clips listened to in full). Found 6 timing issues: verse 1080 cut-end (missing «رُتِّلاَ»), verse 1081 bleed-prev (includes «رُتِّلاَ» from 1080), and 4 includes-title clips (1115, 1121, 1134, 1160). Wrote findings.jsonl and coverage.md (reached 1173 of 1173) to content-review/out/F/c12/run1/."
+  }
+]

@@ -49,9 +49,36 @@ def extract_block_section_from_pack(pack_text: str, bid: str) -> str:
     return m.group(0).strip() if m else f'Block {bid} (missing from pack!)'
 
 
+def split_audit_file(path: Path, text: str, max_bytes: int = 38000):
+    for old in path.parent.glob(f"{path.stem}_part*.md"):
+        old.unlink()
+    lines = text.splitlines()
+    written = []
+    buf = []
+    cur = 0
+    idx = 1
+    for ln in lines:
+        b = len((ln + '\n').encode('utf-8'))
+        if buf and cur + b > max_bytes:
+            p = path.parent / f"{path.stem}_part{idx}.md"
+            p.write_text('\n'.join(buf) + '\n', encoding='utf-8')
+            written.append(str(p))
+            idx += 1
+            buf = [f"# Audit {path.stem} (Part {idx})", '']
+            cur = len('\n'.join(buf).encode('utf-8'))
+        buf.append(ln)
+        cur += b
+    if buf:
+        p = path.parent / f"{path.stem}_part{idx}.md"
+        p.write_text('\n'.join(buf) + '\n', encoding='utf-8')
+        written.append(str(p))
+    return written
+
+
 def main():
     AUDIT_PACK.mkdir(parents=True, exist_ok=True)
     manifest = {}
+    part_map = {}
 
     # Tracks A, B, C, F (~5% = ~5 verses per chunk = ~60 per track)
     for track in ('A', 'B', 'C', 'F'):
@@ -73,14 +100,13 @@ def main():
             lines.append(f"## Chunk `{cid}` ({len(chosen)} of {len(ok)} ✓ verses)")
             if track in ('A', 'B', 'C'):
                 pack_txt = (PACK_ROOT / track / f'{cid}.md').read_text(encoding='utf-8')
-                d_txt = (PACK_ROOT / f'D/{cid}.md').read_text(encoding='utf-8') if track in ('B', 'C') else ''
                 for v_str in chosen:
                     pdf_pg = VP[v_str]['pdf']
                     lines.append(f"- PDF Page Image: `content-review/_ref/pages/p{pdf_pg:03d}.png`")
                     lines.append(extract_verse_section_from_pack(pack_txt, v_str))
                     lines.append('')
                 if track in ('B', 'C'):
-                    lines.append(f"- Consult Wafi in `content-review/pack/D/{cid}.md` and `content-review/pack/legend.md` if needed.")
+                    lines.append(f"- Note: Wafi Compact is already embedded inline; consult `content-review/pack/legend.md` if needed.")
                     lines.append('')
             else:  # Track F
                 f_txt = (PACK_ROOT / f'F/{cid}.md').read_text(encoding='utf-8')
@@ -94,7 +120,10 @@ def main():
                         lines.append(m_txt.group(0))
                     lines.append(f"- Listen to clip: `content-review/_ref/clips/v{vn:04d}.mp3`")
                     lines.append('')
-        (AUDIT_PACK / f'{track}.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        txt_tr = '\n'.join(lines) + '\n'
+        p_tr = AUDIT_PACK / f'{track}.md'
+        p_tr.write_text(txt_tr, encoding='utf-8')
+        part_map[track] = split_audit_file(p_tr, txt_tr)
         manifest[track] = [{'chunk': cid, 'item': x} for cid, x in picked_all]
 
     # Track D (~5% of ✓ blocks across all chunks)
@@ -111,35 +140,62 @@ def main():
         for bid in chosen:
             d_lines.append(extract_block_section_from_pack(pack_txt, bid))
             d_lines.append('')
-    (AUDIT_PACK / 'D.md').write_text('\n'.join(d_lines) + '\n', encoding='utf-8')
+    txt_d = '\n'.join(d_lines) + '\n'
+    p_d = AUDIT_PACK / 'D.md'
+    p_d.write_text(txt_d, encoding='utf-8')
+    part_map['D'] = split_audit_file(p_d, txt_d)
     manifest['D'] = [{'chunk': cid, 'item': x} for cid, x in d_picked]
 
-    # Track E (~5% of ✓ items)
+    # Track E (~5% of ✓ items, self-contained extract)
     ok_e, _ = parse_checks(OUT_ROOT / 'E/all/run1/coverage.md')
     secs = [x for x in ok_e if x.startswith('sec')]
-    legs = [x for x in ok_e if x.startswith('legend')]
-    surs = [x for x in ok_e if x.startswith('surah')]
-    uis = [x for x in ok_e if x.startswith('ui')]
+    legs = [x for x in ok_e if x.startswith('legend-')]
+    surs = [x for x in ok_e if x.startswith('surah-')]
+    uis = [x for x in ok_e if x.startswith('ui-')]
     chosen_e = pick_even(secs, max(4, round(len(secs) * 0.05))) + \
                pick_even(legs, max(5, round(len(legs) * 0.05))) + \
                pick_even(surs, max(6, round(len(surs) * 0.05))) + \
                pick_even(uis, max(2, round(len(uis) * 0.05)))
     if not chosen_e:
-        chosen_e = ['sec8', 'sec26', 'sec44', 'sec73', 'legend-خ', 'surah-17', 'surah-78', 'ui-App.tsx']
+        chosen_e = ['sec8', 'sec26', 'sec44', 'sec73', 'legend-1', 'surah-17', 'surah-78', 'ui-src/App.tsx']
+
+    titles_txt = (PACK_ROOT / 'E/titles.md').read_text(encoding='utf-8')
+    surahs_txt = (PACK_ROOT / 'E/surahs.md').read_text(encoding='utf-8')
+    legend_txt = (PACK_ROOT / 'legend.md').read_text(encoding='utf-8')
+    ui_txt = (PACK_ROOT / 'E/ui-strings.md').read_text(encoding='utf-8')
+
     e_lines = [
-        '# Phase 3 Audit Pack — Track E (~5% sample of ✓ items)',
-        '',
-        'Re-check the following items independently against `pack/E/titles.md`, `pack/E/surahs.md`, `pack/E/ui-strings.md`, `pack/legend.md`, and the corresponding PDF page PNGs:',
+        '# Phase 3 Audit Pack — Track E (~5% sample of ✓ items, self-contained)',
         '',
     ]
     for item in chosen_e:
-        e_lines.append(f'- `{item}`')
-    (AUDIT_PACK / 'E.md').write_text('\n'.join(e_lines) + '\n', encoding='utf-8')
+        e_lines.append(f"## Item `{item}`")
+        if item.startswith('sec'):
+            sid = item[3:]
+            m = re.search(rf'^\| {re.escape(sid)} \|.*$', titles_txt, re.M)
+            e_lines.append(m.group(0) if m else f'*(not found in titles.md)*')
+        elif item.startswith('legend-'):
+            lnum = item.split('-', 1)[1]
+            m = re.search(rf'^\| {re.escape(lnum)} \|.*$', legend_txt, re.M)
+            e_lines.append(m.group(0) if m else f'*(check pack/legend.md row {lnum})*')
+        elif item.startswith('surah-'):
+            snum = item.split('-', 1)[1]
+            m = re.search(rf'^\| {re.escape(snum)} \|.*$', surahs_txt, re.M)
+            e_lines.append(m.group(0) if m else f'*(not found in surahs.md)*')
+        elif item.startswith('ui-'):
+            fname = item[3:]
+            m = re.search(rf'^## `{re.escape(fname)}`.*?(?=^## `|\Z)', ui_txt, re.M | re.S)
+            e_lines.append(m.group(0).strip() if m else f'*(no Arabic strings in {fname})*')
+        e_lines.append('')
+    txt_e = '\n'.join(e_lines) + '\n'
+    p_e = AUDIT_PACK / 'E.md'
+    p_e.write_text(txt_e, encoding='utf-8')
+    part_map['E'] = split_audit_file(p_e, txt_e)
     manifest['E'] = [{'chunk': 'all', 'item': x} for x in chosen_e]
 
-    (AUDIT_PACK / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+    (AUDIT_PACK / 'manifest.json').write_text(json.dumps({'items': manifest, 'parts': part_map}, ensure_ascii=False, indent=2), encoding='utf-8')
     for tr, lst in manifest.items():
-        print(f'Audit Track {tr}: {len(lst)} items selected.')
+        print(f'Audit Track {tr}: {len(lst)} items selected across {len(part_map[tr])} part file(s).')
 
 
 if __name__ == '__main__':

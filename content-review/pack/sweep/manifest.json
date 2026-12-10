@@ -1,0 +1,33 @@
+{
+  "total_merged_findings": 1913,
+  "active_unique_digest_items": 1568,
+  "added_from_rerun": {
+    "C-c11": 10,
+    "D-c01": 54,
+    "D-c02": 48,
+    "D-c03": 53,
+    "E-all": 15
+  },
+  "added_from_audit": {
+    "E": 1
+  },
+  "digest_parts": [
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part1.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part2.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part3.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part4.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part5.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part6.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part7.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part8.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part9.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part10.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part11.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part12.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part13.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part14.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part15.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part16.md",
+    "/Users/faris/Documents/WebProjects/shatibiahReader/content-review/pack/sweep/digest_part17.md"
+  ]
+}

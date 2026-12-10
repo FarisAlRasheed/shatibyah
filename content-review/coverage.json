@@ -1,0 +1,241 @@
+{
+  "tracks": {
+    "A": {
+      "unit": "verses",
+      "total": 1173,
+      "runs": 1,
+      "extra_runs": 0,
+      "reviewed": 1173,
+      "coverage_pct": 100.0,
+      "audit": {
+        "sampled": 59,
+        "missed": 0,
+        "miss_rate_pct": 0.0,
+        "missed_chunks": [],
+        "reruns_completed": []
+      },
+      "findings_raw_rows": 92,
+      "findings_rejected_not_real": 0,
+      "findings_active_rows": 92,
+      "findings_active_unique": 92,
+      "severity_active_unique": {
+        "high": 15,
+        "medium": 46,
+        "low": 31
+      },
+      "severity_active_rows": {
+        "high": 15,
+        "medium": 46,
+        "low": 31
+      }
+    },
+    "B": {
+      "unit": "red_spans (across 1,173 verses + 92 codes)",
+      "total": 2187,
+      "verses_total": 1173,
+      "runs": 2,
+      "extra_runs": 0,
+      "reviewed": 2187,
+      "coverage_pct": 100.0,
+      "audit": {
+        "sampled": 59,
+        "missed": 0,
+        "miss_rate_pct": 0.0,
+        "missed_chunks": [],
+        "reruns_completed": []
+      },
+      "findings_raw_rows": 49,
+      "findings_rejected_not_real": 16,
+      "findings_active_rows": 33,
+      "findings_active_unique": 17,
+      "severity_active_unique": {
+        "high": 12,
+        "medium": 5,
+        "low": 0
+      },
+      "severity_active_rows": {
+        "high": 22,
+        "medium": 11,
+        "low": 0
+      }
+    },
+    "C": {
+      "unit": "green_spans (across 1,173 verses)",
+      "total": 2175,
+      "verses_total": 1173,
+      "runs": 2,
+      "extra_runs": 1,
+      "reviewed": 2175,
+      "coverage_pct": 100.0,
+      "audit": {
+        "sampled": 59,
+        "missed": 1,
+        "miss_rate_pct": 1.69,
+        "missed_chunks": [
+          "c11"
+        ],
+        "reruns_completed": [
+          "c11"
+        ]
+      },
+      "findings_raw_rows": 799,
+      "findings_rejected_not_real": 6,
+      "findings_active_rows": 793,
+      "findings_active_unique": 403,
+      "severity_active_unique": {
+        "high": 245,
+        "medium": 134,
+        "low": 24
+      },
+      "severity_active_rows": {
+        "high": 458,
+        "medium": 292,
+        "low": 43
+      }
+    },
+    "D": {
+      "unit": "wafi_blocks",
+      "total": 769,
+      "runs": 1,
+      "extra_runs": 3,
+      "reviewed": 769,
+      "coverage_pct": 100.0,
+      "audit": {
+        "sampled": 28,
+        "missed": 3,
+        "miss_rate_pct": 10.71,
+        "missed_chunks": [
+          "c01",
+          "c02",
+          "c03"
+        ],
+        "reruns_completed": [
+          "c01",
+          "c02",
+          "c03"
+        ]
+      },
+      "findings_raw_rows": 924,
+      "findings_rejected_not_real": 0,
+      "findings_active_rows": 924,
+      "findings_active_unique": 924,
+      "severity_active_unique": {
+        "high": 167,
+        "medium": 269,
+        "low": 488
+      },
+      "severity_active_rows": {
+        "high": 167,
+        "medium": 269,
+        "low": 488
+      }
+    },
+    "E": {
+      "unit": "metadata_and_ui_items (79 sections + 92 codes + 114 surahs + 37 UI files)",
+      "total": 322,
+      "runs": 1,
+      "extra_runs": 1,
+      "reviewed": 322,
+      "coverage_pct": 100.0,
+      "audit": {
+        "sampled": 17,
+        "missed": 1,
+        "miss_rate_pct": 5.88,
+        "missed_chunks": [
+          "all"
+        ],
+        "reruns_completed": [
+          "all"
+        ]
+      },
+      "findings_raw_rows": 28,
+      "findings_rejected_not_real": 0,
+      "findings_active_rows": 28,
+      "findings_active_unique": 28,
+      "severity_active_unique": {
+        "high": 2,
+        "medium": 8,
+        "low": 18
+      },
+      "severity_active_rows": {
+        "high": 2,
+        "medium": 8,
+        "low": 18
+      }
+    },
+    "F": {
+      "unit": "audio_clips (across 77 mp3 files)",
+      "total": 1173,
+      "audio_files": 77,
+      "runs": 1,
+      "extra_runs": 0,
+      "reviewed": 1173,
+      "coverage_pct": 100.0,
+      "audit": {
+        "sampled": 59,
+        "missed": 0,
+        "miss_rate_pct": 0.0,
+        "missed_chunks": [],
+        "reruns_completed": []
+      },
+      "findings_raw_rows": 21,
+      "findings_rejected_not_real": 0,
+      "findings_active_rows": 21,
+      "findings_active_unique": 21,
+      "severity_active_unique": {
+        "high": 10,
+        "medium": 11,
+        "low": 0
+      },
+      "severity_active_rows": {
+        "high": 10,
+        "medium": 11,
+        "low": 0
+      }
+    }
+  },
+  "totals": {
+    "phase2_runs": 85,
+    "audit_runs": 6,
+    "audit_rerun_runs": 5,
+    "tiebreak_slices": 32,
+    "sweep_runs": 1,
+    "total_agent_runs": 129,
+    "findings_raw_rows": 1913,
+    "findings_rejected_not_real": 22,
+    "findings_active_unique": 1485,
+    "severity_active_unique": {
+      "medium": 473,
+      "low": 561,
+      "high": 451
+    },
+    "sweep_groups": 30,
+    "sweep_grouped_unique_ids": 1418
+  },
+  "tiebreak": {
+    "B": {
+      "agreed": 0,
+      "disagreed": 28
+    },
+    "C": {
+      "agreed": 149,
+      "disagreed": 250
+    },
+    "verdict_counts": {
+      "real": 258,
+      "not-real": 17,
+      "can't-tell": 3
+    },
+    "by_track": {
+      "B": {
+        "can't-tell": 3,
+        "real": 14,
+        "not-real": 11
+      },
+      "C": {
+        "real": 244,
+        "not-real": 6
+      }
+    }
+  }
+}

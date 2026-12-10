@@ -1,0 +1,11 @@
+468:G1 ✓ (real)
+476:G0 ✓ (not-real)
+476:G1 ✓ (real)
+485:G0 ✓ (real)
+486:G2 ✓ (not-real)
+490:G1 ✓ (real)
+497:G0 ✓ (real)
+497:G1 ✓ (real)
+503:G0 ✓ (real)
+504:G1 ✓ (not-real)
+reached 10 of 10

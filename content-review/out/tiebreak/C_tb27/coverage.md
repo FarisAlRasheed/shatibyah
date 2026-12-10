@@ -1,0 +1,11 @@
+982:G2 ✓ (real)
+984:G0 ✓ (real)
+985:G0 ✓ (real)
+992:G0 ✓ (real)
+994:G5 ✓ (real)
+997:G0 ✓ (real)
+1062:G3 ✓ (real)
+1062:G4 ✓ (real)
+1077:G1 ✓ (real)
+1077:G2 ✓ (real)
+reached 10 of 10

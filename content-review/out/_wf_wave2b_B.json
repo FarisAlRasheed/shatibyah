@@ -1,0 +1,32 @@
+[
+  {
+    "key": "B-c08-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track B independent review of chunk c08 (verses 632–737, 271 red spans across PDF pages p098–p111) and legend.md: 0 findings. All 271 red spans match the PDF red ink extent, decode accurately per legend.md, and are confirmed as reader codes by Wafi Compact (including verse 692 R1 «عَ» inside «وَعَلاَ» where «وَ» is black in p105.png). Wrote empty findings.jsonl and coverage.md (reached 737 of 737)."
+  },
+  {
+    "key": "B-c09-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track B review of chunk c09 (verses 738–829, PDF pp. 112–124, 240 red spans) and all 92 entries in legend.md. Found 2 issues, both in verse 777b (p.116): (1) B-777-b-- (missing-span, high): missing red span on «لِ» in «لِسَانٌ» (code «ل» for هشام), printed in red on p.116 and confirmed by الوافي (p.295); (2) B-777-b-R4 (span-extent, medium): R4 covers «دَلَا» (38:43) instead of just «دَ» (38:40), whereas p.116 prints only «دَ» in red. Wrote findings.jsonl and coverage.md (reached 829 of 829) under content-review/out/B/c09/run2/."
+  },
+  {
+    "key": "B-c10-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track B review for chunk c10 (verses 830–944, PDF pp. 125–141) and legend.md, run2. Checked all 115 verses (282 red spans) against rendered PDF pages p125.png–p141.png and Wafi Compact commentary. Logged 1 finding (B-863-a-R1, extra-span relative to p.129 where initial «ا» of «الدَّهْرَ» is printed in black ink, though Wafi p.317 confirms «ا» is the رمز for نافع) in findings.jsonl and full per-verse coverage (reached 944 of 944) in coverage.md."
+  },
+  {
+    "key": "B-c11-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed independent Track B review of chunk c11 (verses 945–1058, 318 red spans across PDF pp. 142–159) and all 92 entries in legend.md. Zero findings: every red span matches the PDF red ink extent, legend decoding, and Wafi/Qira'at meaning (note: in v.1046b Wafi Compact omits mentioning أبو عمرو for «حُ» in «حُمَّلَا», though both the PDF red ink and Qur'anic Qira'at confirm «حُ» is أبو عمرو alongside حمزة والكسائي «شَ» for 51:46). Wrote empty findings.jsonl and full coverage.md (reached 1058 of 1058) to content-review/out/B/c11/run2/."
+  },
+  {
+    "key": "B-c12-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track B review of chunk c12 (verses 1059–1173, 189 red spans, PDF pages p160–p175, plus 92 legend entries). Wrote 3 findings (all `span-extent` where single-letter code `ل` for هشام covers the `لَا` ligature: `B-1067-b-R5`, `B-1087-a-R1`, `B-1089-b-R4`) to `/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/B/c12/run2/findings.jsonl` and full verse-by-verse coverage (`reached 1173 of 1173`) to `/Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/B/c12/run2/coverage.md`."
+  }
+]

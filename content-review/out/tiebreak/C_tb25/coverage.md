@@ -1,0 +1,12 @@
+910:G2 ✓ (real)
+923:G0 ✓ (real)
+927:G3 ✓ (real)
+939:G1 ✓ (real)
+1002:G0 ✓ (real)
+1009:G3 ✓ (real)
+1013:G0 ✓ (real)
+1018:G2 ✓ (real)
+1019:G3 ✓ (real)
+1029:G1 ✓ (real)
+1040:G2 ✓ (real)
+reached 11 of 11

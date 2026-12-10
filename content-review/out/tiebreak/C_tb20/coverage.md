@@ -1,0 +1,11 @@
+708:G0 ✓ (real)
+713:G1 ✓ (real)
+713:G2 ✓ (real)
+713:G4 ✓ (real)
+720:G0 ✓ (real)
+721:G4 ✓ (real)
+722:G3 ✓ (real)
+723:G3 ✓ (real)
+724:G0 ✓ (real)
+737:G5 ✓ (real)
+reached 10 of 10

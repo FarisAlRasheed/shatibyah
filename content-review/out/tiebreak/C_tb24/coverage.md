@@ -1,0 +1,13 @@
+823:G2 ✓ (real)
+827:G4 ✓ (real)
+851:G3 ✓ (real)
+852:G0 ✓ (real)
+855:G3 ✓ (real)
+867:G0 ✓ (real)
+868:G3 ✓ (real)
+886:G3 ✓ (real)
+886:G4 ✓ (real)
+891:G1 ✓ (not-real)
+897:G2 ✓ (real)
+899:G2 ✓ (real)
+reached 12 of 12

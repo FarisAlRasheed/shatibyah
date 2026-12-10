@@ -1,0 +1,11 @@
+533:G2 ✓ (real)
+535:G1 ✓ (real)
+535:G2 ✓ (real)
+542:G0 ✓ (real)
+544:G1 ✓ (real)
+549:G1 ✓ (real)
+565:G2 ✓ (real)
+568:G1 ✓ (real)
+572:G3 ✓ (real)
+583:G2 ✓ (real)
+reached 10 of 10

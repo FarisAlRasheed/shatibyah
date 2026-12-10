@@ -1,0 +1,12 @@
+385:R5 ✓ (not-real)
+392:R5 ✓ (real)
+392:b:missing-span:- ✓ (real)
+480:R1 ✓ (real)
+621:R2 ✓ (real)
+777:R4 ✓ (real)
+777:b:missing-span:- ✓ (real)
+863:R1 ✓ (not-real)
+1046:R4 ✓ (real)
+1067:R5 ✓ (real)
+1068:R2 ✓ (not-real)
+reached 11 of 11

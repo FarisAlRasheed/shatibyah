@@ -1,0 +1,337 @@
+# Track E — Arabic UI Strings in `src/*.tsx` (and `src/*.ts` with Arabic text)
+
+Check spelling, grammar, and religious/educational wording only (not code style).
+
+Total lines with Arabic across `src/`: 651
+
+## `src/App.tsx` (31 lines)
+- `src/App.tsx:47`: `| 'look' // the «أ» appearance panel`
+- `src/App.tsx:48`: `| 'index' // الفهرس, over the reader`
+- `src/App.tsx:54`: `// The tab bar. «أ» (المظهر) sits between the first two: it opens a panel over the reader, not a screen.`
+- `src/App.tsx:56`: `['read', 'القراءة', BookOpen],`
+- `src/App.tsx:57`: `['plan', 'الحفظ', GraduationCap],`
+- `src/App.tsx:58`: `['settings', 'الإعدادات', SettingsIcon],`
+- `src/App.tsx:123`: `const SCOPE_LABEL: Record<RepeatSettings['scope'], string> = { verse: 'تكرار البيت', range: 'تكرار النطاق', section: 'تكرار الباب', all: 'تكرار المتن' }`
+- `src/App.tsx:179`: `// Where the reader was before a jump, for the «رجوع» pill.`
+- `src/App.tsx:342`: `/** Go to verse n. `keepBack` leaves an existing «رجوع» place alone (stepping through search matches). */`
+- `src/App.tsx:355`: `// The «رجوع» place is dropped once the reader has moved well away from where the jump landed.`
+- `src/App.tsx:451`: `if (error) return <div className="center-msg">تعذّر تحميل البيانات: {error}</div>`
+- `src/App.tsx:452`: `if (!manifest || !edition) return <div className="center-msg">جارٍ التحميل…</div>`
+- `src/App.tsx:461`: `/** «أتقنته» / «لم أتقنه» for a verse, from memorization mode or a test. */`
+- `src/App.tsx:469`: `// «لم أتقنه» marks the verse as weak, for the memorization map and the review list.`
+- `src/App.tsx:575`: `? { verse: 'قراءة البيت', range: 'قراءة النطاق', section: 'قراءة الباب', all: 'قراءة المتن' }[repeat.scope]`
+- `src/App.tsx:578`: `? `تكرار تراكمي · المرحلة ${toArabicDigits(play.stage + 1)} من ${toArabicDigits(play.stages)}``
+- `src/App.tsx:581`: `? 'قراءة البيت'`
+- `src/App.tsx:582`: `: `تكرار البيت ×${times(play.verseTimes)}``
+- `src/App.tsx:584`: `? 'قراءة متصلة'`
+- `src/App.tsx:585`: `: `${toArabicDigits(play.total)} أبيات · كل بيت ×${times(play.verseTimes)}${play.rangeTimes !== 1 ? ` · الدورة ×${times(play.rangeTimes)}` : ''}``
+- `src/App.tsx:593`: `<Drawer label="الفهرس" onClose={close}>`
+- `src/App.tsx:767`: `<button className="icon-btn" onClick={openFind} aria-label="البحث">`
+- `src/App.tsx:786`: `aria-label={curtainOn ? 'إظهار الأشطر' : 'ستارة التسميع'}`
+- `src/App.tsx:791`: `<button className="icon-btn" onClick={() => setPanel('index')} aria-label="الفهرس">`
+- `src/App.tsx:842`: `<Undo2 size={15} /> رجوع إلى البيت {toArabicDigits(back)}`
+- `src/App.tsx:844`: `<button className="x" onClick={() => setBack(null)} aria-label="إخفاء">`
+- `src/App.tsx:968`: `<LocateFixed size={16} /> العودة إلى البيت المقروء`
+- `src/App.tsx:987`: `<div className="no-audio">لا توجد قراءة مسجّلة لهذه النسخة بعد.</div>`
+- `src/App.tsx:997`: `<button className={panel === 'look' ? 'on' : ''} onClick={openLook} aria-label="المظهر والخط">`
+- `src/App.tsx:999`: `أ`
+- `src/App.tsx:1001`: `<span>المظهر</span>`
+
+## `src/AppIconGroup.tsx` (5 lines)
+- `src/AppIconGroup.tsx:6`: `* الإعدادات ← أيقونة التطبيق: pick the home-screen icon. Shown only in the iOS app.`
+- `src/AppIconGroup.tsx:35`: `<h2 className="group-title">أيقونة التطبيق</h2>`
+- `src/AppIconGroup.tsx:36`: `<div className="group icon-picker" role="radiogroup" aria-label="أيقونة التطبيق">`
+- `src/AppIconGroup.tsx:42`: `<span>تلقائي</span>`
+- `src/AppIconGroup.tsx:56`: `{error ? 'تعذّر تغيير الأيقونة، حاول مرة أخرى.' : '«تلقائي» أخضر على عاجي في الوضع الفاتح، وذهبي على أخضر في الوضع الداكن.'}`
+
+## `src/BackupGroup.tsx` (27 lines)
+- `src/BackupGroup.tsx:14`: `/** «٣ ملاحظات»-style count lines for what a backup holds. */`
+- `src/BackupGroup.tsx:19`: `n(s.notes, 'الملاحظات'),`
+- `src/BackupGroup.tsx:20`: `n(s.bookmarks, 'العلامات'),`
+- `src/BackupGroup.tsx:21`: `n(s.mastered, 'الأبيات المتقَنة'),`
+- `src/BackupGroup.tsx:22`: `n(s.weak, 'الأبيات الضعيفة'),`
+- `src/BackupGroup.tsx:23`: `n(s.sessions, 'جلسات التسميع'),`
+- `src/BackupGroup.tsx:24`: `n(s.sketches, 'الرسوم'),`
+- `src/BackupGroup.tsx:25`: `n(s.highlights, 'تظليلات الشرح'),`
+- `src/BackupGroup.tsx:26`: `s.plan ? 'خطة الحفظ وسجلّها' : null,`
+- `src/BackupGroup.tsx:27`: `s.settings ? 'الإعدادات' : null,`
+- `src/BackupGroup.tsx:31`: `/** الإعدادات ← النسخ الاحتياطي: save everything to a file, and bring a file back (replace or merge). */`
+- `src/BackupGroup.tsx:46`: `setErr(`تعذّر حفظ النسخة: ${e instanceof Error ? e.message : e}`)`
+- `src/BackupGroup.tsx:67`: `setErr(`تعذّرت الاستعادة: ${e instanceof Error ? e.message : e}`)`
+- `src/BackupGroup.tsx:75`: `<h2 className="group-title">النسخ الاحتياطي</h2>`
+- `src/BackupGroup.tsx:78`: `<p>ملاحظاتك وعلاماتك وتقدّمك في الحفظ وخطتك محفوظة على هذا الجهاز فقط. احفظ نسخة منها في ملف لتستعيدها إن حُذفت أو لتنقلها إلى جهاز آخر.</p>`
+- `src/BackupGroup.tsx:80`: `{info.at ? `آخر نسخة: ${formatDate(info.at)}` : 'لم تُحفظ نسخة بعد.'}`
+- `src/BackupGroup.tsx:81`: `{overdue && info.at > 0 && ` · مضى أكثر من ${toArabicDigits(REMIND_DAYS)} يومًا`}`
+- `src/BackupGroup.tsx:85`: `<Download size={18} /> حفظ نسخة`
+- `src/BackupGroup.tsx:88`: `<Upload size={18} /> استعادة`
+- `src/BackupGroup.tsx:105`: `<div className="backup-info" role="group" aria-label="استعادة النسخة">`
+- `src/BackupGroup.tsx:107`: `<strong>{picked.at ? `نسخة ${formatDate(picked.at)}` : 'نسخة احتياطية'}</strong>`
+- `src/BackupGroup.tsx:116`: `<p className="muted">هذه النسخة فارغة.</p>`
+- `src/BackupGroup.tsx:119`: `«دمج» يضيف ما في النسخة إلى ما على هذا الجهاز ولا يحذف شيئًا، وتبقى خطتك وإعداداتك الحالية. «استبدال» يحذف ما على هذا الجهاز ويضع`
+- `src/BackupGroup.tsx:120`: `النسخة مكانه.`
+- `src/BackupGroup.tsx:124`: `دمج`
+- `src/BackupGroup.tsx:127`: `استبدال`
+- `src/BackupGroup.tsx:130`: `إلغاء`
+
+## `src/ErrorBoundary.tsx` (4 lines)
+- `src/ErrorBoundary.tsx:16`: `<h1>حدث خطأ غير متوقع</h1>`
+- `src/ErrorBoundary.tsx:17`: `<p className="muted">ملاحظاتك وعلاماتك محفوظة على الجهاز. أعد فتح التطبيق للمتابعة.</p>`
+- `src/ErrorBoundary.tsx:20`: `إعادة التحميل`
+- `src/ErrorBoundary.tsx:23`: `المحاولة مرة أخرى`
+
+## `src/Explain.tsx` (35 lines)
+- `src/Explain.tsx:1`: `// The explanation (الشرح) panel, EXPLANATION-PLAN A: a bottom sheet with three heights on a phone that`
+- `src/Explain.tsx:25`: `['ui', 'حديث', 'var(--ui-font)'],`
+- `src/Explain.tsx:26`: `['naskh', 'نسخ', "'Noto Naskh Arabic', serif"],`
+- `src/Explain.tsx:27`: `['amiri', 'أميري', "'Amiri', serif"],`
+- `src/Explain.tsx:28`: `['scheherazade', 'شهرزاد', "'Scheherazade New', serif"],`
+- `src/Explain.tsx:45`: `from === to ? `البيت ${toArabicDigits(from)}` : `الأبيات ${toArabicDigits(from)} – ${toArabicDigits(to)}``
+- `src/Explain.tsx:46`: `/** «الوافي» from «الوافي في شرح الشاطبية». */`
+- `src/Explain.tsx:47`: `const shortName = (name: string) => name.split(' في ')[0]`
+- `src/Explain.tsx:159`: `<ChevronDown size={16} className={introOpen ? 'up' : ''} /> تمهيد الباب`
+- `src/Explain.tsx:173`: `{group.blocks.length > 1 && <h4>شرح {verses(b.from, b.to)}</h4>}`
+- `src/Explain.tsx:358`: `aria-label="تغيير ارتفاع الشرح"`
+- `src/Explain.tsx:365`: `<div className="ex-chips" role="tablist" aria-label="كتب الشرح">`
+- `src/Explain.tsx:379`: `<button className={`icon-btn ex-close${tools ? ' on' : ''}`} onClick={() => setTools((x) => !x)} aria-label="مظهر الشرح" aria-expanded={tools}>`
+- `src/Explain.tsx:382`: `<button className="icon-btn ex-close" onClick={onClose} aria-label="إغلاق الشرح">`
+- `src/Explain.tsx:386`: `<p className="ex-title">{group ? `شرح ${verses(group.from, group.to)}` : at ? `البيت ${toArabicDigits(target.n)}` : ' '}</p>`
+- `src/Explain.tsx:390`: `<button onClick={() => size(-1)} disabled={p.look.size <= EX_SIZE.min} aria-label="تصغير الخط">`
+- `src/Explain.tsx:391`: `أ−`
+- `src/Explain.tsx:394`: `<button onClick={() => size(1)} disabled={p.look.size >= EX_SIZE.max} aria-label="تكبير الخط">`
+- `src/Explain.tsx:395`: `أ+`
+- `src/Explain.tsx:398`: `<button onClick={() => line(-0.15)} disabled={p.look.line <= EX_LINE.min} aria-label="تقريب الأسطر">`
+- `src/Explain.tsx:401`: `<button onClick={() => line(0.15)} disabled={p.look.line >= EX_LINE.max} aria-label="تبعيد الأسطر">`
+- `src/Explain.tsx:427`: `<p className="muted">تعذّر تحميل الشرح.</p>`
+- `src/Explain.tsx:429`: `<p className="muted">جارٍ التحميل…</p>`
+- `src/Explain.tsx:431`: `<p className="muted">لا يوجد شرح لهذا البيت في هذا الكتاب.</p>`
+- `src/Explain.tsx:438`: `<span className="ex-hlbar-label">{opened ? 'التظليل' : 'تظليل'}</span>`
+- `src/Explain.tsx:444`: `aria-label={`لون ${toArabicDigits(i + 1)}`}`
+- `src/Explain.tsx:451`: `<button className={`ex-hl-btn${noting || opened.note ? ' on' : ''}`} onClick={() => setNoting((x) => !x)} aria-label="ملاحظة على التظليل" aria-expanded={noting}>`
+- `src/Explain.tsx:456`: `aria-label="حذف التظليل"`
+- `src/Explain.tsx:464`: `<button className="ex-hl-btn" aria-label="إغلاق" onClick={() => setOpenHl(null)}>`
+- `src/Explain.tsx:472`: `placeholder="ملاحظة على هذا التظليل"`
+- `src/Explain.tsx:483`: `<ChevronRight size={18} /> السابق`
+- `src/Explain.tsx:485`: `<span className="ex-page">{pages.length ? `ص ${pages.map((x) => toArabicDigits(x)).join('، ')}` : ''}</span>`
+- `src/Explain.tsx:487`: `التالي <ChevronLeft size={18} />`
+- `src/Explain.tsx:495`: `<aside className="side-panel ex-side" aria-label="الشرح">`
+- `src/Explain.tsx:502`: `aria-label="الشرح"`
+
+## `src/Find.tsx` (10 lines)
+- `src/Find.tsx:91`: `placeholder="كلمة، أو رقم بيت، أو اسم باب"`
+- `src/Find.tsx:105`: `{p.find.at >= 0 ? `${toArabicDigits(p.find.at + 1)} من ${toArabicDigits(n)}` : toArabicDigits(n)}`
+- `src/Find.tsx:109`: `<button className="icon-btn" onClick={() => p.onStep(-1)} disabled={!n} aria-label="النتيجة السابقة">`
+- `src/Find.tsx:112`: `<button className="icon-btn" onClick={() => p.onStep(1)} disabled={!n} aria-label="النتيجة التالية">`
+- `src/Find.tsx:115`: `<button className="icon-btn" onClick={p.onClose} aria-label="إغلاق البحث">`
+- `src/Find.tsx:139`: `البيت {toArabicDigits(badNumber)} غير موجود في هذه النسخة{p.edition.partial ? ' التجريبية' : ''}.`
+- `src/Find.tsx:142`: `{sections.length > 0 && <h2 className="group-title">الأبواب</h2>}`
+- `src/Find.tsx:156`: `{verses.length > LIST_MAX ? ` · أول ${toArabicDigits(LIST_MAX)}` : ''}`
+- `src/Find.tsx:164`: `{re && !sections.length && !verses.length && <Empty icon={<SearchX size={26} />}>لا نتائج لـ«{query}».</Empty>}`
+- `src/Find.tsx:165`: `{!query && <Empty icon={<Search size={26} />}>ابحث دون تشكيل، مثل: وانجلى، أو اكتب رقم البيت.</Empty>}`
+
+## `src/Listener.tsx` (44 lines)
+- `src/Listener.tsx:26`: `const rangeLabel = (r: Range) => (r.from === r.to ? `البيت ${ar(r.from)}` : `الأبيات ${ar(r.from)}–${ar(r.to)}`)`
+- `src/Listener.tsx:27`: `const slipsLabel = (n: number) => (n === 0 ? 'بلا أخطاء' : n === 1 ? 'خطأ واحد' : n === 2 ? 'خطآن' : n <= 10 ? `${ar(n)} أخطاء` : `${ar(n)} خطأً`)`
+- `src/Listener.tsx:28`: `const versesWord = (n: number) => (n === 1 ? 'بيت واحد' : n === 2 ? 'بيتان' : n <= 10 ? `${ar(n)} أبيات` : `${ar(n)} بيتًا`)`
+- `src/Listener.tsx:31`: `/** The row in الحفظ (inside the «الاختبار والتسميع» group). */`
+- `src/Listener.tsx:37`: `التسميع على مستمع`
+- `src/Listener.tsx:39`: `يمسك المستمع الجهاز ويلمس كل كلمة أخطأت فيها{sessions > 0 ? ` · ${sessions === 1 ? 'جلسة واحدة محفوظة' : `${ar(sessions)} جلسات محفوظة`}` : ''}`
+- `src/Listener.tsx:86`: `/** The verse the reader is on: its باب is the range offered first. */`
+- `src/Listener.tsx:133`: `<div className="listener run" role="dialog" aria-label="التسميع">`
+- `src/Listener.tsx:140`: `<Check size={18} /> إنهاء`
+- `src/Listener.tsx:148`: `<footer className="lis-types" role="radiogroup" aria-label="نوع الخطأ">`
+- `src/Listener.tsx:169`: `<div className="listener" role="dialog" aria-label="تقرير التسميع">`
+- `src/Listener.tsx:171`: `<button className="icon-btn" onClick={() => (stage.fresh ? p.onClose() : setStage({ at: 'setup' }))} aria-label="إغلاق">`
+- `src/Listener.tsx:175`: `تقرير التسميع`
+- `src/Listener.tsx:180`: `<button className="icon-btn" onClick={() => setConfirmDelete(s.id)} aria-label="حذف الجلسة">`
+- `src/Listener.tsx:187`: `<span>حذف هذه الجلسة وعلاماتها من النص؟</span>`
+- `src/Listener.tsx:189`: `حذف`
+- `src/Listener.tsx:192`: `إلغاء`
+- `src/Listener.tsx:199`: `{slipped.length === 0 ? `${versesWord(total)} دون خطأ` : `في ${slipped.length === 2 ? 'بيتين' : versesWord(slipped.length)} من أصل ${ar(total)}`}`
+- `src/Listener.tsx:221`: `<Repeat size={18} /> تكرار أبيات الأخطاء`
+- `src/Listener.tsx:225`: `تم`
+- `src/Listener.tsx:245`: `<div className="listener" role="dialog" aria-label="التسميع على مستمع">`
+- `src/Listener.tsx:247`: `<button className="icon-btn" onClick={p.onClose} aria-label="إغلاق">`
+- `src/Listener.tsx:250`: `<span className="lis-title">التسميع على مستمع</span>`
+- `src/Listener.tsx:254`: `<p className="muted lis-hint">اختر الأبيات، ثم أعطِ الجهاز للمستمع. يلمس المستمع كل كلمة أخطأت فيها بعد أن يختار نوع الخطأ من أسفل الشاشة.</p>`
+- `src/Listener.tsx:255`: `<h2 className="group-title">الأبيات</h2>`
+- `src/Listener.tsx:258`: `{field('من البيت', from, setFrom)}`
+- `src/Listener.tsx:259`: `{field('إلى البيت', to, setTo)}`
+- `src/Listener.tsx:262`: `<span>الباب</span>`
+- `src/Listener.tsx:280`: `<span className="list-main">ورد اليوم</span>`
+- `src/Listener.tsx:287`: `اختر أبياتًا بين {ar(all.from)} و{ar(all.to)}، والبداية قبل النهاية.`
+- `src/Listener.tsx:291`: `ابدأ التسميع{valid ? ` · ${versesWord(b - a + 1)}` : ''}`
+- `src/Listener.tsx:296`: `<h2 className="group-title">الجلسات السابقة</h2>`
+- `src/Listener.tsx:318`: `/** الإعدادات ← التسميع: marks in the reader, and the user's own slip types (name and colour). */`
+- `src/Listener.tsx:332`: `p.setTypes([...types, { id: newTypeId(types), name: 'نوع جديد', color }])`
+- `src/Listener.tsx:336`: `<h2 className="group-title">التسميع</h2>`
+- `src/Listener.tsx:340`: `إظهار أخطاء التسميع في النص`
+- `src/Listener.tsx:341`: `<small className="muted">تبقى الكلمات التي أخطأت فيها ملوّنة في صفحة القراءة</small>`
+- `src/Listener.tsx:348`: `مسح علامات الأخطاء من النص`
+- `src/Listener.tsx:349`: `<small className="muted">تبقى الجلسات وتقاريرها محفوظة في الحفظ</small>`
+- `src/Listener.tsx:354`: `<h2 className="group-title">أنواع الأخطاء</h2>`
+- `src/Listener.tsx:358`: `<input type="color" value={t.color} aria-label={`لون «${t.name}»`} onChange={(e) => edit(t.id, { color: e.target.value })} />`
+- `src/Listener.tsx:359`: `<input type="text" value={t.name} maxLength={24} aria-label="اسم النوع" onChange={(e) => edit(t.id, { name: e.target.value })} />`
+- `src/Listener.tsx:360`: `<button className="icon-btn" aria-label={`حذف «${t.name}»`} disabled={types.length <= 1} onClick={() => p.setTypes(types.filter((x) => x.id !== t.id))}>`
+- `src/Listener.tsx:367`: `<span className="list-main">إضافة نوع</span>`
+
+## `src/Look.tsx` (18 lines)
+- `src/Look.tsx:1`: `// The «أ» panel: every choice about how the verses look, with real verses above the controls`
+- `src/Look.tsx:14`: `['auto', 'تلقائي'],`
+- `src/Look.tsx:15`: `['side', 'متقابلان'],`
+- `src/Look.tsx:16`: `['stack', 'متتابعان'],`
+- `src/Look.tsx:19`: `['circle', 'دائرة'],`
+- `src/Look.tsx:20`: `['plain', 'رقم فقط'],`
+- `src/Look.tsx:24`: `/** What «استعادة الافتراضي» puts back (the look only; edition, reciter and extras are kept). */`
+- `src/Look.tsx:56`: `title="المظهر"`
+- `src/Look.tsx:77`: `<span>حجم الخط</span>`
+- `src/Look.tsx:79`: `<button disabled={size <= limits.min} onClick={() => set({ fontSize: Math.max(limits.min, size - 1) })} aria-label="تصغير الخط">`
+- `src/Look.tsx:83`: `<button disabled={size >= limits.max} onClick={() => set({ fontSize: Math.min(limits.max, size + 1) })} aria-label="تكبير الخط">`
+- `src/Look.tsx:88`: `<p className="field-note">يمكنك أيضًا تكبير الأبيات وتصغيرها بإصبعين على الصفحة.</p>`
+- `src/Look.tsx:90`: `<span>تباعد الأسطر</span>`
+- `src/Look.tsx:106`: `<span>ترتيب الشطرين</span>`
+- `src/Look.tsx:117`: `توحيد عرض الأشطر`
+- `src/Look.tsx:118`: `<small className="muted">تُمدّ الأشطر القصيرة بالكشيدة لتستوي الحواف كما في المطبوع</small>`
+- `src/Look.tsx:123`: `<span>رقم البيت</span>`
+- `src/Look.tsx:141`: `<RotateCcw size={18} /> استعادة الافتراضي`
+
+## `src/MemMap.tsx` (13 lines)
+- `src/MemMap.tsx:15`: `mastered: 'متقَن',`
+- `src/MemMap.tsx:16`: `progress: 'قيد الحفظ',`
+- `src/MemMap.tsx:17`: `weak: 'ضعيف',`
+- `src/MemMap.tsx:18`: `none: 'لم يُبدأ',`
+- `src/MemMap.tsx:47`: `if (rest.length) chapters.push({ title: 'أبيات أخرى', from: rest[0], to: rest[rest.length - 1], verses: rest })`
+- `src/MemMap.tsx:121`: `<strong>{ar(counts.mastered)}</strong> متقَن`
+- `src/MemMap.tsx:124`: `<strong>{ar(counts.progress)}</strong> قيد الحفظ`
+- `src/MemMap.tsx:127`: `<strong>{ar(counts.weak)}</strong> ضعيف`
+- `src/MemMap.tsx:142`: `aria-label="خريطة الحفظ: المس مربعًا لترى بيته، أو استعمل الأسهم"`
+- `src/MemMap.tsx:154`: `<button className="mm-close" onClick={() => select(null)} aria-label="إغلاق">`
+- `src/MemMap.tsx:159`: `<span className="mm-nowrap">البيت {ar(sel)} ·</span>`
+- `src/MemMap.tsx:164`: `انتقال <ChevronLeft size={16} />`
+- `src/MemMap.tsx:181`: `الأبيات {ar(c.from)}–{ar(c.to)}`
+
+## `src/Memorize.tsx` (29 lines)
+- `src/Memorize.tsx:13`: `['none', 'إظهار الكل'],`
+- `src/Memorize.tsx:14`: `['b', 'إخفاء العجز'],`
+- `src/Memorize.tsx:15`: `['all', 'إخفاء البيت'],`
+- `src/Memorize.tsx:37`: `/** Toggle «إخفاء تدريجي». */`
+- `src/Memorize.tsx:40`: `/** Offer «البيت التالي»: a peek at the first word of the next verse (recitation curtain). */`
+- `src/Memorize.tsx:78`: `// «إخفاء تدريجي»: with each repetition more of the verse is veiled; a tap shows it again.`
+- `src/Memorize.tsx:86`: `<div className="memorize" role="dialog" aria-label="وضع الحفظ" ref={swipeRef}>`
+- `src/Memorize.tsx:88`: `<button className="icon-btn" onClick={p.onClose} aria-label="إغلاق">`
+- `src/Memorize.tsx:91`: `<span>{testing ? 'اختبر نفسك' : 'وضع الحفظ'}</span>`
+- `src/Memorize.tsx:95`: `aria-label={testing ? 'إظهار النص' : 'اختبر نفسك'}`
+- `src/Memorize.tsx:112`: `{section?.title} · البيت {toArabicDigits(p.verse)}`
+- `src/Memorize.tsx:121`: `{hideA ? <HiddenHalf label="اضغط لإظهار الصدر" /> : <p>{half('a')}</p>}`
+- `src/Memorize.tsx:122`: `{hideB ? <HiddenHalf label={hideA ? 'والعجز' : 'اضغط لإظهار العجز'} /> : <p>{half('b')}</p>}`
+- `src/Memorize.tsx:129`: `البيت التالي يبدأ بـ <span className="verse-text">«{next.a.trim().split(/\s+/)[0]} …»</span>`
+- `src/Memorize.tsx:133`: `<Eye size={16} /> البيت التالي`
+- `src/Memorize.tsx:148`: `<RotateCcw size={18} /> لم أتقنه`
+- `src/Memorize.tsx:151`: `<Check size={18} /> أتقنته`
+- `src/Memorize.tsx:161`: `<span>المرة</span>`
+- `src/Memorize.tsx:169`: `<span>الدورة</span>`
+- `src/Memorize.tsx:178`: `<span>البيت</span>`
+- `src/Memorize.tsx:187`: `<span>المرحلة</span>`
+- `src/Memorize.tsx:201`: `<button className="icon-btn" onClick={() => p.onStep(-1)} aria-label="البيت السابق">`
+- `src/Memorize.tsx:204`: `<button className="play-big" onClick={p.onPlay} disabled={!p.canPlay} aria-label={playing ? 'إيقاف مؤقت' : 'تشغيل'}>`
+- `src/Memorize.tsx:207`: `<button className="icon-btn" onClick={() => p.onStep(1)} aria-label="البيت التالي">`
+- `src/Memorize.tsx:215`: `<span>التكرار</span>`
+- `src/Memorize.tsx:219`: `<span>السرعة</span>`
+- `src/Memorize.tsx:223`: `<span>{p.repeat.echo ? 'مهلة البيت' : `مهلة ${toArabicDigits(p.repeat.pause)}ث`}</span>`
+- `src/Memorize.tsx:227`: `<span>تدريجي</span>`
+- `src/Memorize.tsx:231`: `<span>إيقاف</span>`
+
+## `src/MiniPlayer.tsx` (7 lines)
+- `src/MiniPlayer.tsx:12`: `/** Short label for the repeat chip, e.g. «×٣». */`
+- `src/MiniPlayer.tsx:53`: `<button className="mini-main" onClick={p.onOpen} aria-label="فتح وضع الحفظ">`
+- `src/MiniPlayer.tsx:56`: `<strong>{p.verse != null ? `البيت ${toArabicDigits(p.verse)}` : 'اختر بيتًا للاستماع'}</strong>`
+- `src/MiniPlayer.tsx:58`: `{s.error ? <span className="err">{s.error}</span> : s.status === 'gap' ? 'مهلة…' : `${p.reciterName} · ${p.summary}`}`
+- `src/MiniPlayer.tsx:62`: `<button className="repeat-chip" onClick={p.onRepeat} disabled={!p.ready} aria-label={`التكرار: ${p.summary}`}>`
+- `src/MiniPlayer.tsx:66`: `<button className="icon-btn big" onClick={p.onPlay} disabled={!p.ready} aria-label={playing ? 'إيقاف مؤقت' : 'تشغيل'}>`
+- `src/MiniPlayer.tsx:70`: `<button className="icon-btn big" onClick={p.onStop} aria-label="إيقاف">`
+
+## `src/PlanScreen.tsx` (85 lines)
+- `src/PlanScreen.tsx:1`: `// الحفظ tab: memorization plan builder, today's wird and progress. Track D owns this file (see SWEEP-PLAN.md).`
+- `src/PlanScreen.tsx:31`: `/** Verses marked «لم أتقنه» (for the memorization map). */`
+- `src/PlanScreen.tsx:55`: `const WEEKDAY_SHORT = WEEKDAYS.map((w) => w.replace(/^ال/, ''))`
+- `src/PlanScreen.tsx:63`: `const daysWord = (n: number) => counted(n, 'يوم واحد', 'يومان', 'أيام', 'يومًا')`
+- `src/PlanScreen.tsx:64`: `const versesWord = (n: number) => counted(n, 'بيت واحد', 'بيتان', 'أبيات', 'بيتًا')`
+- `src/PlanScreen.tsx:65`: `const lateWord = (n: number) => (n === 1 ? 'متأخر بيوم' : n === 2 ? 'متأخر بيومين' : `متأخر ${daysWord(n)}`)`
+- `src/PlanScreen.tsx:67`: `const rangeLabel = (r: Range) => (r.from === r.to ? `البيت ${ar(r.from)}` : `الأبيات ${ar(r.from)}–${ar(r.to)}`)`
+- `src/PlanScreen.tsx:112`: `<h1 className="large-title">الحفظ</h1>`
+- `src/PlanScreen.tsx:144`: `<GraduationCap size={20} /> جلسة حفظ حرة`
+- `src/PlanScreen.tsx:175`: `<small>عن الجدول الأصلي</small>`
+- `src/PlanScreen.tsx:178`: `<RotateCcw size={16} /> إعادة الجدولة`
+- `src/PlanScreen.tsx:183`: `<h2 className="group-title">التقدّم</h2>`
+- `src/PlanScreen.tsx:186`: `{ar(done)} <small>من {versesWord(total)}</small>`
+- `src/PlanScreen.tsx:195`: `<small>{streak === 1 ? 'يوم متتالٍ' : 'أيام متتالية'}</small>`
+- `src/PlanScreen.tsx:200`: `<small>{P.isFinished(plan) ? 'تاريخ الختم' : 'الختم المتوقع'}</small>`
+- `src/PlanScreen.tsx:205`: `<small>{plan.perDay === 1 ? 'بيت في اليوم' : 'أبيات في اليوم'}</small>`
+- `src/PlanScreen.tsx:216`: `<h2 className="group-title">الأوراد القادمة</h2>`
+- `src/PlanScreen.tsx:225`: `<small className={late ? 'err' : ''}>{late ? 'متأخر' : date === today ? 'اليوم' : date === P.addDays(today, 1) ? 'غدًا' : dayShort(date)}</small>`
+- `src/PlanScreen.tsx:234`: `<h2 className="group-title">الخطة</h2>`
+- `src/PlanScreen.tsx:237`: `<span>النطاق</span>`
+- `src/PlanScreen.tsx:241`: `<span>أيام الراحة</span>`
+- `src/PlanScreen.tsx:242`: `<small className="muted">{plan.daysOff.length ? plan.daysOff.map((d) => WEEKDAYS[d]).join('، ') : 'لا يوجد'}</small>`
+- `src/PlanScreen.tsx:245`: `<span>المراجعة</span>`
+- `src/PlanScreen.tsx:246`: `<small className="muted">{plan.review ? `آخر ${daysWord(plan.review)}` : 'بلا مراجعة'}</small>`
+- `src/PlanScreen.tsx:250`: `<Pencil size={18} /> تعديل الخطة`
+- `src/PlanScreen.tsx:256`: `<span>حذف الخطة وسجلّها؟</span>`
+- `src/PlanScreen.tsx:259`: `إلغاء`
+- `src/PlanScreen.tsx:262`: `احذف`
+- `src/PlanScreen.tsx:269`: `<Trash2 size={18} /> حذف الخطة`
+- `src/PlanScreen.tsx:280`: `if (s.kind === 'all') return edition.partial ? 'كل المتاح' : 'المتن كاملًا'`
+- `src/PlanScreen.tsx:283`: `return titles.length > 2 ? `${ar(titles.length)} أبواب` : titles.join('، ')`
+- `src/PlanScreen.tsx:299`: `<strong>ختمت الخطة، بارك الله فيك</strong>`
+- `src/PlanScreen.tsx:300`: `<span className="muted">أنهيت {versesWord(P.totalVerses(plan.segments))}. عدّل الخطة لتضيف أبياتًا جديدة.</span>`
+- `src/PlanScreen.tsx:309`: `<Check size={16} /> أنهيت ورد اليوم`
+- `src/PlanScreen.tsx:316`: `<RotateCcw size={16} /> مراجعة {ar(state.review.from)}–{ar(state.review.to)}`
+- `src/PlanScreen.tsx:321`: `<Play size={16} /> الورد التالي`
+- `src/PlanScreen.tsx:327`: `أنهيت الورد التالي أيضًا ({rangeLabel(state.next)})`
+- `src/PlanScreen.tsx:331`: `<Undo2 size={14} /> تراجع`
+- `src/PlanScreen.tsx:342`: `<CalendarCheck size={16} /> تبدأ الخطة {dayLong(plan.start)}`
+- `src/PlanScreen.tsx:346`: `<Coffee size={16} /> اليوم يوم راحة، والورد التالي ينتظرك`
+- `src/PlanScreen.tsx:349`: `<span className="today-kicker">ورد اليوم</span>`
+- `src/PlanScreen.tsx:357`: `<RotateCcw size={14} /> المراجعة: {rangeLabel(review)}`
+- `src/PlanScreen.tsx:362`: `<Play size={18} /> {offDay || notStarted ? 'احفظه الآن' : 'ابدأ ورد اليوم'}`
+- `src/PlanScreen.tsx:366`: `<RotateCcw size={16} /> مراجعة`
+- `src/PlanScreen.tsx:371`: `<Check size={20} /> {offDay || notStarted ? 'أنهيت هذا الورد' : 'أنهيت ورد اليوم'}`
+- `src/PlanScreen.tsx:378`: `done: 'أُنجز',`
+- `src/PlanScreen.tsx:379`: `missed: 'فات',`
+- `src/PlanScreen.tsx:380`: `off: 'راحة',`
+- `src/PlanScreen.tsx:381`: `today: 'اليوم',`
+- `src/PlanScreen.tsx:382`: `future: 'قادم',`
+- `src/PlanScreen.tsx:396`: `<h2 className="group-title">آخر الأسابيع</h2>`
+- `src/PlanScreen.tsx:415`: `<i className="hm-day done" /> أُنجز`
+- `src/PlanScreen.tsx:418`: `<i className="hm-day missed" /> فات`
+- `src/PlanScreen.tsx:421`: `<i className="hm-day off" /> راحة`
+- `src/PlanScreen.tsx:432`: `/** Collapsible «خريطة الحفظ» card; open or closed is remembered on the device. */`
+- `src/PlanScreen.tsx:437`: `<h2 className="group-title">خريطة الحفظ</h2>`
+- `src/PlanScreen.tsx:441`: `<Grid3x3 size={18} /> {ui.open ? 'إخفاء الخريطة' : 'عرض الخريطة'}`
+- `src/PlanScreen.tsx:495`: `{plan ? 'عدّل خطتك. ما أنهيته يبقى محفوظًا، ويُعاد حساب الجدول من اليوم.' : 'ضع خطة حفظ بورد يومي، وتابع تقدّمك يومًا بيوم.'}`
+- `src/PlanScreen.tsx:498`: `<h2 className="group-title">ماذا تحفظ</h2>`
+- `src/PlanScreen.tsx:504`: `['all', edition.partial ? 'كل المتاح' : 'المتن كاملًا'],`
+- `src/PlanScreen.tsx:505`: `['sections', 'أبواب مختارة'],`
+- `src/PlanScreen.tsx:506`: `['range', 'من بيت إلى بيت'],`
+- `src/PlanScreen.tsx:516`: `الأبيات {ar(avail.from)}–{ar(avail.to)}`
+- `src/PlanScreen.tsx:517`: `{edition.partial ? ' (المتاح في النسخة التجريبية)' : ''}`
+- `src/PlanScreen.tsx:543`: `من`
+- `src/PlanScreen.tsx:547`: `إلى`
+- `src/PlanScreen.tsx:554`: `<h2 className="group-title">الوتيرة</h2>`
+- `src/PlanScreen.tsx:559`: `عدد أبيات في اليوم`
+- `src/PlanScreen.tsx:562`: `تاريخ الختم`
+- `src/PlanScreen.tsx:568`: `<span>أبيات كل يوم</span>`
+- `src/PlanScreen.tsx:573`: `<span>أختم يوم</span>`
+- `src/PlanScreen.tsx:578`: `<span>تاريخ البدء</span>`
+- `src/PlanScreen.tsx:583`: `<h2 className="group-title">أيام الراحة</h2>`
+- `src/PlanScreen.tsx:597`: `<small className="muted">{daysOff.length ? 'لا ورد جديد في هذه الأيام.' : 'ورد كل يوم دون راحة.'}</small>`
+- `src/PlanScreen.tsx:601`: `<h2 className="group-title">المراجعة اليومية</h2>`
+- `src/PlanScreen.tsx:604`: `<span>{review ? `راجع أوراد آخر ${daysWord(review)}` : 'بلا مراجعة'}</span>`
+- `src/PlanScreen.tsx:614`: `<small>{pv.perDay === 1 ? 'بيت يوميًا' : 'أبيات يوميًا'}</small>`
+- `src/PlanScreen.tsx:618`: `<small>{pv.days === 1 ? 'يوم حفظ' : 'أيام حفظ'}</small>`
+- `src/PlanScreen.tsx:628`: `? 'اختر أبياتًا للحفظ.'`
+- `src/PlanScreen.tsx:630`: `? 'اترك يومًا واحدًا على الأقل للحفظ.'`
+- `src/PlanScreen.tsx:631`: `: 'تاريخ الختم قبل تاريخ البدء.'}`
+- `src/PlanScreen.tsx:637`: `<Check size={20} /> {plan ? 'احفظ التعديل' : 'ابدأ الخطة'}`
+- `src/PlanScreen.tsx:641`: `إلغاء`
+- `src/PlanScreen.tsx:651`: `<button onClick={() => p.onChange(Math.max(p.min, p.value - 1))} disabled={p.value <= p.min} aria-label="أنقص">`
+- `src/PlanScreen.tsx:655`: `<button onClick={() => p.onChange(Math.min(p.max, p.value + 1))} disabled={p.value >= p.max} aria-label="زد">`

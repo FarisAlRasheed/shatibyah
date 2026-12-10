@@ -8,7 +8,7 @@ TASKS = json.loads((ROOT / 'content-review/_ref/phase2_tasks.json').read_text(en
 tracks = set(args.get('tracks', []))
 runs = set(args.get('runs', ['run1', 'run2']))
 chunks_filter = set(args.get('chunks', []))
-batch_size = int(args.get('batch_size', 6))
+batch_size = int(args.get('batch_size', 4))
 preferred_model = args.get('model', 'flash')
 wave_name = args.get('name', '_'.join(sorted(tracks)) or 'wave')
 
@@ -46,7 +46,8 @@ results = []
 
 
 async def run_one(t):
-    models_to_try = [preferred_model, 'flash', 'flash'] if preferred_model != 'flash' else ['flash', 'flash', 'flash']
+    base_order = ['flash', 'pro', 'flash_lite']
+    models_to_try = [preferred_model] + [m for m in base_order if m != preferred_model]
     last_err = None
     for attempt, mdl in enumerate(models_to_try):
         try:
@@ -66,8 +67,9 @@ async def run_one(t):
                 log(f"RECOVERED {t['key']} from disk after exception: {last_err[:120]}")
                 return {'key': t['key'], 'status': 'ok_recovered', 'model': mdl, 'note': last_err[:200]}
             if ('429' in last_err or 'RESOURCE_EXHAUSTED' in last_err) and attempt < len(models_to_try) - 1:
-                wait_s = 15 * (attempt + 1)
-                log(f"429/quota on {t['key']} ({mdl}), falling back/retrying with flash in {wait_s}s...")
+                next_mdl = models_to_try[attempt + 1]
+                wait_s = 10 * (attempt + 1)
+                log(f"429/quota on {t['key']} ({mdl}), falling back to {next_mdl} in {wait_s}s...")
                 await asyncio.sleep(wait_s)
                 continue
             log(f"ERR {t['key']} ({mdl}): {last_err}")

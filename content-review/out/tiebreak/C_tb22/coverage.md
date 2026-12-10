@@ -1,0 +1,11 @@
+764:G0 ✓ (real)
+767:G0 ✓ (real)
+769:G0 ✓ (real)
+770:G1 ✓ (real)
+782:G3 ✓ (real)
+782:G4 ✓ (real)
+783:G0 ✓ (real)
+794:G0 ✓ (real)
+794:G2 ✓ (real)
+794:G5 ✓ (real)
+reached 10 of 10

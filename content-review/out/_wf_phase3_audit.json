@@ -1,0 +1,38 @@
+[
+  {
+    "track": "A",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Phase 3 blind 5% audit for Track A (`audited_count`: 59, `missed_count`: 0). All 59 verses across chunks `c01`–`c12` in `content-review/pack/audit/A_part1.md` were verified against all 59 corresponding `content-review/_ref/pages/pNNN.png` images (and cross-checked against `content-review/_ref/pdfkit-text.json`), with only pure style differences (`ۡ` vs `ْ`, Uthmani tanwin marks `ࣱ`/`ࣲ`/`ࣰ`, tatweel) observed and no missed defects found. Wrote empty `content-review/out/audit/A/findings.jsonl` and `content-review/out/audit/A/coverage.md` (`reached 59 of 59`)."
+  },
+  {
+    "track": "B",
+    "status": "ok",
+    "model": "flash",
+    "summary": "audited_count: 59, missed_count: 0. All 59 sampled Track B items across chunks c01–c12 were verified blindly against all 45 referenced `sources/qasim.pdf` PNG pages, `legend.md`, and inline Wafi Compact excerpts; no missed defects were found. Outputs written to `content-review/out/audit/B/findings.jsonl` (empty) and `content-review/out/audit/B/coverage.md` (`reached 59 of 59`)."
+  },
+  {
+    "track": "C",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Phase 3 Blind 5% Audit — Track C complete.\n- audited_count: 59\n- missed_count: 1\n- Chunks with missed defects: c11 (verse 998, half a, item G0: span-extent — current [2:15] 'مَاذَا تَرَىٰ', proposed [9:15] 'تَرَىٰ'; qasim.pdf p.149 colors only تَرَىٰ in green while وَمَاذَا is black).\n- Outputs written to content-review/out/audit/C/findings.jsonl and content-review/out/audit/C/coverage.md."
+  },
+  {
+    "track": "D",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Phase 3 Blind 5% Audit — Track D complete.\n- audited_count: 28 (across c01–c12; 25 blocks clean ✓, 3 blocks with missed defects)\n- missed_count: 3 (all fidelity-source in Turath itself)\n- Chunks with real misses:\n  - c01 (b60, P3, v.60): truncated verse citation at end of Turath p0026.json («وأرنا وأرني ساكنا الكسر» missing «دم يدا.»)\n  - c02 (b107, P11, v.107): Turath p0048.json typo «وقولوه فتثقلا» for «وقوله فتثقلا»\n  - c03 (b251, P5, v.251): Turath p0123.json missing hamza in Qur'anic word «السُّواى» (Q 30:10 «السُّوأَى»)\nOutputs written to:\n- /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/audit/D/findings.jsonl\n- /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/audit/D/coverage.md"
+  },
+  {
+    "track": "E",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Phase 3 Blind 5% Audit — Track E complete.\n\n- `audited_count`: 17\n- `missed_count`: 1\n- Chunks with missed defects:\n  - `ui-src/player.ts` (`src/player.ts:249`, current line 261, `ui-text`, `medium`): Offline error message says «وهذه السورة غير منزّلة. نزّلها من زر ⤓» instead of referring to a Shatibiyyah section/segment («وهذا المقطع غير منزّل») and pointing to Settings → الاستماع دون اتصال.\n\nOutputs written:\n- [findings.jsonl](file:///Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/audit/E/findings.jsonl)\n- [coverage.md](file:///Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/audit/E/coverage.md)"
+  },
+  {
+    "track": "F",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Phase 3 blind 5% audit for Track F: audited_count=59, missed_count=0. Every clip in content-review/pack/audit/F_part1.md was directly listened to via read_file across chunks c01–c12 and confirmed clean against Track F defect categories (wrong-verse, cut-start, cut-end, bleed-prev, bleed-next, includes-title, missing-audio). Outputs written to /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/audit/F/findings.jsonl (empty) and /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/audit/F/coverage.md (59/59 ✓)."
+  }
+]

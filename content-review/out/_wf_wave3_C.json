@@ -1,0 +1,146 @@
+[
+  {
+    "key": "C-c01-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed independent Track C review of chunk c01 (verses 1–94, PDF pages p017.png–p026.png). Verified all 94 verses against the PDF pages and pack parts: there are 0 green spans in colors.json and 0 green-ink words on PDF pages 17–26 (verses 1–94 contain only black text and red/maroon reader/symbol words). Wrote empty findings.jsonl (0 findings) and coverage.md covering 1–94 (reached 94 of 94)."
+  },
+  {
+    "key": "C-c02-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review for chunk c02 (verses 95–182, run1). Reviewed all 88 verses and all 135 green spans against PDF pp. 27–38, Uthmani/simple-clean Mushaf texts, and Wafi Compact commentary. Wrote 45 validated findings to content-review/out/C/c02/run1/findings.jsonl and full verse-by-verse coverage (reached 182 of 182) to content-review/out/C/c02/run1/coverage.md. Key high-severity issues include wrong surah/ayah mappings in vv. 115 (G1), 148 (G0), 153 (G0, G1), 154 (G1), 157 (G3, G4, G5), 161 (G1), 166 (G1), 170 (G1, G2, G5), 172 (G1, G2, G3, G5), and 174 (G0); missing places in vv. 147 (G2) and 166 (G1); missing join keys in vv. 170 and 172; and erroneous or missing «حيث وقع» notes across vv. 115, 142, 148, 153, 157, 161, 162, 170, and 172."
+  },
+  {
+    "key": "C-c03-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c03 (verses 183–276, 144 green spans, PDF pp. 39–54) in run1. Wrote 22 findings across 13 verses to content-review/out/C/c03/run1/findings.jsonl and full 94-verse coverage (reached 276 of 276) to content-review/out/C/c03/run1/coverage.md. Key high-severity catches include wrong surah/ayah references at 198a G0 (12:90 instead of 37:52), 217a G1/G2 (marfu' 6:83/2:90 instead of majzum 26:4/4:133), 218a G2 (missing 3 of 4 places), 218b G3/G4 (69:17 instead of 7:111 & 26:36; 7:204 instead of 17:14, 96:1, 96:3), 228a/229a G1 (2:20 genitive instead of 2:48 accusative), and 272a G0 / 273b G3 (general 2:88/2:210 + حيث وقع instead of 4:155 in Al-Nisa and 13:16 in Al-Ra'd)."
+  },
+  {
+    "key": "C-c04-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed independent Track C review of chunk c04 (verses 277–364, 175 green spans across PDF pages p055–p065). Wrote 32 findings across 23 verses to content-review/out/C/c04/run1/findings.jsonl and full verse-by-verse coverage to content-review/out/C/c04/run1/coverage.md (reached 364 of 364). Key high-severity findings include wrong surah/ayah matches (282 G2 38:1->19:1; 295 G0 & 317 G1 2:30 إني->أنى; 296 G0 12:25->40:18; 319 G4 2:197 الزاد->زاد; 322 G1 2:94 مرفوع->6:135 مجرور; 322 G4 2:41 كافر->9:123 الكفار; 325 G2 6:18 القاهر->القهار; 333 G1 3:37 منصوب->3:39 مجرور) and false «حيث وقع» restrictions (285 G1, 320 G0, 329 G0, 329 G3)."
+  },
+  {
+    "key": "C-c05-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed independent Track C review of chunk c05 (verses 365–444, 173 green spans across PDF pp. 66–76). Logged 69 findings across 29 verses in findings.jsonl (51 verses clean) and wrote coverage.md ending with `reached 444 of 444`. Key issues include wrong surah/ayah links (e.g., 385a G0, 391a G0, 394a G0/G1, 394b G4, 395b G4, 396a G1/G2, 398a G3, 398b G8, 401a G0/G2, 405a G0, 409a G0, 409b G4, 411b G1, 412a G2, 414a G3, 418a-b G3/G4, 438b G4, 439b G2), false `حيث وقع` notes on restricted rulings, missing places on multi-place rulings (381a, 386a, 392b, 395a, 401b, 404b, 417a, 430b, 437b, 438a/b), span-extent errors (391b G4, 396a G2, 398b G10 on `لعُلَى` instead of `لَعَلِّى`, 408a G0, 423a G0), and missing split-word `w` joins (435, 437, 438)."
+  },
+  {
+    "key": "C-c06-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Track C review of chunk c06 (verses 445–545, 197 green spans across PDF pp. 77–87) completed. Wrote 42 findings across 33 verses to content-review/out/C/c06/run1/findings.jsonl and full coverage (445–545, reached 545 of 545) to content-review/out/C/c06/run1/coverage.md. Key high-severity findings include wrong-surah/wrong-ayah mappings (e.g. 453a 2:127→2:48, 459a 2:246→33:50, 460a 2:62→5:69, 462a 2:144→2:74, 488a 2:140→2:144, 496b 2:259→17:21, 503a 2:189→3:49, 520a 2:254→14:31, 524a 2:260→15:44, 526b 2:281→4:97, 530b 8:46→8:20, 534a 2:89→49:13), missing-places in multi-place/«معا»/«حرفيه» rulings (456a, 460a, 476a, 485a, 489b, 516a, 518a, 524a, 525a, 536a, 542a), missing «حيث وقع» notes and non-first q[0] places on general rulings (453b, 467a, 468a, 487b, 497a, 503a, 507b, 517b, 524b, 538a), and missing joined-word w fields on split-half spans (458, 507, 529, 532, 533, 535)."
+  },
+  {
+    "key": "C-c07-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c07 (verses 546–631, 188 green spans across PDF pp. 88–97). Wrote 50 findings across 34 verses to /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/C/c07/run1/findings.jsonl and full coverage (reached 631 of 631) to /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/C/c07/run1/coverage.md."
+  },
+  {
+    "key": "C-c08-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c08 (verses 632–737, 204 green spans across PDF pp. 98–111). Logged 21 findings across 17 verses in findings.jsonl (including high-severity wrong-ayah errors on 700 G0/G1 and 708 G0, high-severity missing-places on 657 G0, 661 G0, 682 G0, 687 G0, 695 G4, 701 G0/G1, medium-severity missing-places on 659 G0, 686 G0, 720 G0, 721 G4, 724 G0, missing 'حيث وقع' notes on 685 G4, 694 G0, 708 G2/G3, span-extent on 692 G5, and wrong-join on 656 G1/G2) and wrote full coverage to coverage.md (reached 737 of 737)."
+  },
+  {
+    "key": "C-c09-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c09 (verses 738–829, PDF pp. 112–124, 213 green spans). Wrote 32 findings to content-review/out/C/c09/run1/findings.jsonl and full verse coverage (738–829, reached 829 of 829) to content-review/out/C/c09/run1/coverage.md. Key high-severity findings include wrong-surah/wrong-ayah references in 738b G5 (19:1 mixed into 36:1), 740a G2 (10:4 instead of 40:1 حم), 743b G1 (10:49 instead of 10:11), 754b G3 (10:102 instead of 10:15), 778a G0 (12:24 instead of 19:51), 783b G2 (12:109 instead of 21:25), 800a G3 (14:30 instead of 22:9, 31:6, 39:8), 807a G2 (15:99 instead of 15:49), 822b G2 (17:41 instead of 25:62), and 825b G4/G5 (17:59 instead of 17:68 and 17:69), alongside missing «حيث وقع» notes (740b G6, 742b G5, 772a G0, 778b G2, 794a G0, 818a G0), missing places (738b G4, 770a G1, 773a G0, 779a G0, 782a G0, 783a G0, 785a G2, 794a G2, 797a G2, 812a G2, 820b G2), and missing split-word join field w (757, 782, 804, 813)."
+  },
+  {
+    "key": "C-c10-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c10 (verses 830–944, 260 green spans across PDF pp. 125–141). Wrote 39 findings to content-review/out/C/c10/run1/findings.jsonl and full coverage (830–944, reached 944 of 944) to content-review/out/C/c10/run1/coverage.md: 26 missing-places, 5 wrong-ayah, 1 wrong-surah (853 G2: 18:94 instead of 23:72), 4 wrong-join (missing w on split words across halves in 899, 910, 927, 939), and 3 span-extent (855 G3, 891 G1, 897 G2)."
+  },
+  {
+    "key": "C-c11-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of Chunk c11 (verses 945–1058, 114 verses, 286 green spans). Wrote 25 findings (11 high, 14 medium) across 21 verses to content-review/out/C/c11/run1/findings.jsonl and full verse-by-verse status to content-review/out/C/c11/run1/coverage.md (reached 1058 of 1058). Key high-severity findings include wrong-surah/wrong-ayah references at 956b G1 (29:57 -> 29:58), 972b G4 (34:12 -> 33:31), 984a G0 (34:4 -> 35:36), 994b G5 (37:177 -> 100:3), 1009b G3 (39:39 -> 39:11, 39:13), 1019a G2 (42:22 -> 42:37, 53:32), and 1029a G1 (44:23 -> 43:68), plus missing second places on معا spans at 975b G4 (+45:11), 1002b G4 (+78:25), and 1019b G3 (+53:32)."
+  },
+  {
+    "key": "C-c12-run1",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c12 (verses 1059–1173, 200 green spans, PDF pp. 160–175). Found 14 issues across 9 verses (9 high, 5 medium), including 5 wrong-surah/ayah mappings (1080a G0 74:56→69:42; 1092a G2 76:27→75:21; 1092b G3 76:27→75:20; 1108b G5 78:35→88:11; 1119a G0 97:3→106:2), 4 missing-places (1084b G3 missing 72:4–14; 1114a G0 missing 104:8; 1116a G2 & 1116b G3 missing 98:7), 1 wrong-note (1084b G3 «حيث وقع في الجن» without excluding 72:18–19), and 4 wrong-join (missing w on split words 1062a/b G3–G4 «أَنظِرُونَا» and 1077a/b G1–G2 «يَعۡلَمُونَ»). Wrote findings.jsonl and coverage.md to /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/C/c12/run1/."
+  },
+  {
+    "key": "C-c01-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Track C review of chunk c01 (verses 1–94, PDF pp. 17–26) completed (run2). Verified every verse 1–94 against PDF pages p017.png–p026.png, the four pack parts, and weak-spots/c01.md: 0 green spans in colors.json and 0 green-ink words in qasim.pdf across the entire Muqaddimah section. Wrote 0 findings to findings.jsonl and full 1–94 coverage (reached 94 of 94) to coverage.md."
+  },
+  {
+    "key": "C-c02-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review for chunk c02 (verses 95–182, run2). Wrote 33 findings across 15 verses (108, 115, 142, 147, 148, 151, 153, 154, 157, 161, 162, 166, 170, 172, 174) to findings.jsonl and full verse-by-verse status to coverage.md (reached 182 of 182)."
+  },
+  {
+    "key": "C-c03-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c03 (verses 183–276, run2). Wrote 21 findings to content-review/out/C/c03/run2/findings.jsonl and full coverage (94/94 verses, reached 276 of 276) to content-review/out/C/c03/run2/coverage.md. Key high-severity findings include wrong-surah/wrong-ayah mappings in 198a G0 (12:90 instead of 37:52), 217a G1/G2 (6:83/2:90 indicative instead of jussive 26:4/4:133), 218a G2 (missing 3 of 4 places for نبئ), 218b G3 (69:17 أرجائها instead of 7:111 and 26:36), 218b G4 (7:204 قرئ instead of 17:14, 96:1, 96:3), 272a G0 (2:88 instead of 4:155), and 273b G3 (2:210 instead of 13:16), plus medium/low findings for wrong first-occurrence ayahs (222a G1, 228a G1, 229a G1), wrong notes (203a G0, 217b G5, 234a G2), missing joins (185a G1, 203a G2, 205a G0), and minor PDF green-ink extent mismatches (188b G1, 189b G0, 221a G0, 244a G1)."
+  },
+  {
+    "key": "C-c04-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed independent Track C review of chunk c04 (verses 277–364, 175 green spans across PDF pp. 55–65).\n\n- Reviewed all 88 verses (277–364) against `sources/qasim.pdf` (`p055.png`–`p065.png`), `quran-uthmani.txt`, `quran-simple-clean.txt`, and Wafi Compact commentary.\n- Wrote 30 findings across 22 verses to `content-review/out/C/c04/run2/findings.jsonl` and full coverage (`reached 364 of 364`) to `content-review/out/C/c04/run2/coverage.md`.\n- Key high-severity findings include:\n  - `282 G2` (`صَادَ`): points to `38:1` (سورة ص) instead of `19:1` (كهيعص أول مريم).\n  - `295 G0` & `317 G1` (`أَنَّىٰ`): both point to `2:30` («إِنِّى جَاعِلٌ») which lacks «أنّى» altogether (first occurrence `2:223`, first interrogative `2:247`).\n  - `296 G0` (`لَدَىٰ`): points to `12:25` («لَدَا ٱلْبَابِ» written with alif) instead of `40:18` («لَدَى ٱلْحَنَاجِرِ»).\n  - `319 G4` (`زَادَ`): points to `2:197` («خَيْرَ ٱلزَّادِ» noun) instead of the verb `زَادَ` (first `2:10`).\n  - `322 G1` (`ٱلدَّارِ`): points to `2:94` («ٱلدَّارُ» marfu') instead of majrur `6:135`.\n  - `322 G4` (`ٱلۡكُفَّارِ`): points to `2:41` («أَوَّلَ كَافِرٍۭ», singular & excluded by Wafi) instead of `9:123` («مِنَ ٱلْكُفَّارِ»).\n  - `325 G2` (`ٱلۡقَهَّارِ`): points to `6:18` («ٱلْقَاهِرُ») instead of `14:48` / `12:39`.\n  - `333 G1` (`ٱلۡمِحۡرَابِ` majrur): points to `3:37` (mansub «ٱلْمِحْرَابَ») instead of majrur `3:39` / `19:11`.\n  - Restricted-scope `حيث وقع` errors on `285 G1` (Baqarah only), `320 G0` (first occurrence `2:10` only), and `329 G0` (Ma'idah only), plus missing `حيث وقع` / missing places / missing split-word `w` joins / extra black-ink spans (`282 G3`, `296 G1`)."
+  },
+  {
+    "key": "C-c05-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed independent Track C review of chunk c05 (verses 365–444, run2). Wrote 51 findings across 29 verses (with 51 clean verses, 80 total) to /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/C/c05/run2/findings.jsonl and /Users/faris/Documents/WebProjects/shatibiahReader/content-review/out/C/c05/run2/coverage.md (reached 444 of 444). Key issues include wrong surah/ayah matches in ya'at al-idafah and zawa'id (e.g. 385a G0, 391a G0, 394a G0/G1, 394b G4, 395b G4, 396a G1/G2, 398a G3, 398b G8, 401a G0/G2, 405a G0, 409a G0, 409b G4, 411b G1, 412a G2, 414a G3, 418a/b G3/G4, 433b G6, 439b G2), missing/extra spans (398b G10/missing لعلّي, 438b G4 قَالَ), span-extent issues (391b G4, 396a G2, 408a G0, 423a G0), missing multi-place citations, inaccurate «حيث وقع» notes, and missing w joins on split words (418, 435, 437, 438)."
+  },
+  {
+    "key": "C-c06-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C independent review of chunk c06 (verses 445–545, PDF pp. 77–87) for run2. Reviewed all 101 verses and all green spans against PDF pages p077–p087, the Uthmani/simple-clean Mushaf, and Wafi Compact. Logged 54 findings across 38 verses in findings.jsonl (wrong-ayah, wrong-surah, ambiguous-ayah, missing-places, wrong-note, wrong-join, span-extent) and wrote coverage.md (reached 545 of 545)."
+  },
+  {
+    "key": "C-c07-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c07 (verses 546–631, PDF pp. 88–97, all 188 green spans). Wrote 46 findings across 32 verses to content-review/out/C/c07/run2/findings.jsonl and full verse-by-verse coverage (86 verses, reached 631 of 631) to content-review/out/C/c07/run2/coverage.md. Key findings include wrong-surah/wrong-ayah mappings (e.g., 550 G4, 551 G0, 564 G3, 570 G1, 572 G3, 574 G2, 577 G2 & 579 G0 swapped, 582 G2/G3, 586 G1, 591 G0, 596 G0/G2, 609 G0, 613 G0), missing multi-place citations (551, 579, 580, 586, 591, 594, 598, 599, 601, 606, 613, 614, 629), missing generality/exception notes (546, 548, 550, 572, 574, 595, 596, 616, 617, 628), and missing split-word joins w (549, 565, 568, 583, 606)."
+  },
+  {
+    "key": "C-c08-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed independent Track C review of chunk c08 (verses 632–737, 204 green spans, PDF pp. 98–111) for run2. Wrote 33 findings across 26 verses to content-review/out/C/c08/run2/findings.jsonl and full verse coverage (reached 737 of 737) to content-review/out/C/c08/run2/coverage.md. High-severity findings include wrong-ayah links on v.696 G2 (7:165 instead of 7:141), v.700 G0 & G1 (7:23 instead of 7:149), and v.708 G0 (7:169 instead of 7:172 & 7:173), as well as missing second places in v.657 G0 (6:141), v.661 G0 (10:96), v.695 G4 (16:68), and v.701 G0/G1 (20:94)."
+  },
+  {
+    "key": "C-c09-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c09 (verses 738–829, PDF pp. 112–124, 213 green spans) for run2. Wrote 53 findings to content-review/out/C/c09/run2/findings.jsonl and full coverage (reached 829 of 829) to content-review/out/C/c09/run2/coverage.md."
+  },
+  {
+    "key": "C-c10-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review for chunk c10 (verses 830–944, run2). Verified all 115 verses and 260 green spans against PDF pages p125–p141, Wafi commentary, and the Uthmani Mushaf, and wrote 37 findings across 32 verses to findings.jsonl and full coverage to coverage.md (reached 944 of 944)."
+  },
+  {
+    "key": "C-c11-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Completed Track C review of chunk c11 (verses 945–1058, 286 green spans, PDF pp. 142–159). Wrote 27 findings (11 high, 16 medium) to content-review/out/C/c11/run2/findings.jsonl and full verse coverage (reached 1058 of 1058) to content-review/out/C/c11/run2/coverage.md. Key high-severity findings include wrong-surah/wrong-ayah links in vv. 956 (G1 → 29:57 instead of 29:58), 972 (G4 → 34:12 instead of 33:31), 984 (G0 → 34:4 instead of 35:36), 994 (G5 → 37:177 instead of 100:3), 1009 (G3 → 39:39 instead of 39:11 & 39:13), 1019 (G2 → 42:22 instead of 42:37), and 1029 (G1 → 44:23 instead of 43:68), plus missing second places in vv. 975 (G4, 45:11) and 1002 (G4, 78:25) and missing 'حيث وقع' note on v. 971 (G0)."
+  },
+  {
+    "key": "C-c12-run2",
+    "status": "ok",
+    "model": "flash",
+    "summary": "Reviewed all 115 verses (1059–1173) and all 200 green spans across PDF pages 160–175 in Track C chunk c12 (run2). Reported 13 findings across 9 verses in findings.jsonl and wrote complete coverage in coverage.md (reached 1173 of 1173): 5 high-severity wrong-surah references (v.1080 G0 74:56→69:42; v.1092 G2 76:27→75:21 and G3 76:27→75:20; v.1108 G5 78:35→88:11; v.1119 G0 97:3→106:2), 4 medium-severity missing-places (v.1084 G3 missing 72:4–72:14; v.1114 G0 missing 104:8; v.1116 G2/G3 missing 98:7), and 4 medium-severity wrong-join missing w fields on split words (v.1062 G3/G4 «أَنظِرُونَا»; v.1077 G1/G2 «يَعۡلَمُونَ»)."
+  }
+]
