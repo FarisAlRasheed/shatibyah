@@ -68,15 +68,33 @@ const show = (p: Painted, on: boolean) => {
   p.on = on
   for (const [hl, r] of p.ranges) on ? hl.add(r) : hl.delete(r)
 }
+/**
+ * WebKit finds where a highlight starts and ends once, by what could be selected there. In an inert
+ * part of the page (the book's waiting pages, the reader behind another tab) nothing can be, so it
+ * settles on the last text before it and keeps that: the wrong words are coloured for good. Colours
+ * are therefore put on only outside inert parts, and the moment a part stops being inert (an
+ * observer of changes runs before the screen is drawn, so nothing blinks).
+ */
+const asleep = (el: Element) => !!el.closest('[inert]')
+function wake(list: MutationRecord[]) {
+  for (const { target } of list) {
+    if (asleep(target as Element)) continue
+    for (const el of (target as Element).querySelectorAll('.ht')) {
+      const p = painted.get(el)
+      if (p && !p.on && nearScreen.has(el) && !asleep(el)) show(p, true) // a page inside may still wait
+    }
+  }
+}
 let watcher: IntersectionObserver | null = null
 function nearWatcher() {
+  if (!watcher) new MutationObserver(wake).observe(document.body, { subtree: true, attributeFilter: ['inert'] })
   watcher ??= new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (e.isIntersecting) nearScreen.add(e.target)
         else nearScreen.delete(e.target)
         const p = painted.get(e.target)
-        if (p) show(p, e.isIntersecting)
+        if (p) show(p, e.isIntersecting && (p.on || !asleep(e.target)))
       }
     },
     { rootMargin: '150% 0px' },
@@ -145,7 +163,7 @@ export function HalfText(p: {
     if (!ranges.length) return
     const p: Painted = { ranges, on: false }
     // A half already known to be near the screen (a re-render) is painted at once, without a gap.
-    show(p, nearScreen.has(el))
+    show(p, nearScreen.has(el) && !asleep(el))
     painted.set(el, p)
     return () => {
       show(p, false)

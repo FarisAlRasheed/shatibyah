@@ -19,6 +19,14 @@ const NUMBERS: [Settings['numberStyle'], string][] = [
   ['circle', 'دائرة'],
   ['plain', 'رقم فقط'],
 ]
+const VIEWS: [Settings['view'], string][] = [
+  ['scroll', 'تمرير'],
+  ['pages', 'صفحات'],
+]
+const BOOKS: [Settings['bookLook'], string][] = [
+  ['book', 'كتاب'],
+  ['calm', 'هادئ'],
+]
 const SPACING = { min: 1.6, max: 2.6, step: 0.05 }
 
 /** What «استعادة الافتراضي» puts back (the look only; edition, reciter and extras are kept). */
@@ -43,6 +51,8 @@ export default function LookPanel(p: {
   fits: Fits | null
   /** The verse the reader is at: the sample shows it and the next one. */
   verse: number
+  /** «صفحات» can be offered: a big screen, and the edition has page data. */
+  canPage: boolean
   onClose: () => void
 }) {
   const { settings: s, setSettings } = p
@@ -51,6 +61,8 @@ export default function LookPanel(p: {
   const room = readerRoom()
   const limits = sizeLimits(room.width, p.fits?.width ?? DEFAULT_HALF_EM, s.layout, room.g)
   const size = clampSize(s.fontSize, limits)
+  // In the pages the text takes its size and spacing from the page.
+  const paged = p.canPage && s.view === 'pages'
 
   return (
     <Sheet
@@ -72,48 +84,84 @@ export default function LookPanel(p: {
         </div>
       }
     >
+      {p.canPage && (
+        <div className="group">
+          <div className="field-col">
+            <span>طريقة العرض</span>
+            <div className="seg">
+              {VIEWS.map(([k, label]) => (
+                <button key={k} className={s.view === k ? 'on' : ''} aria-pressed={s.view === k} onClick={() => set({ view: k })}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {paged && (
+            <>
+              <div className="field-col">
+                <span>شكل الصفحات</span>
+                <div className="seg">
+                  {BOOKS.map(([k, label]) => (
+                    <button key={k} className={s.bookLook === k ? 'on' : ''} aria-pressed={s.bookLook === k} onClick={() => set({ bookLook: k })}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="field-note">صفحات المطبوع كما هي: صفحة واحدة والشاشة عمودية، وصفحتان وهي أفقية. حجم الخط يتبع عرض الصفحة.</p>
+            </>
+          )}
+        </div>
+      )}
+
       <div className="group">
         <ThemeField {...p} />
         <FontField {...p} />
-        <div className="field-row">
-          <span>حجم الخط</span>
-          <div className="stepper">
-            <button disabled={size <= limits.min} onClick={() => set({ fontSize: Math.max(limits.min, size - 1) })} aria-label="تصغير الخط">
-              <Minus size={18} />
-            </button>
-            <output>{toArabicDigits(Math.round(size))}</output>
-            <button disabled={size >= limits.max} onClick={() => set({ fontSize: Math.min(limits.max, size + 1) })} aria-label="تكبير الخط">
-              <Plus size={18} />
-            </button>
-          </div>
-        </div>
-        <p className="field-note">يمكنك أيضًا تكبير الأبيات وتصغيرها بإصبعين على الصفحة.</p>
-        <label className="field-row">
-          <span>تباعد الأسطر</span>
-          <span className="slider">
-            <input
-              type="range"
-              min={SPACING.min}
-              max={SPACING.max}
-              step={SPACING.step}
-              value={s.lineHeight}
-              onChange={(e) => set({ lineHeight: +e.target.value })}
-            />
-          </span>
-        </label>
+        {!paged && (
+          <>
+            <div className="field-row">
+              <span>حجم الخط</span>
+              <div className="stepper">
+                <button disabled={size <= limits.min} onClick={() => set({ fontSize: Math.max(limits.min, size - 1) })} aria-label="تصغير الخط">
+                  <Minus size={18} />
+                </button>
+                <output>{toArabicDigits(Math.round(size))}</output>
+                <button disabled={size >= limits.max} onClick={() => set({ fontSize: Math.min(limits.max, size + 1) })} aria-label="تكبير الخط">
+                  <Plus size={18} />
+                </button>
+              </div>
+            </div>
+            <p className="field-note">يمكنك أيضًا تكبير الأبيات وتصغيرها بإصبعين على الصفحة.</p>
+            <label className="field-row">
+              <span>تباعد الأسطر</span>
+              <span className="slider">
+                <input
+                  type="range"
+                  min={SPACING.min}
+                  max={SPACING.max}
+                  step={SPACING.step}
+                  value={s.lineHeight}
+                  onChange={(e) => set({ lineHeight: +e.target.value })}
+                />
+              </span>
+            </label>
+          </>
+        )}
       </div>
 
       <div className="group">
-        <div className="field-col">
-          <span>ترتيب الشطرين</span>
-          <div className="seg">
-            {LAYOUTS.map(([k, label]) => (
-              <button key={k} className={s.layout === k ? 'on' : ''} onClick={() => set({ layout: k })}>
-                {label}
-              </button>
-            ))}
+        {!paged && (
+          <div className="field-col">
+            <span>ترتيب الشطرين</span>
+            <div className="seg">
+              {LAYOUTS.map(([k, label]) => (
+                <button key={k} className={s.layout === k ? 'on' : ''} onClick={() => set({ layout: k })}>
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
         <label className="field-row">
           <span className="list-main">
             توحيد عرض الأشطر

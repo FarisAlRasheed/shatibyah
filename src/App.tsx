@@ -10,7 +10,9 @@ import { useFits } from './kashida'
 import { DEFAULT_SIZE } from './zoom'
 import { useStored, type Bookmarks, type Mastered, type Notes, type RepeatSettings, type Settings, type Weak } from './store'
 import type { Edition, EditionColors, Manifest, PrintedPage, Range, Reciter, Section, VerseTiming } from './types'
-import Reader from './Reader'
+import Reader, { type ReaderProps } from './Reader'
+import PageReader, { fitsPages, twoPages, useScreen } from './PageReader'
+import { pageOf } from './book/pages'
 import MiniPlayer from './MiniPlayer'
 import Memorize from './Memorize'
 import './flow.css'
@@ -108,6 +110,8 @@ const defaultSettings: Settings = {
   memorizeColors: false,
   lineHeight: 1.95,
   layout: 'auto',
+  view: 'scroll',
+  bookLook: 'book',
   kashida: true,
   numberStyle: 'circle',
   bothNumbers: true,
@@ -181,8 +185,8 @@ export default function App() {
   const [edition, setEdition] = useState<Edition | null>(null)
   // undefined while loading, null when the edition has no colours file
   const [colors, setColors] = useState<EditionColors | null | undefined>(undefined)
-  // Where the printed pages begin; null when the edition has no page data.
-  const [pages, setPages] = useState<PrintedPage[] | null>(null)
+  // Where the printed pages begin; undefined while loading, null when the edition has no page data.
+  const [pages, setPages] = useState<PrintedPage[] | null | undefined>(undefined)
   const [openMark, setOpenMark] = useState<OpenMark | null>(null)
   const [reciter, setReciter] = useState<Reciter | null>(null)
   const [error, setError] = useState('')
@@ -246,6 +250,29 @@ export default function App() {
   const today = useToday()
   const [wirdHidden, setWirdHidden] = useStored<{ day: string }>('wirdStrip', { day: '' })
   const wide = useWide()
+  // «صفحات»: the printed pages instead of scrolling (PageReader.tsx). Offered only where there is
+  // page data for the edition and room for a page on the screen.
+  const screen = useScreen()
+  const canPage = !!pages?.length && fitsPages(screen)
+  const paged = canPage && settings.view === 'pages'
+  // What lies open in the pages, and the verse that counts as "here" (for «رجوع» and changing views).
+  const [openAt, setOpenAt] = useState<{ first: number; last: number; verse: number } | null>(null)
+  const openRef = useRef(openAt)
+  const onOpen = useCallback((at: { first: number; last: number; verse: number }) => {
+    openRef.current = at
+    setOpenAt((was) => (was && was.first === at.first && was.last === at.last && was.verse === at.verse ? was : at))
+  }, [])
+  // Changing between the two views (by hand, or a window made narrow) keeps the reader's place: it
+  // is read here, while the old view is still on screen, and the new view opens on it.
+  const lastPaged = useRef(paged)
+  const carried = useRef<{ after: unknown; to: { n: number; key: number } } | null>(null)
+  if (lastPaged.current !== paged) {
+    const n = lastPaged.current ? openRef.current?.verse : verseAtCentre()
+    if (n) carried.current = { after: scrollTarget, to: { n, key: 0 } }
+    lastPaged.current = paged
+    openRef.current = null
+  }
+  const readerTarget = carried.current && carried.current.after === scrollTarget ? carried.current.to : scrollTarget
   // The explanation panel: the verse it shows, and the group it found there (tinted in the reader).
   const [explain, setExplain] = useState<ExplainTarget | null>(null)
   const [explainGroup, setExplainGroup] = useState<Range | null>(null)
@@ -282,7 +309,7 @@ export default function App() {
     setColors(undefined)
     loadEdition(editionId).then(setEdition, (e) => setError(String(e)))
     loadColors(editionId).then(setColors)
-    setPages(null)
+    setPages(undefined)
     loadPages(editionId).then(setPages)
   }, [editionId, closeExplain])
 
@@ -303,7 +330,7 @@ export default function App() {
     if (reciter && edition) player.setMeta((n) => ({ artist: reciter.name, album: sectionOf(edition, n)?.title ?? '' }))
   }, [reciter, edition])
 
-  const fits = useFits(settings.kashida ? edition : null, colors, settings.font, FONT_FAMILY[settings.font], true, settings.lastVerse)
+  const fits = useFits(settings.kashida || paged ? edition : null, colors, settings.font, FONT_FAMILY[settings.font], settings.kashida, settings.lastVerse)
 
   const timings = useMemo(() => new Map<number, VerseTiming>(reciter?.verses.map((v) => [v.n, v]) ?? []), [reciter])
   const twins = useMemo(() => (edition ? buildTwins(edition) : new Map<number, number[]>()), [edition])
@@ -375,7 +402,7 @@ export default function App() {
   place.current = { tab, selected }
   /** Go to verse n. `keepBack` leaves an existing «رجوع» place alone (stepping through search matches). */
   const jumpTo = useCallback((n: number, keepBack = false) => {
-    const here = place.current.tab === 'read' ? verseAtCentre() : place.current.selected
+    const here = place.current.tab === 'read' ? (openRef.current?.verse ?? verseAtCentre()) : place.current.selected
     if (here && Math.abs(here - n) > 6) setBack((b) => (keepBack && b != null ? b : here))
     setFollowing(false)
     setSelected(n)
@@ -387,7 +414,7 @@ export default function App() {
 
   // The «رجوع» place is dropped once the reader has moved well away from where the jump landed.
   useEffect(() => {
-    if (back == null) return
+    if (back == null || paged) return
     let base: number | null = null
     const settle = window.setTimeout(() => (base = scrollY), 1500)
     const onScroll = () => base != null && Math.abs(scrollY - base) > 3 * innerHeight && setBack(null)
@@ -396,7 +423,17 @@ export default function App() {
       window.clearTimeout(settle)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [back])
+  }, [back, paged])
+  // A book opens again where it was left, also when pages were only turned and no verse was touched.
+  const openVerse = paged ? openAt?.verse : undefined
+  useEffect(() => {
+    if (openVerse) setSettings((s) => (s.lastVerse === openVerse ? s : { ...s, lastVerse: openVerse }))
+  }, [openVerse, setSettings])
+  // In the pages: a few turns away from the page the jump opened.
+  const landed = paged && back != null && pages && scrollTarget ? pageOf(pages, scrollTarget.n) : null
+  useEffect(() => {
+    if (landed != null && openAt && Math.min(Math.abs(openAt.first - landed), Math.abs(openAt.last - landed)) > 5) setBack(null)
+  }, [openAt]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // The bars are hidden and shown by hand only (☰ menu → «إخفاء الأشرطة», and the small button that
   // brings them back). Leaving the reader shows them again.
@@ -439,7 +476,7 @@ export default function App() {
 
   // Manual scrolling (touch, wheel, keys) pauses following. Programmatic scrolls don't fire these.
   useEffect(() => {
-    if (!playing || !following || tab !== 'read') return
+    if (!playing || !following || tab !== 'read' || paged) return // turning a page by hand does it there
     const stop = () => setFollowing(false)
     const onKey = (e: KeyboardEvent) => ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key) && stop()
     window.addEventListener('touchmove', stop, { passive: true })
@@ -450,7 +487,11 @@ export default function App() {
       window.removeEventListener('wheel', stop)
       window.removeEventListener('keydown', onKey)
     }
-  }, [playing, following, tab])
+  }, [playing, following, tab, paged])
+  const onHandTurn = useCallback(() => {
+    setFollowing(false)
+    setBar(null)
+  }, [])
 
   // Kept stable, so a tap handler that changes doesn't redraw every verse row.
   const tap = useRef((_n: number) => {})
@@ -497,7 +538,9 @@ export default function App() {
   }, [reciter]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <div className="center-msg">تعذّر تحميل البيانات: {error}</div>
-  if (!manifest || !edition) return <div className="center-msg">جارٍ التحميل…</div>
+  // Opening in the pages waits for them, rather than showing the scrolling view for a moment.
+  const waiting = pages === undefined && settings.view === 'pages' && fitsPages(screen)
+  if (!manifest || !edition || waiting) return <div className="center-msg">جارٍ التحميل…</div>
 
   const all = verseRange(edition)
   const focusVerse = play.verse ?? selected ?? all.from
@@ -655,9 +698,9 @@ export default function App() {
   const explaining = !!explain && !!bookId && tab === 'read' && !memorize
   // On a wide screen the explanation takes the side panel's place (shown even when that extra is off).
   const sideRoom = wide && tab === 'read' && !memorize && panel !== 'look'
-  const showSide = ((settings.sidePanel && !settings.sideHidden) || explaining) && sideRoom
+  const showSide = ((settings.sidePanel && !settings.sideHidden && !paged) || explaining) && sideRoom
   // Panel tucked away by hand: a small tab brings it back, and the verses take the whole width.
-  const sideTucked = settings.sidePanel && settings.sideHidden && !explaining && sideRoom
+  const sideTucked = settings.sidePanel && settings.sideHidden && !explaining && !paged && sideRoom
   const explainSheet = explaining && !wide
 
   const step = (d: 1 | -1) => {
@@ -745,7 +788,7 @@ export default function App() {
   const panelEl = (() => {
     const close = () => setPanel(null)
     if (panel === 'look')
-      return <LookPanel settings={settings} setSettings={setSettings} edition={edition} colors={colors ?? null} fits={fits} verse={focusVerse} onClose={close} />
+      return <LookPanel settings={settings} setSettings={setSettings} edition={edition} colors={colors ?? null} fits={fits} verse={focusVerse} canPage={canPage} onClose={close} />
     if (panel === 'index')
       return (
         <Drawer label="الفهرس" onClose={close}>
@@ -766,7 +809,7 @@ export default function App() {
               setExplain({ n: h.n, opened: null, key: Date.now() })
             }}
             onJump={jumpTo}
-            pages={settings.pageMarks ? pages : null}
+            pages={settings.pageMarks || paged ? (pages ?? null) : null}
           />
         </Drawer>
       )
@@ -900,10 +943,47 @@ export default function App() {
   const hideBars = immersed && tab === 'read' && !panel && !find && !memorize && !pick && !explainSheet
   const sectionTitle = topSection?.title ?? sectionOf(edition, focusVerse)?.title ?? ''
   const titleSection = topSection ?? sectionOf(edition, focusVerse)
+  // Everything the reader shows, for either view of the poem.
+  const readerProps: ReaderProps = {
+    edition,
+    selected,
+    playing: active ? play.verse : null,
+    notes,
+    bookmarks,
+    sketches,
+    showSketches: settings.sketches,
+    drawing,
+    mastered,
+    scrollTarget: readerTarget,
+    colors: settings.colors ? (colors ?? null) : null,
+    fits,
+    fontSize: settings.fontSize,
+    layout: settings.layout,
+    look: `${settings.lineHeight}|${settings.font}|${settings.numberStyle}|${settings.bothNumbers}|${settings.colors}|${settings.pageMarks}`,
+    bothNumbers: settings.bothNumbers,
+    hits: find ? results.hits : null,
+    veil: repeat.fade && active && play.verse != null ? { n: play.verse, share: fadeShare(play) } : null,
+    slips: slipMarks,
+    bar: sketchEl ? { n: drawing!, el: sketchEl } : barEl ? { n: bar!, el: barEl } : null,
+    pick: span,
+    run: active ? run : null,
+    count: active && play.verse != null && play.verseTimes !== 1 ? { n: play.verse, round: play.verseRound, times: play.verseTimes } : null,
+    curtain: live && liveKind === 'self' ? { from: live.from, to: live.to, revealed } : null,
+    tasmee: live ? { from: live.from, to: live.to } : null,
+    onWord: live && tool === 'browse' ? undefined : tapWord,
+    onSlip: (n, h, w, rect) => setOpenSlip({ n, h, w, rect }),
+    pageStarts: settings.pageMarks ? pageStarts : null,
+    explain: explain && explainGroup ? { ...explainGroup, n: explain.opened } : null,
+    active: tab === 'read' && !panel && !memorize && !find?.list,
+    onFontSize: (fontSize) => setSettings((x) => ({ ...x, fontSize })),
+    onTap,
+    onMark: setOpenMark,
+    onSectionChange: setTopSection,
+  }
 
   return (
     <div
-      className={`app${active ? ' has-player' : ''}${live && tab === 'read' ? ' has-tasmee' : ''}${settings.numberStyle === 'plain' ? ' plain-numbers' : ''}${hideBars ? ' immersed' : ''}${find && tab === 'read' ? ' searching' : ''}${panel === 'look' ? ' look-open' : ''}${showStrip ? ' has-strip' : ''}${showSide ? ' side-open' : ''}${sideTucked ? ' side-hidden' : ''}${explainSheet ? ' explain-sheet' : ''}${explaining && showSide ? ' explain-side' : ''}`}
+      className={`app${active ? ' has-player' : ''}${live && tab === 'read' ? ' has-tasmee' : ''}${settings.numberStyle === 'plain' ? ' plain-numbers' : ''}${hideBars ? ' immersed' : ''}${find && tab === 'read' ? ' searching' : ''}${panel === 'look' ? ' look-open' : ''}${showStrip ? ' has-strip' : ''}${showSide ? ' side-open' : ''}${sideTucked ? ' side-hidden' : ''}${explainSheet ? ' explain-sheet' : ''}${explaining && showSide ? ' explain-side' : ''}${paged ? ' paged' : ''}${paged && twoPages(screen) ? ' flat' : ''}`}
       style={{
         ['--verse-size' as string]: `${settings.fontSize}px`,
         ['--verse-font' as string]: FONT_FAMILY[settings.font],
@@ -934,6 +1014,7 @@ export default function App() {
                 </span>
                 {titleSection && (
                   <small>
+                    {paged && openAt && `${openAt.first === openAt.last ? 'صفحة' : 'صفحتا'} ${toArabicDigits(openAt.first)}${openAt.first === openAt.last ? '' : `–${toArabicDigits(openAt.last)}`} · `}
                     {toArabicDigits(titleSection.start)}–{toArabicDigits(titleSection.end)} · {plural(titleSection.end - titleSection.start + 1, VERSES)}
                   </small>
                 )}
@@ -996,7 +1077,7 @@ export default function App() {
           onDismiss={() => setFind((f) => (f?.q.trim() ? { ...f, list: false } : null))}
         />
       )}
-      {tab === 'read' && settings.rail && !IOS_APP && !panel && !memorize && <Rail edition={edition} />}
+      {tab === 'read' && settings.rail && !IOS_APP && !paged && !panel && !memorize && <Rail edition={edition} />}
       {tab === 'read' && pick && pick.end == null && (
         <PickBanner
           pick={pick}
@@ -1081,42 +1162,22 @@ export default function App() {
       )}
 
       <div inert={tab !== 'read'}>
-        <Reader
-          edition={edition}
-          selected={selected}
-          playing={active ? play.verse : null}
-          notes={notes}
-          bookmarks={bookmarks}
-          sketches={sketches}
-          showSketches={settings.sketches}
-          drawing={drawing}
-          mastered={mastered}
-          scrollTarget={scrollTarget}
-          colors={settings.colors ? (colors ?? null) : null}
-          fits={fits}
-          fontSize={settings.fontSize}
-          layout={settings.layout}
-          look={`${settings.lineHeight}|${settings.font}|${settings.numberStyle}|${settings.bothNumbers}|${settings.colors}|${settings.pageMarks}`}
-          bothNumbers={settings.bothNumbers}
-          hits={find ? results.hits : null}
-          veil={repeat.fade && active && play.verse != null ? { n: play.verse, share: fadeShare(play) } : null}
-          slips={slipMarks}
-          bar={sketchEl ? { n: drawing!, el: sketchEl } : barEl ? { n: bar!, el: barEl } : null}
-          pick={span}
-          run={active ? run : null}
-          count={active && play.verse != null && play.verseTimes !== 1 ? { n: play.verse, round: play.verseRound, times: play.verseTimes } : null}
-          curtain={live && liveKind === 'self' ? { from: live.from, to: live.to, revealed } : null}
-          tasmee={live ? { from: live.from, to: live.to } : null}
-          onWord={live && tool === 'browse' ? undefined : tapWord}
-          onSlip={(n, h, w, rect) => setOpenSlip({ n, h, w, rect })}
-          pageStarts={settings.pageMarks ? pageStarts : null}
-          explain={explain && explainGroup ? { ...explainGroup, n: explain.opened } : null}
-          active={tab === 'read' && !panel && !memorize && !find?.list}
-          onFontSize={(fontSize) => setSettings((x) => ({ ...x, fontSize }))}
-          onTap={onTap}
-          onMark={setOpenMark}
-          onSectionChange={setTopSection}
-        />
+        {paged ? (
+          <PageReader
+            {...readerProps}
+            pages={pages!}
+            screen={screen}
+            bookLook={settings.bookLook}
+            barless={hideBars}
+            bars={`${active}|${!!live}|${showStrip}|${!!find}|${!!draft && !pick}`}
+            beside={explaining && showSide}
+            sheet={explainSheet}
+            onOpen={onOpen}
+            onHandTurn={onHandTurn}
+          />
+        ) : (
+          <Reader {...readerProps} />
+        )}
       </div>
       {tab === 'plan' && (
         <div className="tab-page">

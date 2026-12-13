@@ -1,0 +1,64 @@
+/* An open book (Book.tsx): where its pages sit, how it looks, and how pages turn. Colours come from
+   the app's theme; --paper and --desk are set by whoever shows the book. */
+.book { position: relative; perspective: 2600px; }
+.book-page { position: absolute; top: 0; bottom: 0; background: var(--paper); }
+.book-page.single { inset-inline: 0; }
+.book-page.right { left: 50%; right: 0; }
+.book-page.left { left: 0; right: 50%; }
+.book-page.spare { visibility: hidden; }
+
+/* «كتاب»: paper with a fold between the pages and the edges of the pages beneath at the sides. */
+.book:not(.calm)::before {
+  content: ''; position: absolute; inset: 3px -7px; border-radius: 8px;
+  background: repeating-linear-gradient(to right, var(--paper) 0 2px, var(--line) 2px 3px);
+  box-shadow: 0 10px 34px rgb(40 28 8 / 0.26);
+}
+.book:not(.calm) .book-page.single { border-radius: 7px; }
+.book:not(.calm) .book-page.right { border-radius: 0 7px 7px 0; background: linear-gradient(to right, var(--fold), transparent 60px), var(--paper); }
+.book:not(.calm) .book-page.left { border-radius: 7px 0 0 7px; background: linear-gradient(to left, var(--fold), transparent 60px), var(--paper); }
+.book { --fold: rgb(60 40 10 / 0.15); }
+:root[data-theme='dark'] .book { --fold: rgb(0 0 0 / 0.5); }
+/* «هادئ»: the pages lie on the app's own background, one thin line between them. */
+.book.calm.two .book-page.right::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; border-left: 1px solid var(--line); }
+
+/* The turning leaf: its front (the old page) and back (the new one) swing about the fold together,
+   each hidden while it faces away. (Animation parts are spelled out: the CSS minifier drops an
+   `animation` shorthand that has no name.) */
+.book-page[class*='leaf-'] {
+  z-index: 3; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); animation-fill-mode: both;
+}
+.book-page.left[class*='leaf-'] { transform-origin: 100% 50%; }
+.book-page.right[class*='leaf-'] { transform-origin: 0 50%; }
+.leaf-from-left { animation-name: leaf-from-left; }
+.leaf-to-right { animation-name: leaf-to-right; }
+.leaf-from-right { animation-name: leaf-from-right; }
+.leaf-to-left { animation-name: leaf-to-left; }
+@keyframes leaf-from-left { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes leaf-to-right { from { transform: rotateY(-180deg); } to { transform: rotateY(0); } }
+@keyframes leaf-from-right { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes leaf-to-left { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }
+
+/* One page at a time, or the calm look: the pages slide. */
+.book-page[class*='in-'], .book-page[class*='out-'] {
+  animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1); animation-fill-mode: both;
+}
+.in-left { animation-name: book-in-left; }
+.in-right { animation-name: book-in-right; }
+.out-left { animation-name: book-out-left; }
+.out-right { animation-name: book-out-right; }
+@keyframes book-in-left { from { transform: translateX(calc(var(--book-w) * -1.06)); } }
+@keyframes book-in-right { from { transform: translateX(calc(var(--book-w) * 1.06)); } }
+@keyframes book-out-left { to { transform: translateX(calc(var(--book-w) * -1.06)); } }
+@keyframes book-out-right { to { transform: translateX(calc(var(--book-w) * 1.06)); } }
+
+/* The margins beside the book turn it too. */
+.book-edge {
+  position: absolute; z-index: 4; top: 0; bottom: 0; width: 44px; padding: 0; border: 0; background: none;
+  color: var(--accent); opacity: 0.4; display: grid; align-items: center; transition: opacity 0.2s;
+}
+.book-edge.next { left: 0; justify-items: start; }
+.book-edge.prev { right: 0; justify-items: end; }
+.book-edge:disabled { opacity: 0; }
+@media (hover: hover) { .book-edge:hover:not(:disabled) { opacity: 1; } }
+html.lite .book:not(.calm)::before { box-shadow: none; }

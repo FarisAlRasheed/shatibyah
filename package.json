@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tests/verseText.test.ts",
+    "test": "node tests/verseText.test.ts && node tests/pages.test.ts",
     "build:app": "tsc --noEmit && vite build --mode app",
     "build:ios": "npm run build:app && cap sync ios",
     "ios": "npm run build:ios && cap open ios",

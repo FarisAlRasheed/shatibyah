@@ -63,6 +63,8 @@ export interface Settings {
   memorizeColors: boolean // …and in memorization mode
   lineHeight: number // line height of the verse text
   layout: VerseLayout
+  view: 'scroll' | 'pages' // the printed pages, on big screens and for editions with page data
+  bookLook: 'book' | 'calm' // how the pages look: an open book, or plain
   kashida: boolean // equal half-line widths, short ones stretched with tatweel (display only)
   numberStyle: 'circle' | 'plain'
   calendar: 'hijri' | 'gregory' // how dates show in الحفظ (and the date pickers)

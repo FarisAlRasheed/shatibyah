@@ -1,5 +1,5 @@
 import type { SlipLook, VerseSlips } from './slips'
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react'
 import { Bookmark, Check, Pencil, PenLine } from 'lucide-react'
 import { MARK_COLORS, markSlot } from './marks'
 import { SketchView, type Sketch, type Sketches } from './Sketch'
@@ -15,7 +15,8 @@ import { useVerseWindow } from './virtual'
 
 const NO_MARKS: ColorMark[] = []
 
-interface Props {
+/** What both ways of showing the poem take: this scrolling one, and the pages (PageReader.tsx). */
+export interface ReaderProps {
   edition: Edition
   selected: number | null
   playing: number | null
@@ -130,7 +131,7 @@ export function fitHalves(root: ParentNode) {
 }
 
 /** Runs `fitHalves` over a verse list after each change of `key`, on resize and when a font loads. */
-function useFitCheck(ref: RefObject<HTMLElement | null>, key: string) {
+export function useFitCheck(ref: RefObject<HTMLElement | null>, key: string) {
   const frame = useRef(0)
   const schedule = useRef(() => {})
   schedule.current = () => {
@@ -206,7 +207,7 @@ const noop = () => {}
 /** Height on screen, below the title bar, where the reader's place is read. */
 const TOP_Y = 120
 
-export default function Reader(p: Props) {
+export default function Reader(p: ReaderProps) {
   const { edition, scrollTarget, onSectionChange } = p
   const ref = useRef<HTMLElement>(null)
 
@@ -342,28 +343,7 @@ export default function Reader(p: Props) {
       data-even={p.fits ? 1 : 0}
       style={{ ['--verse-size' as string]: `${size}px`, ['--half-w' as string]: `${half}em` }}
       onClick={(e) => (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('vgroup')) && p.onBackgroundTap?.()}
-      onClickCapture={(e) => {
-        // Outside a session, a tap on a slipped word opens its card (before the verse's own tap).
-        if (!p.tasmee) {
-          const mark = (e.target as HTMLElement).closest<HTMLElement>('[data-sw]')
-          const v = mark?.closest<HTMLElement>('article.verse')
-          const hf = mark?.closest<HTMLElement>('.half')
-          if (!mark || !v || !hf || !p.onSlip) return
-          e.stopPropagation()
-          e.preventDefault()
-          p.onSlip(Number(v.id.slice(2)), hf.classList.contains('b') ? 'b' : 'a', Number(mark.dataset.sw), mark.getBoundingClientRect())
-          return
-        }
-        // A recitation session: a tap on a word marks it (before the verse's own tap or a colour's card).
-        if (!p.onWord) return
-        const word = (e.target as HTMLElement).closest<HTMLElement>('[data-w]')
-        const verse = word?.closest<HTMLElement>('article.verse')
-        const half = word?.closest<HTMLElement>('.half')
-        if (!word || !verse || !half) return
-        e.stopPropagation()
-        e.preventDefault()
-        p.onWord(Number(verse.id.slice(2)), half.classList.contains('b') ? 'b' : 'a', Number(word.dataset.w))
-      }}
+      onClickCapture={(e) => wordClick(p, e)}
     >
       <div className="vspacer top" ref={topRef} style={{ height: vw.top }} />
       {blocks.slice(vw.start, vw.end).map(({ v, banners }, k) => {
@@ -383,42 +363,74 @@ export default function Reader(p: Props) {
               </span>
             </h2>
           ))}
-          <VerseRow
-            n={v.n}
-            a={v.a}
-            b={v.b}
-            isSelected={p.selected === v.n}
-            isPlaying={p.playing === v.n}
-            hasNote={!!p.notes[v.n]}
-            hasBookmark={!!p.bookmarks[v.n]}
-            mark={p.bookmarks[v.n] ? markSlot(p.bookmarks[v.n].color) : undefined}
-            sketch={p.sketches?.[v.n]}
-            showSketch={!!p.showSketches && p.drawing !== v.n}
-            isMastered={!!p.mastered[v.n]}
-            marks={p.colors?.verses[v.n] ?? NO_MARKS}
-            fitA={p.fits?.a[i]}
-            fitB={p.fits?.b[i]}
-            hits={p.hits?.get(v.n)}
-            veil={p.veil?.n === v.n ? p.veil.share : 0}
-            slips={p.slips?.get(v.n)}
-            curtain={!!p.curtain && v.n >= p.curtain.from && v.n <= p.curtain.to && !p.curtain.revealed.has(v.n)}
-            tasmee={p.tasmee ? (v.n >= p.tasmee.from && v.n <= p.tasmee.to ? 'in' : 'out') : undefined}
-            pick={roleIn(p.pick, v.n, true)}
-            run={roleIn(p.run, v.n, false)}
-            explain={roleIn(p.explain, v.n, true)}
-            explainHere={p.explain?.n === v.n}
-            local={p.bothNumbers ? locals.get(v.n) : undefined}
-            round={p.count?.n === v.n ? p.count.round : undefined}
-            times={p.count?.n === v.n ? p.count.times : undefined}
-            below={p.bar?.n === v.n ? p.bar.el : undefined}
-            onTap={p.onTap}
-            onMark={p.onMark}
-          />
+          <PoemVerse p={p} v={v} i={i} local={p.bothNumbers ? locals.get(v.n) : undefined} />
         </div>
         )
       })}
       <div className="vspacer bottom" style={{ height: vw.bottom }} />
     </main>
+  )
+}
+
+/** A tap on a word, caught before the verse's own tap: in a recitation session it marks the word,
+ *  outside one a slipped word opens its card. */
+export function wordClick(p: ReaderProps, e: MouseEvent) {
+  // Outside a session, a tap on a slipped word opens its card (before the verse's own tap).
+  if (!p.tasmee) {
+    const mark = (e.target as HTMLElement).closest<HTMLElement>('[data-sw]')
+    const v = mark?.closest<HTMLElement>('article.verse')
+    const hf = mark?.closest<HTMLElement>('.half')
+    if (!mark || !v || !hf || !p.onSlip) return
+    e.stopPropagation()
+    e.preventDefault()
+    p.onSlip(Number(v.id.slice(2)), hf.classList.contains('b') ? 'b' : 'a', Number(mark.dataset.sw), mark.getBoundingClientRect())
+    return
+  }
+  // A recitation session: a tap on a word marks it (before the verse's own tap or a colour's card).
+  if (!p.onWord) return
+  const word = (e.target as HTMLElement).closest<HTMLElement>('[data-w]')
+  const verse = word?.closest<HTMLElement>('article.verse')
+  const half = word?.closest<HTMLElement>('.half')
+  if (!word || !verse || !half) return
+  e.stopPropagation()
+  e.preventDefault()
+  p.onWord(Number(verse.id.slice(2)), half.classList.contains('b') ? 'b' : 'a', Number(word.dataset.w))
+}
+
+/** Verse i of the edition with everything the reader shows on it (selection, notes, ranges, the session…). */
+export function PoemVerse({ p, v, i, local }: { p: ReaderProps; v: Edition['verses'][number]; i: number; local?: number }) {
+  return (
+    <VerseRow
+      n={v.n}
+      a={v.a}
+      b={v.b}
+      isSelected={p.selected === v.n}
+      isPlaying={p.playing === v.n}
+      hasNote={!!p.notes[v.n]}
+      hasBookmark={!!p.bookmarks[v.n]}
+      mark={p.bookmarks[v.n] ? markSlot(p.bookmarks[v.n].color) : undefined}
+      sketch={p.sketches?.[v.n]}
+      showSketch={!!p.showSketches && p.drawing !== v.n}
+      isMastered={!!p.mastered[v.n]}
+      marks={p.colors?.verses[v.n] ?? NO_MARKS}
+      fitA={p.fits?.a[i]}
+      fitB={p.fits?.b[i]}
+      hits={p.hits?.get(v.n)}
+      veil={p.veil?.n === v.n ? p.veil.share : 0}
+      slips={p.slips?.get(v.n)}
+      curtain={!!p.curtain && v.n >= p.curtain.from && v.n <= p.curtain.to && !p.curtain.revealed.has(v.n)}
+      tasmee={p.tasmee ? (v.n >= p.tasmee.from && v.n <= p.tasmee.to ? 'in' : 'out') : undefined}
+      pick={roleIn(p.pick, v.n, true)}
+      run={roleIn(p.run, v.n, false)}
+      explain={roleIn(p.explain, v.n, true)}
+      explainHere={p.explain?.n === v.n}
+      local={local}
+      round={p.count?.n === v.n ? p.count.round : undefined}
+      times={p.count?.n === v.n ? p.count.times : undefined}
+      below={p.bar?.n === v.n ? p.bar.el : undefined}
+      onTap={p.onTap}
+      onMark={p.onMark}
+    />
   )
 }
 
