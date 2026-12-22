@@ -5,7 +5,7 @@ import { ChevronDown, ChevronUp, Hash, Search, SearchX, X } from 'lucide-react'
 import { normalize, toArabicDigits, toLatinDigits } from './arabic'
 import { verseRange } from './data'
 import type { HitLookup, VerseHits } from './Reader'
-import { Empty, Highlight, VerseHit } from './screens'
+import { Empty, MarkedText, VerseHit } from './screens'
 import { fold, matchRanges, matches, queryPattern } from './search'
 import { plural, VERSES, VersePreview } from './sheets'
 import type { Edition, Section } from './types'
@@ -189,7 +189,7 @@ export function FindList(p: { edition: Edition; find: FindState; results: FindRe
         {sections.map((s) => (
           <button key={s.id} className="result section-hit" onClick={() => p.onJump(s.start, -1)}>
             <strong className="verse-text">
-              <Highlight text={s.title} ranges={matchRanges(re!, s.title)} />
+              <MarkedText text={s.title} ranges={matchRanges(re!, s.title)} />
             </strong>
             <small>
               {toArabicDigits(s.start)}–{toArabicDigits(s.end)}

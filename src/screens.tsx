@@ -209,7 +209,7 @@ function ProgressRing({ value }: { value: number }) {
   )
 }
 
-export function Highlight({ text, ranges }: { text: string; ranges: [number, number][] }) {
+export function MarkedText({ text, ranges }: { text: string; ranges: [number, number][] }) {
   const parts: ReactNode[] = []
   let at = 0
   for (const [a, b] of ranges) {
@@ -223,7 +223,7 @@ export function Highlight({ text, ranges }: { text: string; ranges: [number, num
 
 /** A search result: the verse with the matched words marked. */
 export function VerseHit({ v, re }: { v: Verse; re: RegExp }) {
-  const half = (s: string) => <Highlight text={s} ranges={matchRanges(re, s)} />
+  const half = (s: string) => <MarkedText text={s} ranges={matchRanges(re, s)} />
   return (
     <div className="preview">
       <span className="vnum small">{toArabicDigits(v.n)}</span>
